@@ -50,13 +50,15 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Prepare test environment
+        run: cp .env.example .env
       - run: composer validate --strict --no-check-publish
       - run: composer install --prefer-dist --no-interaction --no-progress
       - run: composer audit --locked --no-dev
       - run: npm ci
       - run: npm audit
       - run: npm run build
-      - run: php artisan test --no-ansi
+      - run: php artisan test --no-ansi --fail-on-warning --display-warnings
 
   python:
     runs-on: ubuntu-latest
