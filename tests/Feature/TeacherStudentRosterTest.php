@@ -351,6 +351,7 @@ class TeacherStudentRosterTest extends TestCase
         ]);
 
         $response = $this->actingAs($teacher)->post(route('students.store'), [
+            'student_number' => 'TEST-002',
             'first_name' => 'New',
             'middle_name' => 'Middle',
             'last_name' => 'Learner',
@@ -362,7 +363,7 @@ class TeacherStudentRosterTest extends TestCase
 
         $response->assertRedirect(route('students.index'));
         $this->assertDatabaseHas('users', [
-            'name' => 'New Middle Learner',
+            'name' => 'Learner TEST-002',
             'email' => 'new.learner@example.com',
             'role' => 'student',
             'section' => 'Masunurin',

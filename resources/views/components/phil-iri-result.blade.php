@@ -74,7 +74,7 @@
         @endif
         <p class="phil-note">Passage-level result. EXP and report-card grades are separate.</p>
         <p class="phil-note" data-phil-provisional @if (($result['word_reading_source'] ?? null) !== 'red_marks') hidden @endif>Word-reading score calculated from the red marks recorded during the assessment.</p>
-        <p class="phil-note" data-phil-incomplete @if (($result['status'] ?? '') !== 'incomplete' || !$oral) hidden @endif>Both word reading and comprehension are required for an overall oral reading profile.</p>
+        <p class="phil-note" data-phil-incomplete @if (($result['status'] ?? '') !== 'incomplete' || !$oral) hidden @endif>Record word-reading errors to calculate this passage's word-reading result. WCPM also requires a recorded reading time.</p>
         <p class="phil-note" data-phil-gst @if (($result['assessment_type'] ?? '') !== 'group_screening') hidden @endif>Grade 6 GST: 14 out of 20 meets the screening cutoff. A screening result is not an individual reading level.</p>
     </div>
 @endif

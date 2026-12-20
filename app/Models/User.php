@@ -18,6 +18,18 @@ class User extends Authenticatable
 
     protected static function booted(): void
     {
+        static::updated(function (self $user): void {
+            if (filled($user->student_number) && $user->wasChanged(['name', 'section'])) {
+                $changes = ['section' => (string) $user->section];
+                if ($user->wasChanged('name') && ! str_starts_with($user->name, 'Learner ')) {
+                    $changes['name'] = $user->name;
+                }
+                StudentEnrollment::where('user_id', $user->id)->first()?->update($changes);
+            }
+        });
+
+        static::saved(fn (self $user) => \App\Support\StudentPrivacy::capture($user));
+
         static::deleting(function (self $user): void {
             if ($user->isTeacher()) {
                 $user->createdAssessments()->get()->each->delete();
@@ -32,6 +44,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'student_number',
         'email',
         'role',
         'section',

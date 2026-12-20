@@ -1,5 +1,6 @@
 @props(['teacher' => false, 'title', 'back' => null])
 <x-app-layout>
+    @if ($teacher)<div class="min-h-screen">@endif
     @if ($teacher)
         @php
             $teacherName = auth()->user()->name;
@@ -23,4 +24,5 @@
             {{ $slot }}
         </div>
     </main>
+    @if ($teacher)</div>@endif
 </x-app-layout>

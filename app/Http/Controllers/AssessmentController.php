@@ -131,6 +131,7 @@ class AssessmentController extends Controller
             'manual_questions.*.answers.D' => ['required_unless:assessment_type,oral_reading', 'nullable', 'string', 'max:255'],
             'manual_questions.*.correct_answer' => ['required_unless:assessment_type,oral_reading', 'nullable', Rule::in(['A', 'B', 'C', 'D'])],
             'manual_questions.*.difficulty' => ['nullable', Rule::in(['frustration', 'instructional', 'independent', 'advanced'])],
+            'manual_questions.*.comprehension_skill' => ['nullable', Rule::in(['literal', 'inferential'])],
             'instructions' => ['nullable', 'string', 'max:2000'],
             'story_title' => ['nullable', 'string', 'max:255'],
             'story_description' => ['nullable', 'string', 'max:10000'],
@@ -157,6 +158,7 @@ class AssessmentController extends Controller
                         'D' => $question['answers']['D'] ?? '',
                     ],
                     'correct_answer' => $question['correct_answer'] ?? null,
+                    ...(! empty($question['comprehension_skill']) ? ['comprehension_skill' => $question['comprehension_skill']] : []),
                     ...(! empty($question['difficulty']) ? ['difficulty' => $question['difficulty']] : []),
                 ])
                 ->all();

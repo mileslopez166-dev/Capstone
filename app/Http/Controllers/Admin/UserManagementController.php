@@ -7,6 +7,7 @@ use App\Models\Assessment;
 use App\Models\User;
 use App\Support\NotificationSender;
 use App\Support\SectionCatalog;
+use App\Support\StudentEnrollmentRegistration;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,10 @@ class UserManagementController extends Controller
     {
         abort_unless($request->user()?->isAdmin(), 403);
 
+        $request->merge(['student_number' => $request->input('role') === 'student'
+            ? StudentEnrollmentRegistration::normalize($request->input('student_number')) : null]);
         $validated = $request->validate([
+            'student_number' => $request->input('role') === 'student' ? StudentEnrollmentRegistration::rules() : ['nullable'],
             'first_name' => ['required', 'string', 'max:100', 'not_regex:/\d/'],
             'middle_name' => ['nullable', 'string', 'max:100', 'not_regex:/\d/'],
             'last_name' => ['required', 'string', 'max:100', 'not_regex:/\d/'],
@@ -59,7 +63,7 @@ class UserManagementController extends Controller
             ],
         };
 
-        $user = User::create([
+        $attributes = [
             'name' => $fullName,
             'email' => $validated['email'],
             'role' => $validated['role'],
@@ -68,7 +72,10 @@ class UserManagementController extends Controller
             'approval_status' => $validated['approval_status'],
             'password' => $validated['password'],
             ...$approvalChanges,
-        ]);
+        ];
+        $user = $validated['role'] === 'student'
+            ? StudentEnrollmentRegistration::create([...$attributes, 'student_number' => $validated['student_number']], $request->user())
+            : User::create($attributes);
 
         if ($user->isStudent() && $user->isApproved()) {
             NotificationSender::notifyStudentEnrolled($user, $request->user());
@@ -151,7 +158,7 @@ class UserManagementController extends Controller
             $changes['password'] = $validated['password'];
         }
 
-        $user->forceFill($changes)->save();
+        DB::transaction(fn () => $user->forceFill($changes)->save());
 
         return redirect()
             ->to(route('admin.dashboard').'#user-management')
@@ -198,8 +205,7 @@ class UserManagementController extends Controller
             ->unique()
             ->values();
         $selectedUsers = User::query()->whereKey($selectedIds)->get();
-        $deletableUsers = $selectedUsers->filter(fn (User $user): bool =>
-            in_array($user->role, ['student', 'teacher'], true)
+        $deletableUsers = $selectedUsers->filter(fn (User $user): bool => in_array($user->role, ['student', 'teacher'], true)
             && ! $user->isSystemAdministrator()
             && ! $request->user()->is($user)
         );
@@ -263,6 +269,7 @@ class UserManagementController extends Controller
 
         if ($user->trashed()) {
             $user->restore();
+
             return redirect()->route('admin.users.trash')->with('status', "{$user->name} has been restored.");
         }
 
@@ -443,7 +450,7 @@ class UserManagementController extends Controller
     }
 
     /**
-     * @param array<int, array{0: string, 1: mixed}> $conditions
+     * @param  array<int, array{0: string, 1: mixed}>  $conditions
      */
     private function matchingIds(string $table, array $conditions): array
     {
@@ -453,7 +460,7 @@ class UserManagementController extends Controller
     }
 
     /**
-     * @param array<int, array{0: string, 1: mixed}> $conditions
+     * @param  array<int, array{0: string, 1: mixed}>  $conditions
      */
     private function deleteMatching(string $table, array $conditions): void
     {
@@ -465,7 +472,7 @@ class UserManagementController extends Controller
     }
 
     /**
-     * @param array<int, array{0: string, 1: mixed}> $conditions
+     * @param  array<int, array{0: string, 1: mixed}>  $conditions
      */
     private function matchingQuery(string $table, array $conditions)
     {

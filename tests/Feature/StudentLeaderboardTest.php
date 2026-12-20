@@ -90,7 +90,7 @@ class StudentLeaderboardTest extends TestCase
         ]);
 
         $assessment = $this->assessment($teacher);
-        $students->each(fn (array $entry) => $this->submission($assessment, $entry['student'], $entry['points'], 1, 1));
+        $students->each(fn (array $entry) => $this->submission($assessment, $entry['student'], $entry['points'], intdiv($entry['points'], 250), 6));
 
         $this->actingAs($students->last()['student'])
             ->get(route('student.leaderboard'))
@@ -111,7 +111,7 @@ class StudentLeaderboardTest extends TestCase
             'approval_status' => 'approved',
         ]));
         $assessment = $this->assessment($teacher);
-        $students->each(fn (User $student, int $index) => $this->submission($assessment, $student, (11 - $index) * 250, 1, 1));
+        $students->each(fn (User $student, int $index) => $this->submission($assessment, $student, (11 - $index) * 250, 11 - $index, 11));
         $lastStudent = $students->last();
 
         $this->actingAs($lastStudent)->get(route('student.leaderboard'))
@@ -145,14 +145,14 @@ class StudentLeaderboardTest extends TestCase
 
         foreach ([250, 500, 0, 250, 500] as $index => $points) {
             $this->submission($assessment, $student, $points, intdiv($points, 250), 2);
-            $expectedPoints = $index === 0 ? 250 : 500;
+            $expectedPoints = $index === 0 ? 50 : 100;
             $this->get(route('student.leaderboard'))->assertOk()
                 ->assertViewHas('leaderboard', function ($entries) use ($student, $expectedPoints): bool {
                     $entry = $entries->firstWhere('student.id', $student->id);
 
                     return $entry['points'] === $expectedPoints
                         && $entry['completed'] === 1
-                        && $entry['accuracy'] === ($expectedPoints === 500 ? 100 : 50);
+                        && $entry['accuracy'] === $expectedPoints;
                 });
         }
 
@@ -174,7 +174,7 @@ class StudentLeaderboardTest extends TestCase
             ->assertViewHas('leaderboard', function ($entries): bool {
                 $entry = $entries->sole();
 
-                return $entry['points'] === 1000 && $entry['completed'] === 3 && $entry['accuracy'] === 67;
+                return $entry['points'] === 200 && $entry['completed'] === 3 && $entry['accuracy'] === 67;
             });
         $this->assertDatabaseCount('assessment_submissions', 9);
     }
@@ -199,11 +199,11 @@ class StudentLeaderboardTest extends TestCase
                     $entry = $entries->sole();
 
                     return $entry['student']->is($students[$index])
-                        && $entry['points'] === ($index + 1) * 250 && $entry['completed'] === 1;
+                        && $entry['points'] === (int) round(($index + 1) * 100 / 3) && $entry['completed'] === 1;
                 });
         }
         $this->get(route('student.leaderboard'))->assertOk()
-            ->assertViewHas('leaderboard', fn ($entries): bool => $entries->pluck('points')->all() === [750, 500, 250]);
+            ->assertViewHas('leaderboard', fn ($entries): bool => $entries->pluck('points')->all() === [100, 67, 33]);
     }
 
     public function test_repeated_attempts_cannot_inflate_rank_or_profile_badges(): void
@@ -230,6 +230,7 @@ class StudentLeaderboardTest extends TestCase
         return Assessment::query()->create([
             'created_by' => $teacher->id,
             'title' => 'Leaderboard Mission',
+            'leaderboard_enabled' => true,
             'subject' => 'literacy',
             'quiz_type' => 'multiple_choice',
             'delivery_method' => 'manual',

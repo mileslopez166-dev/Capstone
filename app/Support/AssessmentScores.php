@@ -6,6 +6,21 @@ use App\Models\AssessmentSubmission;
 
 class AssessmentScores
 {
+    public static function isConfirmed(AssessmentSubmission $submission): bool
+    {
+        if (! $submission->submitted_at || self::percentage($submission) === null) {
+            return false;
+        }
+        $result = PhilIri::forSubmission($submission);
+        if (($result['assessment_type'] ?? $submission->assessment?->assessment_type) === 'oral_reading') {
+            return ! empty($result['reviewed_at'])
+                && (int) ($result['reviewed_by'] ?? 0) > 0
+                && (int) $result['reviewed_by'] === (int) $submission->assessment?->created_by;
+        }
+
+        return true;
+    }
+
     public static function percentage(AssessmentSubmission $submission): ?int
     {
         $result = PhilIri::forSubmission($submission);

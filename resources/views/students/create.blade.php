@@ -41,6 +41,13 @@
                             @csrf
 
                             <div class="space-y-2 md:col-span-2">
+                                <label class="block font-bold" for="new-student-number">School Student ID</label>
+                                <input class="w-full rounded border-outline-variant" id="new-student-number" name="student_number" value="{{ old('student_number') }}" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_-]*" required>
+                                <p class="text-sm">Use the school-issued ID. Creating this account also records the verified enrollment.</p>
+                                @error('student_number')<p class="text-sm text-error">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div class="space-y-2 md:col-span-2">
                                 <label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant" for="student-first-name">First Name</label>
                                 <input class="w-full rounded-sm border-none bg-surface-container-low px-4 py-3 text-on-surface shadow-inner focus:ring-2 focus:ring-primary" id="student-first-name" name="first_name" type="text" value="{{ old('first_name') }}" required>
                                 @error('first_name')<p class="text-sm text-error">{{ $message }}</p>@enderror

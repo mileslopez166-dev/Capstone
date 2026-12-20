@@ -47,6 +47,7 @@
                             <div>
                                 <p class="text-sm font-bold uppercase tracking-wider text-primary">User Management</p>
                                 <h2 class="mt-2 font-headline text-3xl font-bold text-on-surface">Manage Accounts</h2>
+                                <a class="mt-2 inline-block font-bold text-primary" href="{{ route('enrollment-roster.index') }}">School enrollment list</a>
                                 <p class="mt-2 max-w-2xl text-sm text-on-surface-variant">Review student, teacher, and administrator accounts from one place.</p>
                             </div>
                             <div class="flex flex-wrap gap-3">
@@ -169,6 +170,7 @@
                                                 </div>
                                                 <div>
                                                     <p class="font-bold text-on-surface">{{ $managedUser->name }}</p>
+                                                    @if($managedUser->isStudent())<p class="text-xs">Student ID: {{ $managedUser->student_number ?: 'Not yet linked' }}</p>@endif
                                                     <p class="text-xs text-on-surface-variant">{{ $managedUser->email }}</p>
                                                     @if($isSystemAdministrator)
                                                         <span class="mt-1 inline-flex rounded-full bg-primary-container/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Fixed System User</span>
@@ -477,6 +479,12 @@
                                     <p class="text-sm text-error">{{ $message }}</p>
                                 @enderror
                             @endif
+                        </div>
+
+                        <div class="space-y-2" x-show="role === 'student'" x-transition>
+                            <label class="block font-bold" for="create-student-number">School Student ID</label>
+                            <input class="w-full rounded border-outline-variant" id="create-student-number" name="student_number" value="{{ old('student_number') }}" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_-]*" :disabled="role !== 'student'" :required="role === 'student'">
+                            @error('student_number')<p class="text-sm text-error">{{ $message }}</p>@enderror
                         </div>
 
                         <div class="space-y-2" x-show="role === 'student'" x-transition>

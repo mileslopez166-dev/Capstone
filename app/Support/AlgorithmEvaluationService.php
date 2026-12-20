@@ -16,6 +16,23 @@ class AlgorithmEvaluationService
 {
     public const ALGORITHMS = ['decision_tree', 'random_forest', 'svm'];
 
+    private function requireApiConfiguration(): void
+    {
+        if (blank(config('ml.api_token')) || blank(config('ai_models.admin_token'))) {
+            throw ValidationException::withMessages([
+                'model' => 'Configure ML_API_TOKEN and ML_ADMIN_TOKEN in Laravel and the Python service before evaluating or activating models.',
+            ]);
+        }
+    }
+
+    private function authenticationHeaders(): array
+    {
+        return [
+            'X-ML-API-Key' => (string) config('ml.api_token'),
+            'X-ML-Admin-Token' => (string) config('ai_models.admin_token'),
+        ];
+    }
+
     public function records(string $subject): array
     {
         return AssessmentSubmission::query()
@@ -45,8 +62,9 @@ class AlgorithmEvaluationService
         $records = $this->records($evaluation->subject);
 
         try {
+            $this->requireApiConfiguration();
             $response = Http::acceptJson()->asJson()
-                ->withHeaders(['X-ML-Admin-Token' => (string) config('ai_models.admin_token')])
+                ->withHeaders($this->authenticationHeaders())
                 ->timeout((int) config('ai_models.training_timeout', 900))
                 ->post(rtrim((string) config('ai_models.endpoint'), '/').'/admin/evaluate', [
                     'task' => $evaluation->subject,
@@ -159,8 +177,9 @@ class AlgorithmEvaluationService
             throw ValidationException::withMessages(['model' => 'Only a validated model can be activated.']);
         }
 
+        $this->requireApiConfiguration();
         $response = Http::acceptJson()->asJson()
-            ->withHeaders(['X-ML-Admin-Token' => (string) config('ai_models.admin_token')])
+            ->withHeaders($this->authenticationHeaders())
             ->timeout(30)
             ->post(rtrim((string) config('ai_models.endpoint'), '/').'/admin/activate', [
                 'task' => $version->subject,

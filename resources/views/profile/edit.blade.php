@@ -163,7 +163,7 @@
                                         </div>
                                         <div>
                                             <dt class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Student ID</dt>
-                                            <dd class="mt-2 font-headline text-lg font-bold text-on-surface">STU-{{ str_pad((string) $user->id, 5, '0', STR_PAD_LEFT) }}</dd>
+                                            <dd class="mt-2 font-headline text-lg font-bold text-on-surface">{{ $user->student_number ?: 'Not yet linked — contact your teacher' }}</dd>
                                         </div>
                                     </dl>
                                 </div>

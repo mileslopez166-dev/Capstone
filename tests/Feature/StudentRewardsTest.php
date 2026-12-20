@@ -56,6 +56,7 @@ class StudentRewardsTest extends TestCase
         $assessment = Assessment::create([
             'created_by' => $teacher->id,
             'title' => 'Leaderboard Rewards Check',
+            'leaderboard_enabled' => true,
             'subject' => 'literacy',
             'quiz_type' => 'multiple_choice',
             'delivery_method' => 'manual',
@@ -81,7 +82,7 @@ class StudentRewardsTest extends TestCase
             ->assertViewHas('leaderboardStatus', fn (array $status): bool => $status['rank'] === 2
                 && $status['section_rank'] === 1
                 && $status['tier']['label'] === 'Diamond'
-                && $status['points'] === 250
+                && $status['points'] === 50
                 && $status['completed'] === 1
                 && $status['accuracy'] === 50)
             ->assertSeeText('Diamond Tier')

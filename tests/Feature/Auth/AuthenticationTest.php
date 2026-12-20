@@ -137,8 +137,10 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_admin_login_bootstraps_the_default_admin_when_missing(): void
+    public function test_admin_login_bootstraps_an_explicitly_configured_admin_when_missing(): void
     {
+        config(['auth.bootstrap_admin.enabled' => true, 'auth.bootstrap_admin.email' => 'admin@aipgaals.com',
+            'auth.bootstrap_admin.password' => 'unit-test-bootstrap-password']);
         User::withTrashed()->where('email', 'admin@aipgaals.com')->forceDelete();
 
         $this->assertDatabaseMissing('users', [
@@ -147,7 +149,7 @@ class AuthenticationTest extends TestCase
 
         $response = $this->post('/login', [
             'email' => 'admin@aipgaals.com',
-            'password' => 'admin123',
+            'password' => 'unit-test-bootstrap-password',
         ]);
 
         $this->assertAuthenticated();
@@ -157,6 +159,23 @@ class AuthenticationTest extends TestCase
             'role' => 'admin',
             'approval_status' => 'approved',
         ]);
+    }
+
+    public function test_bootstrap_never_invents_a_default_password(): void
+    {
+        config(['auth.bootstrap_admin.enabled' => true, 'auth.bootstrap_admin.email' => 'bootstrap@example.test',
+            'auth.bootstrap_admin.password' => null]);
+        app(\App\Support\AdminAccountBootstrapper::class)->ensureExists();
+        $this->assertDatabaseMissing('users', ['email' => 'bootstrap@example.test']);
+    }
+
+    public function test_production_bootstrap_rejects_a_short_password(): void
+    {
+        $this->app['env'] = 'production';
+        config(['auth.bootstrap_admin.enabled' => true, 'auth.bootstrap_admin.email' => 'bootstrap@example.test',
+            'auth.bootstrap_admin.password' => 'short']);
+        app(\App\Support\AdminAccountBootstrapper::class)->ensureExists();
+        $this->assertDatabaseMissing('users', ['email' => 'bootstrap@example.test']);
     }
 
     public function test_authenticated_users_are_redirected_away_from_the_login_screen(): void

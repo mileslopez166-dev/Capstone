@@ -140,7 +140,7 @@ class AiAlgorithmManagementTest extends TestCase
         Http::fake(['*/admin/activate' => Http::response([
             'status' => 'activated', 'model_name' => 'literacy_svm_20261011T120000Z',
         ])]);
-        config(['ai_models.endpoint' => 'http://ml-api:8001', 'ai_models.admin_token' => 'secret']);
+        config(['ai_models.endpoint' => 'http://ml-api:8001', 'ai_models.admin_token' => 'secret', 'ml.api_token' => 'unit-test-api-token']);
         $admin = User::factory()->admin()->create();
         $evaluation = AiModelEvaluation::create([
             'requested_by' => $admin->id, 'subject' => 'literacy', 'status' => 'evaluated',
@@ -155,12 +155,41 @@ class AiAlgorithmManagementTest extends TestCase
         $this->actingAs($admin)->post(route('admin.ai-models.classification.activate', $version))->assertRedirect();
 
         Http::assertSent(fn ($request) => $request['model_name'] === $version->model_name
-            && $request['version'] === $version->version && $request['algorithm'] === 'svm');
+            && $request['version'] === $version->version && $request['algorithm'] === 'svm'
+            && $request->hasHeader('X-ML-API-Key', 'unit-test-api-token')
+            && $request->hasHeader('X-ML-Admin-Token', 'secret'));
         $this->assertDatabaseHas('ai_active_configurations', [
             'configuration_type' => 'classification', 'subject' => 'literacy', 'active_key' => $version->model_name,
         ]);
         $this->assertSame(1, $submission->fresh()->correct_count);
         $this->assertSame(50, $submission->fresh()->points);
+    }
+
+    public function test_evaluation_sends_both_credentials_as_headers(): void
+    {
+        config(['ai_models.endpoint' => 'http://ml-api:8001', 'ai_models.admin_token' => 'admin-test-token', 'ml.api_token' => 'api-test-token']);
+        Http::fake(['*/admin/evaluate' => Http::response(['status' => 'insufficient_data', 'message' => 'More labeled records are needed.'])]);
+        $evaluation = AiModelEvaluation::create(['subject' => 'literacy', 'status' => 'queued']);
+        app(AlgorithmEvaluationService::class)->evaluate($evaluation);
+        $this->assertSame('insufficient_data', $evaluation->fresh()->status);
+        Http::assertSent(function ($request): bool {
+            $this->assertStringNotContainsString('api-test-token', $request->body());
+            $this->assertStringNotContainsString('admin-test-token', $request->body());
+
+            return $request->hasHeader('X-ML-API-Key', 'api-test-token')
+                && $request->hasHeader('X-ML-Admin-Token', 'admin-test-token');
+        });
+    }
+
+    public function test_evaluation_does_not_transmit_records_when_api_key_is_missing(): void
+    {
+        config(['ml.api_token' => '', 'ai_models.admin_token' => 'admin-test-token']);
+        Http::fake();
+        $evaluation = AiModelEvaluation::create(['subject' => 'literacy', 'status' => 'queued']);
+        app(AlgorithmEvaluationService::class)->evaluate($evaluation);
+        $this->assertSame('failed', $evaluation->fresh()->status);
+        $this->assertStringContainsString('ML_API_TOKEN', $evaluation->fresh()->error_message);
+        Http::assertNothingSent();
     }
 
     public function test_unvalidated_model_cannot_be_activated(): void

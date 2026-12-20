@@ -79,6 +79,19 @@ Literacy uses valid saved Phil-IRI levels. Numeracy correctly reports
 
 ## 5. Run API
 
+For the hosted API, install the reviewed runtime lock in a Python 3.12 environment:
+
+```bash
+python -m pip install --require-hashes -r requirements-api.lock
+```
+
+`requirements-api.txt` describes the runtime dependencies; the lock pins all
+transitive versions and hashes used by the production image. When updating it,
+resolve in an isolated environment, retain compatible scikit-learn/model versions,
+record hashes from the package index, audit the new lock and rerun the API and
+model tests. Install development tools separately from the hash-enforced runtime
+installation.
+
 ```bash
 uvicorn api.main:app --reload --host 127.0.0.1 --port 8001
 ```
@@ -88,8 +101,21 @@ Laravel integration is disabled by default. Enable it in `.env` only after the m
 ```env
 ML_PREDICTIONS_ENABLED=true
 ML_PREDICTION_API_URL=http://127.0.0.1:8001
-ML_ADMIN_TOKEN=use-the-same-long-random-value-in-laravel-and-fastapi
+ML_API_TOKEN=private-service-key-at-least-32-characters
+ML_ADMIN_TOKEN=different-private-admin-key-at-least-32-characters
 ```
+
+Export `ML_API_TOKEN` and `ML_ADMIN_TOKEN` in the Python process environment as
+well; Python does not automatically read Laravel's `.env`. Use different values
+for the API key and admin token. No secret belongs in browser JavaScript.
+
+All data endpoints require the `X-ML-API-Key` header. Administration endpoints
+also require `X-ML-Admin-Token`. Missing API configuration disables data endpoints
+with HTTP 503; missing or wrong credentials return HTTP 403. The public `/health`
+endpoint returns only `{"status":"ok"}`. Use authenticated `GET /status` to check
+model availability and active model names. `GET /admin/health` requires both
+headers and returns only `{"status":"ok"}`; deployment preflight uses it to verify
+matching service and administrator credentials. Interactive documentation is disabled.
 
 The internal administration endpoints are disabled when `ML_ADMIN_TOKEN` is
 empty. See `docs/ai-algorithm-comparison.md` for the complete evaluation,

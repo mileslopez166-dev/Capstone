@@ -16,7 +16,7 @@
             @foreach ($mission->words as $index => $word)<p class="practice-review-word"><strong>{{ $word['word'] }}</strong><span>{{ $reviewLabels[$mission->word_reviews[$index] ?? ''] ?? 'Not reviewed' }}</span></p>@endforeach
         </section>
     @endif
-    @if ($mission->story)<details class="practice-story"><summary>Reading passage <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><p>{{ $mission->story }}</p></details>@endif
+    @if ($mission->story)<details class="practice-story"><summary>Reading passage <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary><p>{{ $mission->story }}</p><x-reading-narration :text="$mission->story" /></details>@endif
     <form method="POST" action="{{ route('student.practice.submit', $mission) }}" class="practice-form">
         @csrf<input type="hidden" name="attempt_key" value="{{ $attemptKey }}">
         @if ($mission->words)

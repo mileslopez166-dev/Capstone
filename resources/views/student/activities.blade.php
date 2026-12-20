@@ -196,10 +196,12 @@
                                                     <span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
                                                         Prepared {{ $assessment->created_at?->format('M d, Y') }}
                                                     </span>
+                                                    @if(!empty($assessment->mastery_blockers))<p role="status">Practice prerequisite skills first: {{ implode(', ', $assessment->mastery_blockers) }}.</p>@else
                                                     <a class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-black text-on-primary transition-colors hover:bg-primary-dim" href="{{ route('student.assessments.show', $assessment) }}">
                                                         {{ $assessment->student_action }}
                                                         <span class="material-symbols-outlined text-lg">arrow_forward</span>
                                                     </a>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>

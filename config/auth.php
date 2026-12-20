@@ -21,10 +21,10 @@ return [
     'teacher_registration_code' => env('TEACHER_REGISTRATION_CODE'),
 
     'bootstrap_admin' => [
-        'enabled' => env('ADMIN_BOOTSTRAP_ENABLED', true),
+        'enabled' => env('ADMIN_BOOTSTRAP_ENABLED', false),
         'name' => env('ADMIN_NAME', 'System Administrator'),
         'email' => env('ADMIN_EMAIL', 'admin@aipgaals.com'),
-        'password' => env('ADMIN_PASSWORD', 'admin123'),
+        'password' => env('ADMIN_PASSWORD'),
         'section' => env('ADMIN_SECTION', 'Admin-Office'),
         'sync_password' => env('ADMIN_SYNC_PASSWORD', false),
     ],

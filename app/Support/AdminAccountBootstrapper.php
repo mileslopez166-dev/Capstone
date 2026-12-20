@@ -20,6 +20,9 @@ class AdminAccountBootstrapper
         if (blank($config['email'] ?? null) || blank($config['password'] ?? null)) {
             return;
         }
+        if (app()->environment(['production', 'staging']) && strlen((string) $config['password']) < 16) {
+            return;
+        }
 
         try {
             if (! Schema::hasTable('users')) {

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\NotificationSender;
 use App\Support\SectionCatalog;
+use App\Support\StudentEnrollmentRegistration;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -26,12 +27,14 @@ class StudentController extends Controller
 
         abort_unless($teacher?->isTeacher(), 403);
 
+        $request->merge(['student_number' => StudentEnrollmentRegistration::normalize($request->input('student_number'))]);
         $validated = $request->validate([
+            'student_number' => StudentEnrollmentRegistration::rules(),
             'first_name' => ['required', 'string', 'max:100', 'not_regex:/\d/'],
             'middle_name' => ['nullable', 'string', 'max:100', 'not_regex:/\d/'],
             'last_name' => ['required', 'string', 'max:100', 'not_regex:/\d/'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'section' => ['nullable', 'string', Rule::in(SectionCatalog::labels())],
+            'section' => [filled($teacher->section) ? 'nullable' : 'required', 'string', Rule::in(SectionCatalog::labels())],
             'gender' => ['required', 'string', Rule::in(['male', 'female'])],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ], [
@@ -53,7 +56,8 @@ class StudentController extends Controller
             ? $validated['section']
             : $teacher->section;
 
-        $student = User::create([
+        $student = StudentEnrollmentRegistration::create([
+            'student_number' => $validated['student_number'],
             'name' => $fullName,
             'email' => $validated['email'],
             'role' => 'student',
@@ -64,7 +68,7 @@ class StudentController extends Controller
             'approved_at' => now(),
             'approved_by' => $teacher->id,
             'password' => $validated['password'],
-        ]);
+        ], $teacher);
 
         NotificationSender::notifyStudentEnrolled($student, $teacher);
 

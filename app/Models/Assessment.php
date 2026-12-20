@@ -34,6 +34,8 @@ class Assessment extends Model
 
     protected $fillable = [
         'title',
+        'competency_id',
+        'leaderboard_enabled',
         'subject',
         'quiz_type',
         'delivery_method',
@@ -58,6 +60,7 @@ class Assessment extends Model
     ];
 
     protected $casts = [
+        'leaderboard_enabled' => 'boolean',
         'retry_limit' => 'integer',
         'question_time_limit_seconds' => 'integer',
         'expiration_value' => 'integer',

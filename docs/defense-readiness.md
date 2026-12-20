@@ -2,6 +2,11 @@
 
 Prepared: November 10, 2026. Target defense: November 11, 2026.
 
+Deployment procedure updated December 20, 2026: follow the
+[Deployment Preparation Guide](deployment-preparation-guide.md) for the current
+First through Third Change release. The checklist below retains the earlier
+defense context; the application now requires PHP 8.3 and Laravel 13.
+
 ## Code corrections
 
 | Area | Correction |
@@ -20,24 +25,22 @@ Prepared: November 10, 2026. Target defense: November 11, 2026.
 These source changes must be deployed before they affect the live site.
 Local service availability does not establish the live server's status.
 
-1. Back up the live database and retain the current working deployment.
-2. Deploy the reviewed code to the application and queue services.
-3. In the live **app** container terminal, run:
+1. Retain the existing application key and persistent volumes, make independent backups, and complete CI/staging verification.
+2. Enter maintenance, drain active requests/jobs and stop old workers. Deploy the reviewed Compose release; its release service backs up and migrates before new web and worker services start.
+3. After release succeeds, run in the live **app** container terminal:
 
 ```bash
-php artisan migrate --force
-php artisan optimize:clear
-php artisan queue:restart
+php artisan deployment:check --schema --services
 ```
 
 4. Confirm the `queue` and `ml-api` services are running. The queue worker must process both `ai` and `default` queues.
 5. Check the ML service from the live application container:
 
 ```bash
-php artisan tinker --execute="dump(Illuminate\Support\Facades\Http::timeout(5)->get(config('ai_models.endpoint').'/health')->json());"
+php artisan tinker --execute="dump(Illuminate\Support\Facades\Http::withHeaders(['X-ML-API-Key' => config('ml.api_token')])->timeout(5)->get(config('ai_models.endpoint').'/status')->json());"
 ```
 
-6. Confirm the response status is `ok`, administration is enabled if evaluation is needed, and the active model registry contains the expected Literacy and Numeracy models. If administration is disabled, configure the same private `ML_ADMIN_TOKEN` in Laravel and FastAPI and restart both services. Do not include the token in screenshots or the manuscript.
+6. Configure matching `ML_API_TOKEN` values in Laravel, the queue worker and FastAPI before checking status. Confirm the response status is `ok`, administration is enabled if evaluation is needed, and the active model registry contains the expected Literacy and Numeracy models. If administration is disabled, configure matching private `ML_ADMIN_TOKEN` values as a separate credential and restart both services. The public `/health` response is only a liveness check. Do not include either token in screenshots or the manuscript.
 7. Keep existing validated models if they are already working. If a subject has no active model, use **Administration > AI Model Evaluation** to evaluate that subject, review its results, and activate the chosen validated version. Real labeled submissions are required; do not fabricate training records.
 
 ## Refresh recommendation evidence

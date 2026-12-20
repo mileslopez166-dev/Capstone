@@ -25,15 +25,21 @@ class InterventionFollowUp
 
         if ($assessment->subject === 'literacy') {
             $type = $baseline->phil_iri['assessment_type'] ?? $baseline->assessment->assessment_type ?? 'silent_reading';
+
             return $type === ($assessment->assessment_type ?? 'silent_reading');
         }
 
-        return $baseline->assessment->worksheet_number === $assessment->worksheet_number;
+        // A teacher may use fresh problems from another worksheet, with a documented
+        // comparison basis required by the intervention controller for a different assessment.
+        return (bool) $baseline->assessment->worksheet_number === (bool) $assessment->worksheet_number
+            && $baseline->assessment->assessment_type === $assessment->assessment_type;
     }
 
     public static function recordSubmission(AssessmentSubmission $submission): void
     {
-        if (!$submission->submitted_at) return;
+        if (! $submission->submitted_at) {
+            return;
+        }
 
         // The guarded update keeps the first result even when the learner retries later.
         InterventionPlan::where('follow_up_assessment_id', $submission->assessment_id)
@@ -49,11 +55,21 @@ class InterventionFollowUp
         if ($plan->follow_up_submission_id) {
             return ['label' => 'Follow-up completed', 'tone' => 'green'];
         }
-        if ($plan->status === 'done') return ['label' => 'Plan closed', 'tone' => 'gray'];
-        if ($plan->follow_up_date?->lt(today())) return ['label' => 'Overdue', 'tone' => 'red'];
-        if ($plan->follow_up_date?->isToday()) return ['label' => 'Due today', 'tone' => 'amber'];
-        if ($plan->follow_up_linked_at && !$plan->follow_up_assessment_id) return ['label' => 'Assessment unavailable', 'tone' => 'red'];
-        if (!$plan->follow_up_assessment_id) return ['label' => 'Needs assessment', 'tone' => 'gray'];
+        if ($plan->status === 'done') {
+            return ['label' => 'Plan closed', 'tone' => 'gray'];
+        }
+        if ($plan->follow_up_date?->lt(today())) {
+            return ['label' => 'Overdue', 'tone' => 'red'];
+        }
+        if ($plan->follow_up_date?->isToday()) {
+            return ['label' => 'Due today', 'tone' => 'amber'];
+        }
+        if ($plan->follow_up_linked_at && ! $plan->follow_up_assessment_id) {
+            return ['label' => 'Assessment unavailable', 'tone' => 'red'];
+        }
+        if (! $plan->follow_up_assessment_id) {
+            return ['label' => 'Needs assessment', 'tone' => 'gray'];
+        }
 
         return ['label' => 'Awaiting result', 'tone' => 'blue'];
     }
@@ -73,6 +89,7 @@ class InterventionFollowUp
 
         return [
             'before' => $before, 'after' => $after, 'comparable' => (bool) $comparable,
+            'confirmed' => $followUp && AssessmentScores::isConfirmed($baseline) && AssessmentScores::isConfirmed($followUp),
             'difference' => $difference,
             'change_label' => $difference === null ? 'Comparison pending'
                 : ($difference > 0 ? 'Improved' : ($difference < 0 ? 'Needs support' : 'No score change')),

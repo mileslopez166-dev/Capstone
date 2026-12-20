@@ -34,6 +34,8 @@ class AssessmentParticipant
             && ($teacherAssisted || ! $assessment->isExpired())
             && self::matchesSection($assessment, $student), 404);
 
+        if (! $teacherAssisted) CurriculumMastery::ensureUnlocked($student, $assessment);
+
         return $student;
     }
 }

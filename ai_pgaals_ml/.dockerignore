@@ -1,0 +1,15 @@
+.env
+.env.*
+datasets
+processed
+tests
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+*.csv
+*.xlsx
+*.sav
+models/**
+!models/reading_level_model.pkl

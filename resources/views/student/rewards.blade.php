@@ -96,11 +96,12 @@
                                 </div>
                             </div>
                             <dl class="mt-6 grid grid-cols-3 divide-x divide-outline-variant/20 border-y border-outline-variant/20 py-4 text-center">
-                                <div class="px-2"><dt class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Points</dt><dd class="mt-1 font-headline text-lg font-black text-on-surface">{{ number_format($leaderboardStatus['points']) }}</dd></div>
+                                <div class="px-2"><dt class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Ranking score</dt><dd class="mt-1 font-headline text-lg font-black text-on-surface">{{ $leaderboardStatus['ranking_score'] === null ? '--' : number_format($leaderboardStatus['ranking_score'], 2).'%' }}</dd></div>
                                 <div class="px-2"><dt class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Completed</dt><dd class="mt-1 font-headline text-lg font-black text-on-surface">{{ $leaderboardStatus['completed'] }}</dd></div>
                                 <div class="px-2"><dt class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Accuracy</dt><dd class="mt-1 font-headline text-lg font-black text-on-surface">{{ $leaderboardStatus['accuracy'] === null ? '--' : $leaderboardStatus['accuracy'].'%' }}</dd></div>
                             </dl>
-                            @if (! $leaderboardStatus['rank'])<p class="mt-4 text-sm text-on-surface-variant">Complete an assessment to enter the leaderboard.</p>@endif
+                            <p class="mt-4 text-sm text-on-surface-variant">Rankings use designated assessments. Coins and XP do not affect rank. New rewards are capped at 35 coins per assessment, with earlier rewards counted toward that limit. Improved retakes award only the difference.</p>
+                            @if (! $leaderboardStatus['rank'])<p class="mt-4 text-sm text-on-surface-variant">Complete a teacher-designated assessment to enter the leaderboard.</p>@endif
                         </div>
                     </section>
 

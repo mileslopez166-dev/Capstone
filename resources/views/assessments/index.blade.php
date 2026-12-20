@@ -7,6 +7,7 @@
         </div>
     </header>
     @if (session('status'))<p class="mb-6 border-l-4 border-secondary bg-secondary-container/30 p-4" role="status">{{ session('status') }}</p>@endif
+    @error('leaderboard_enabled')<p role="alert" class="mb-6 border border-error p-4 text-error">{{ $message }}</p>@enderror
     <x-teacher-filter-bar class="assessment-list-tools">
         <nav class="worksheet-subjects" aria-label="Assessment subject">
             @foreach (['' => 'All', 'literacy' => 'Literacy', 'numeracy' => 'Numeracy'] as $value => $label)
@@ -43,6 +44,11 @@
                             <div><dt class="text-on-surface-variant">{{ $assessment->worksheet_number ? 'Worksheet' : 'Questions' }}</dt><dd class="mt-1 font-semibold">{{ $assessment->worksheet_number ? '#'.$assessment->worksheet_number.' / '.$assessment->worksheet_total.' items' : ($assessment->question_selection === 'automatic' ? '8 per student' : count($assessment->manual_questions ?? [])) }}</dd></div>
                         </dl>
                         <div class="assessment-list-item-actions">
+                            <form method="POST" action="{{ route('assessments.leaderboard', $assessment) }}">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="leaderboard_enabled" value="{{ $assessment->leaderboard_enabled ? '0' : '1' }}">
+                                <button class="ui-button ui-button-secondary" type="submit" @disabled(!$assessment->leaderboard_enabled && $assessment->question_selection === 'automatic')>{{ $assessment->leaderboard_enabled ? 'Remove from rankings' : 'Include in rankings' }}</button>
+                            </form>
                             <a class="ui-button" href="{{ route('assessments.show', $assessment) }}"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>View Assessment</a>
                             <form method="POST" action="{{ route('assessments.availability', $assessment) }}" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ $isPublished ? 'Lock this assessment for students?' : 'Unlock this assessment for students?' }}">
                                 @csrf @method('PATCH')<input type="hidden" name="status" value="{{ $isPublished ? 'draft' : 'published' }}">
@@ -53,6 +59,7 @@
                             </form>
                             <time class="text-xs text-on-surface-variant" datetime="{{ $assessment->created_at->toDateString() }}">{{ $assessment->created_at->format('M d, Y') }}</time>
                         </div>
+                        <p class="mt-3 text-xs text-on-surface-variant">{{ $assessment->question_selection === 'automatic' ? 'Automatic question sets support practice and progress. Use a fixed set for rankings.' : 'Rankings compare best percentages on the same designated assessments. Missing scores contribute zero.' }}</p>
                     </article>
                 @endforeach
             </div>

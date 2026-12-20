@@ -7,8 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements-api.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-api.lock ./requirements.txt
+RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 
 COPY api ./api
 COPY training ./training

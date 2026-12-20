@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\NotificationSender;
 use App\Support\SectionCatalog;
+use App\Support\StudentEnrollmentRegistration;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,7 +31,10 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $request->merge(['student_number' => $request->input('role') === 'student'
+            ? StudentEnrollmentRegistration::normalize($request->input('student_number')) : null]);
         $request->validate([
+            'student_number' => $request->input('role') === 'student' ? StudentEnrollmentRegistration::rules() : ['nullable'],
             'first_name' => ['required', 'string', 'max:100', 'not_regex:/\d/'],
             'middle_name' => ['nullable', 'string', 'max:100', 'not_regex:/\d/'],
             'last_name' => ['required', 'string', 'max:100', 'not_regex:/\d/'],
@@ -59,7 +63,7 @@ class RegisteredUserController extends Controller
             ->filter()
             ->implode(' ');
 
-        $user = User::create([
+        $attributes = [
             'name' => $fullName,
             'email' => $request->email,
             'role' => $selectedRole,
@@ -69,7 +73,10 @@ class RegisteredUserController extends Controller
             'approval_status' => $requiresApproval ? 'pending' : 'approved',
             'approved_at' => $requiresApproval ? null : now(),
             'password' => $request->password,
-        ]);
+        ];
+        $user = $selectedRole === 'student'
+            ? StudentEnrollmentRegistration::create([...$attributes, 'student_number' => $request->student_number])
+            : User::create($attributes);
 
         event(new Registered($user));
 

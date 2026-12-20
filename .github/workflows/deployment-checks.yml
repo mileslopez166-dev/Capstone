@@ -1,0 +1,110 @@
+name: Deployment checks
+
+on:
+  pull_request:
+    branches: [main, deployment]
+  push:
+    branches: [main, deployment]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deployment-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-root-password
+          MYSQL_DATABASE: pgaals_testing
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      APP_ENV: testing
+      APP_KEY: base64:MDEyMzQ1Njc4OUFCQ0RFRjAxMjM0NTY3ODlBQkNERUY=
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ci-only-root-password
+      DB_DATABASE: pgaals_testing
+      ML_PREDICTIONS_ENABLED: "false"
+      ADMIN_BOOTSTRAP_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, dom, exif, fileinfo, gd, intl, mbstring, pdo_mysql, sodium, xml, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: composer validate --strict --no-check-publish
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: composer audit --locked --no-dev
+      - run: npm ci
+      - run: npm audit
+      - run: npm run build
+      - run: php artisan test --no-ansi
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --require-hashes -r ai_pgaals_ml/requirements-api.lock
+      - run: python -m pip install httpx pip-audit
+      - run: python -m pip_audit -r ai_pgaals_ml/requirements-api.lock
+      - run: python -m unittest discover -s ai_pgaals_ml/tests -v
+      - name: Verify existing baseline artifact compatibility
+        working-directory: ai_pgaals_ml
+        run: |
+          python - <<'PY'
+          from api.main import PredictionInput, predict
+          result = predict(PredictionInput(reading_score=81, reading_accuracy=81, assessment_attempts=1))
+          assert result.prediction
+          assert 0 <= result.confidence <= 1
+          print('Packaged baseline artifact loads and predicts with the locked runtime.')
+          PY
+
+  containers:
+    needs: [application, python]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: compose.yaml:compose.smoke.yaml
+      COMPOSE_PROJECT_NAME: pgaals-ci-${{ github.run_id }}
+      COMPOSE_ENV_FILES: docker/ci.env
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate release configuration
+        run: docker compose config --quiet
+      - name: Build and start the isolated release
+        run: |
+          docker compose build
+          docker compose up --detach --wait --wait-timeout 180 database ml-api mailpit
+          docker compose run --rm --no-deps -e DEPLOYMENT_ROLE=manual app php docker/seed-release-smoke.php
+          docker compose up --detach --wait --wait-timeout 600
+      - name: Verify schema and both ML credentials
+        run: docker compose exec -T app php artisan deployment:check --schema --services --no-interaction
+      - name: Verify release backup, login and SMTP transport
+        run: docker compose exec -T app php docker/smoke.php
+      - name: Collect service logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=150
+      - name: Remove disposable CI services and volumes
+        if: always()
+        run: docker compose down --volumes --remove-orphans

@@ -180,6 +180,8 @@ class PhilIri
             $result = $submission->phil_iri;
             $result = self::withDisplayFields($result);
 
+            $breakdown = self::comprehensionBreakdown($submission);
+            if (array_sum(array_column($breakdown, 'total')) > 0) $result['comprehension_breakdown'] = $breakdown;
             return $result;
         }
 
@@ -204,6 +206,8 @@ class PhilIri
         $result['word_reading_provisional'] = false;
         $result['word_reading_source'] = $result['word_reading_source'] ?? null;
         $result['words_per_minute'] = $words > 0 && $seconds > 0 ? round($words * 60 / $seconds, 1) : null;
+        $result['correct_words_per_minute'] = null;
+        $result['miscue_percent'] = null;
         $result['level'] = null;
         $result['status'] = 'incomplete';
         $result['label'] = 'Comprehension not recorded';
@@ -237,6 +241,9 @@ class PhilIri
             }
 
             if ($result['word_reading_level'] !== null) {
+                $errors = (int) ($result['word_reading_source'] === 'teacher_review' ? $result['miscues'] : $result['marked_miscues']);
+                $result['miscue_percent'] = round($errors * 100 / $words, 2);
+                $result['correct_words_per_minute'] = $seconds > 0 ? round(max(0, $words - $errors) * 60 / $seconds, 1) : null;
                 $result['level'] = $result['word_reading_level'];
                 if ($comprehension !== null) {
                     $levels = ['Independent', 'Instructional', 'Frustration'];
@@ -262,6 +269,17 @@ class PhilIri
     {
         $type = $result['assessment_type'] ?? 'silent_reading';
         $rows = [];
+        if (($result['miscue_percent'] ?? null) !== null) {
+            $errors = $result['word_reading_source'] === 'teacher_review' ? $result['miscues'] : $result['marked_miscues'];
+            $rows[] = ['label' => 'Miscue percentage', 'value' => $errors.' / '.$result['word_count'].' x 100 = '.$result['miscue_percent'].'%'];
+            if (($result['correct_words_per_minute'] ?? null) !== null) {
+                $rows[] = ['label' => 'Words correct per minute', 'value' => '('.$result['word_count'].' - '.$errors.') / '.$result['reading_seconds'].' x 60 = '.$result['correct_words_per_minute'].' WCPM'];
+            }
+        }
+        foreach ($result['comprehension_breakdown'] ?? [] as $skill => $counts) {
+            if ($counts['total']) $rows[] = ['label' => ucfirst($skill).' comprehension',
+                'value' => $counts['correct'].' / '.$counts['total'].' x 100 = '.round($counts['correct'] * 100 / $counts['total'], 2).'%'];
+        }
         $resultQuestions = (int) ($result['question_count'] ?? 0);
         $resultCorrect = (int) ($result['correct_count'] ?? 0);
         $wordCount = (int) ($result['word_count'] ?? 0);
@@ -346,6 +364,18 @@ class PhilIri
         }
 
         return $rows;
+    }
+
+    public static function comprehensionBreakdown(AssessmentSubmission $submission): array
+    {
+        $result = ['literal' => ['correct' => 0, 'total' => 0], 'inferential' => ['correct' => 0, 'total' => 0]];
+        foreach ($submission->questionsForReview() as $index => $question) {
+            $skill = $question['comprehension_skill'] ?? null;
+            if (! isset($result[$skill])) continue;
+            $result[$skill]['total']++;
+            if (($question['correct_answer'] ?? null) !== null && ($submission->answers[$index] ?? null) === $question['correct_answer']) $result[$skill]['correct']++;
+        }
+        return $result;
     }
 
     private static function withDisplayFields(array $result): array

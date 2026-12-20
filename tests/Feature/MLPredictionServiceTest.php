@@ -22,6 +22,7 @@ class MLPredictionServiceTest extends TestCase
         config([
             'ml.enabled' => true,
             'ml.endpoint' => 'http://127.0.0.1:8001',
+            'ml.api_token' => 'unit-test-api-token',
             'ml.model_name' => 'reading_level_random_forest_v1',
         ]);
         Http::swap(new Factory);
@@ -52,6 +53,7 @@ class MLPredictionServiceTest extends TestCase
         ]);
 
         Http::assertSent(function ($request) use ($student) {
+            $this->assertTrue($request->hasHeader('X-ML-API-Key', 'unit-test-api-token'));
             $this->assertStringNotContainsString($student->name, $request->body());
             $this->assertStringNotContainsString($student->email, $request->body());
             $this->assertArrayHasKey('comprehension_score', $request->data());
@@ -68,6 +70,13 @@ class MLPredictionServiceTest extends TestCase
         $this->assertNull(app(MLPredictionService::class)->predictForSubmission($this->submission(User::factory()->create())));
         Http::assertNothingSent();
         $this->assertDatabaseCount('ml_predictions', 0);
+    }
+
+    public function test_prediction_service_does_not_send_records_without_an_api_token(): void
+    {
+        config(['ml.api_token' => '']);
+        $this->assertNull(app(MLPredictionService::class)->predictForSubmission($this->submission(User::factory()->create())));
+        Http::assertNothingSent();
     }
 
     public function test_oral_reading_prediction_uses_wrp_without_comprehension(): void

@@ -15,7 +15,8 @@ class StudentTaskQueue
             ->whereIn('assessment_id', $assessments->pluck('id'))->whereNull('submission_id')
             ->latest('updated_at')->get();
 
-        return $assessments->map(function ($assessment) use ($progress) {
+        return $assessments->map(function ($assessment) use ($progress, $student) {
+            $assessment->mastery_blockers = CurriculumMastery::blockers($student, $assessment->competency_id);
             $saved = $progress->first(fn ($entry) => (int) $entry->assessment_id === (int) $assessment->id
                 && (int) $entry->attempt_number === (int) $assessment->student_attempts_count + 1 && ! empty($entry->state));
             $assessment->student_state = $saved ? 'in_progress' : ($assessment->student_attempts_count ? 'completed' : 'not_started');
@@ -28,7 +29,7 @@ class StudentTaskQueue
 
     public static function next(Collection $assessments, User $student): ?array
     {
-        $tasks = $assessments->map(fn ($assessment) => [
+        $tasks = $assessments->filter(fn ($assessment) => empty($assessment->mastery_blockers))->map(fn ($assessment) => [
             'title' => $assessment->title, 'kind' => 'Assessment',
             'teacher' => $assessment->teacher,
             'status' => $assessment->student_state, 'action' => $assessment->student_action,

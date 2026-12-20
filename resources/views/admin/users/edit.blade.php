@@ -36,6 +36,7 @@
                         </div>
                         <div>
                             <h3 class="font-headline text-2xl font-bold text-on-surface">{{ $managedUser->name }}</h3>
+                            @if($managedUser->isStudent())<p class="mt-2 text-sm">Student ID: {{ $managedUser->student_number ?: 'Not yet linked — add it through the School Enrollment List' }}</p>@endif
                             <p class="mt-1 text-on-surface-variant">{{ $managedUser->email }}</p>
                             <span class="mt-3 inline-flex rounded-md bg-tertiary-container px-3 py-1 text-xs font-bold uppercase tracking-wider text-on-tertiary-container">
                                 {{ $managedUser->role }}
