@@ -77,7 +77,7 @@ class ProfileTest extends TestCase
             ->assertSeeText('Grade 6')
             ->assertSeeText('Enrollment Status')
             ->assertSeeText('Approved')
-            ->assertSeeText('STU-'.str_pad((string) $student->id, 5, '0', STR_PAD_LEFT));
+            ->assertSeeText('Not yet linked — contact your teacher');
     }
 
     public function test_student_profile_shows_leaderboard_rank_effect(): void
@@ -97,6 +97,7 @@ class ProfileTest extends TestCase
         $assessment = Assessment::query()->create([
             'created_by' => $teacher->id,
             'title' => 'Profile Rank Check',
+            'leaderboard_enabled' => true,
             'subject' => 'literacy',
             'quiz_type' => 'multiple_choice',
             'delivery_method' => 'manual',
@@ -138,6 +139,7 @@ class ProfileTest extends TestCase
             ->assertSeeText('Diamond')
             ->assertSeeText('#2');
     }
+
     public function test_student_profile_change_requires_admin_approval(): void
     {
         $admin = User::factory()->admin()->create();

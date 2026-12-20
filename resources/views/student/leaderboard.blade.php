@@ -51,7 +51,7 @@
                         <div>
                             <p class="text-xs font-bold uppercase tracking-[0.25em] text-on-primary/80">Leaderboard</p>
                             <h1 class="mt-2 font-headline text-4xl font-black tracking-tight">{{ $scopeLabel }} Rankings</h1>
-                            <p class="mt-3 max-w-2xl text-sm leading-6 text-on-primary/85">Rankings are based on real saved assessment points from completed student submissions.</p>
+                            <p class="mt-3 max-w-2xl text-sm leading-6 text-on-primary/85">Rankings use the average of each student's best percentage on the same teacher-designated assessments. Missing scores contribute zero. Retakes replace an earlier score; coins and XP do not affect rank.</p>
                         </div>
                         <div class="rounded-lg bg-white/15 px-5 py-4 text-right ring-1 ring-white/20">
                             <p class="text-xs font-bold uppercase tracking-widest text-on-primary/75">Your Rank</p>
@@ -62,21 +62,32 @@
 
                 <nav class="grid grid-cols-2 gap-3 rounded-lg bg-surface-container-low p-3 sm:grid-cols-4">
                     @foreach ($scopes as $scopeKey => $label)
-                        <a class="inline-flex items-center justify-center rounded-lg px-4 py-3 text-sm font-bold transition-colors {{ $scope === $scopeKey ? 'bg-primary text-on-primary shadow-sm' : 'bg-white text-on-surface-variant hover:text-primary' }}" href="{{ route('student.leaderboard', ['scope' => $scopeKey]) }}">
+                        <a class="inline-flex items-center justify-center rounded-lg px-4 py-3 text-sm font-bold transition-colors {{ $scope === $scopeKey ? 'bg-primary text-on-primary shadow-sm' : 'bg-white text-on-surface-variant hover:text-primary' }}" href="{{ route('student.leaderboard', array_filter(['scope' => $scopeKey, 'subject' => $subject])) }}">
                             {{ $label }}
                         </a>
                     @endforeach
                 </nav>
 
+                <nav class="flex flex-wrap gap-3" aria-label="Rankings by subject">
+                    @foreach(['' => 'Both subjects', 'literacy' => 'Literacy', 'numeracy' => 'Numeracy'] as $value => $label)
+                        <a class="ui-button {{ ($subject ?? '') === $value ? '' : 'ui-button-secondary' }}" href="{{ route('student.leaderboard', array_filter(['scope' => $scope, 'subject' => $value])) }}" @if(($subject ?? '') === $value) aria-current="page" @endif>{{ $label }}</a>
+                    @endforeach
+                </nav>
+                <details class="rounded-lg bg-surface-container-lowest p-5">
+                    <summary class="cursor-pointer font-bold">{{ $rankedAssessments->count() }} designated assessments in this ranking</summary>
+                    <p class="mt-3 text-sm">All Sections uses assessments assigned to everyone. Section rankings also include assessments assigned to that section. Oral-reading results enter rankings after teacher confirmation. Rankings describe assessment performance; follow-up results help teachers review progress.</p>
+                    <ul class="mt-3 list-disc pl-5">@forelse($rankedAssessments as $assessment)<li>{{ $assessment->title }} ({{ ucfirst($assessment->subject) }})</li>@empty<li>Your teacher has not designated any assessments for this ranking yet.</li>@endforelse</ul>
+                </details>
+
                 <section class="overflow-hidden rounded-lg bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,94,159,0.06)]">
                     <div class="border-b border-outline-variant/15 bg-surface-container-low px-5 py-4 sm:px-6">
                         <h2 class="font-headline text-2xl font-bold text-on-surface">Top 10 Students</h2>
-                        <p class="mt-1 text-sm text-on-surface-variant">Showing the highest-ranked students by completed assessment points.</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Ranking score = sum of best percentages ÷ number of designated assessments. Incomplete assessments contribute zero.</p>
                     </div>
 
                     @if ($currentStudentRank && $currentStudentRank > 10 && $currentStudentEntry)
                         <div class="border-b border-outline-variant/15 bg-primary/5 px-5 py-4 text-sm text-on-surface sm:px-6">
-                            You are currently <strong>#{{ $currentStudentRank }}</strong> with <strong>{{ number_format($currentStudentEntry['points']) }} points</strong>. Your full rank and score remain available on your profile.
+                            You are currently <strong>#{{ $currentStudentRank }}</strong> with a ranking score of <strong>{{ number_format($currentStudentEntry['ranking_score'], 2) }}%</strong>.
                         </div>
                     @endif
 
@@ -170,11 +181,11 @@
                                 </div>
                                 <div class="grid grid-cols-3 gap-3 text-center sm:min-w-[22rem]">
                                     <div class="rounded-lg bg-surface-container-low px-3 py-2">
-                                        <p class="font-headline text-lg font-black text-on-surface">{{ number_format($entry['points']) }}</p>
-                                        <p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Points</p>
+                                        <p class="font-headline text-lg font-black text-on-surface">{{ number_format($entry['ranking_score'], 2) }}%</p>
+                                        <p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Ranking score</p>
                                     </div>
                                     <div class="rounded-lg bg-surface-container-low px-3 py-2">
-                                        <p class="font-headline text-lg font-black text-on-surface">{{ $entry['completed'] }}</p>
+                                        <p class="font-headline text-lg font-black text-on-surface">{{ $entry['completed'] }}/{{ $entry['assigned'] }}</p>
                                         <p class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Done</p>
                                     </div>
                                     <div class="rounded-lg bg-surface-container-low px-3 py-2">
@@ -187,7 +198,7 @@
                             <div class="px-6 py-14 text-center">
                                 <span class="material-symbols-outlined text-5xl text-outline-variant">leaderboard</span>
                                 <p class="mt-4 font-headline text-xl font-bold text-on-surface">No rankings yet</p>
-                                <p class="mt-2 text-sm text-on-surface-variant">Students will appear here after assessment points are saved.</p>
+                                <p class="mt-2 text-sm text-on-surface-variant">Complete a teacher-designated assessment with a recorded score to enter these rankings.</p>
                             </div>
                         @endforelse
                     </div>

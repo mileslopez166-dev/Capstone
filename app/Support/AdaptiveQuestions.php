@@ -12,6 +12,7 @@ use Illuminate\Validation\ValidationException;
 class AdaptiveQuestions
 {
     public const LABELS = ['frustration' => 'Easier', 'instructional' => 'Moderate', 'independent' => 'Challenging', 'advanced' => 'Enrichment'];
+
     public const MIXES = [
         'balanced' => ['frustration' => 3, 'instructional' => 3, 'independent' => 2],
         'support' => ['frustration' => 5, 'instructional' => 2, 'independent' => 1],
@@ -40,11 +41,15 @@ class AdaptiveQuestions
 
     public static function freeze(AssessmentProgress $progress, Assessment $assessment, User $student): AssessmentProgress
     {
-        if ($assessment->worksheet_number || $progress->question_snapshot !== null) return $progress;
+        if ($assessment->worksheet_number || $progress->question_snapshot !== null) {
+            return $progress;
+        }
 
         return DB::transaction(function () use ($progress, $assessment, $student) {
             $locked = AssessmentProgress::whereKey($progress->id)->lockForUpdate()->firstOrFail();
-            if ($locked->question_snapshot !== null) return $locked;
+            if ($locked->question_snapshot !== null) {
+                return $locked;
+            }
             $questions = array_values($assessment->manual_questions ?? []);
             $context = ['version' => 'rules-v1', 'mode' => 'fixed'];
             if ($assessment->question_selection === 'automatic' && $assessment->assessment_type !== 'oral_reading') {
@@ -55,10 +60,15 @@ class AdaptiveQuestions
                 $context['question_flow'] = 'realtime_difficulty';
                 $context['adaptation_rule'] = 'correct_harder_incorrect_easier';
                 $selected = [];
+                $seenQuestions = AssessmentSubmission::where('user_id', $student->id)
+                    ->where('assessment_id', $assessment->id)->whereNotNull('submitted_at')->get()
+                    ->flatMap(fn ($submission) => $submission->questionsForReview())
+                    ->map(fn ($question) => self::fingerprint($question))->flip();
                 foreach (self::MIXES[$context['plan']] as $level => $amount) {
                     $pool = collect($questions)->map(fn ($question, $index) => $question + ['bank_index' => $index])
                         ->where('difficulty', $level)
-                        ->sortBy(fn ($question) => hash('sha256', $locked->attempt_key.':'.$question['bank_index']))
+                        ->sortBy(fn ($question) => ($seenQuestions->has(self::fingerprint($question)) ? '1' : '0')
+                            .hash('sha256', $locked->attempt_key.':'.$question['bank_index']))
                         ->take($amount)->values()->all();
                     $selected[$level] = $pool;
                 }
@@ -66,13 +76,22 @@ class AdaptiveQuestions
                 $questions = [];
                 while (array_filter($selected)) {
                     foreach (array_keys($selected) as $level) {
-                        if ($selected[$level]) $questions[] = array_shift($selected[$level]);
+                        if ($selected[$level]) {
+                            $questions[] = array_shift($selected[$level]);
+                        }
                     }
                 }
+                $context['fresh_question_count'] = collect($questions)->reject(fn ($question) => $seenQuestions->has(self::fingerprint($question)))->count();
             }
             $locked->forceFill(['question_snapshot' => $questions, 'selection_context' => $context])->save();
+
             return $locked;
         });
+    }
+
+    private static function fingerprint(array $question): string
+    {
+        return hash('sha256', json_encode([$question['question'] ?? '', $question['answers'] ?? []]));
     }
 
     public static function placement(Assessment $assessment, User $student, ?array $submissionIds = null): array
@@ -89,14 +108,18 @@ class AdaptiveQuestions
         foreach ($history as $submission) {
             $questionCount = max(0, (int) $submission->question_count);
             $correctCount = max(0, min($questionCount, (int) $submission->correct_count));
-            if ($questionCount === 0) continue;
+            if ($questionCount === 0) {
+                continue;
+            }
 
             $overall['total'] += $questionCount;
             $overall['correct'] += $correctCount;
             $used++;
             foreach ($submission->question_snapshot ?? [] as $index => $question) {
                 $level = $question['difficulty'] ?? null;
-                if (!isset($bands[$level]) || !isset($submission->answers[$index])) continue;
+                if (! isset($bands[$level]) || ! isset($submission->answers[$index])) {
+                    continue;
+                }
                 $bands[$level]['total']++;
                 $bands[$level]['correct'] += (int) ($submission->answers[$index] === ($question['correct_answer'] ?? null));
             }
@@ -118,6 +141,7 @@ class AdaptiveQuestions
                     : 'developing';
             }
         }
+
         return [
             'version' => 'rules-v2', 'mode' => 'automatic', 'plan' => $plan,
             'provisional' => true, 'evidence_assessments' => $used, 'overall' => $overall, 'bands' => $bands,

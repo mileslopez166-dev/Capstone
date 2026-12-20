@@ -32,6 +32,7 @@
             <details class="teacher-nav-more">
                 <summary><span>More</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
                 <div class="teacher-nav-more-menu">
+                    <a href="{{ route('teacher.learning.index') }}"><span class="material-symbols-outlined" aria-hidden="true">account_tree</span>Learning diagnostics</a>
                     <a href="{{ route('assessments.results') }}"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span>Performance</a>
                     <a href="{{ route('reports.index') }}"><span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>Reports</a>
                     <a href="{{ route('assessments.create') }}"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span>Create assessment</a>
@@ -58,6 +59,7 @@
         <details class="teacher-mobile-nav">
             <summary aria-label="Open teacher navigation"><span class="material-symbols-outlined" aria-hidden="true">menu</span></summary>
             <nav aria-label="Mobile teacher pages">
+                <a href="{{ route('teacher.learning.index') }}"><span class="material-symbols-outlined" aria-hidden="true">account_tree</span>Learning diagnostics</a>
                 @foreach ($teacherLinks as $link)
                     <a href="{{ $link['url'] }}" @if ($link['active']) aria-current="page" @endif><span class="material-symbols-outlined" aria-hidden="true">{{ $link['icon'] }}</span>{{ $link['label'] }}</a>
                 @endforeach

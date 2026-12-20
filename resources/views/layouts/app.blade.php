@@ -85,6 +85,7 @@
             <canvas class="student-garden-canvas" aria-hidden="true"></canvas>
         @endif
         {{ $slot }}
+        @if ($campusRole === 'student')<x-session-reminder />@endif
         @if (in_array($campusRole, ['teacher', 'student'], true) && ! $isAssessmentSession)
             <x-app-footer />
         @endif

@@ -57,12 +57,11 @@ class AppNotificationTest extends TestCase
 
         Notification::assertSentOnDemand(
             RegistrationApprovalEmail::class,
-            fn (RegistrationApprovalEmail $notification, array $channels, object $notifiable): bool =>
-                $notifiable->routes['mail'] === [
-                    'first.admin@gmail.com',
-                    'second.admin@gmail.com',
-                    'third.admin@gmail.com',
-                ]
+            fn (RegistrationApprovalEmail $notification, array $channels, object $notifiable): bool => $notifiable->routes['mail'] === [
+                'first.admin@gmail.com',
+                'second.admin@gmail.com',
+                'third.admin@gmail.com',
+            ]
                 && $channels === ['mail']
         );
         Notification::assertNotSentTo($admin, PhonePushNotification::class);
@@ -82,6 +81,7 @@ class AppNotificationTest extends TestCase
 
     public function test_student_registration_notifies_only_teachers_in_the_requested_section(): void
     {
+        \App\Models\StudentEnrollment::create(['student_number' => 'SECTION-001', 'name' => 'Section Applicant', 'section' => 'Magalang']);
         $matchingTeacher = User::factory()->teacher()->create([
             'section' => 'Magalang',
             'approval_status' => 'approved',
@@ -93,6 +93,7 @@ class AppNotificationTest extends TestCase
 
         $this->post(route('register'), [
             'first_name' => 'Section',
+            'student_number' => 'SECTION-001',
             'last_name' => 'Applicant',
             'email' => 'section.applicant@example.com',
             'role' => 'student',
@@ -256,6 +257,7 @@ class AppNotificationTest extends TestCase
 
         $this->actingAs($teacher)
             ->post(route('students.store'), [
+                'student_number' => 'NOTIFICATION-001',
                 'first_name' => 'Miles',
                 'middle_name' => 'Aidirian',
                 'last_name' => 'Lopez',

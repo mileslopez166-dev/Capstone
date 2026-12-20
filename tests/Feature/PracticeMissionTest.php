@@ -24,6 +24,7 @@ class PracticeMissionTest extends TestCase
         $student = User::factory()->create();
         $assessment = Assessment::create([
             'created_by' => $teacher->id, 'title' => 'A New Day', 'subject' => 'literacy',
+            'leaderboard_enabled' => true,
             'quiz_type' => 'multiple_choice', 'delivery_method' => 'manual', 'assessment_type' => 'oral_reading',
             'target_section' => 'all', 'status' => 'published', 'story_description' => "We read. We learn!\n\nRead slowly.",
             'manual_questions' => [
@@ -172,8 +173,9 @@ class PracticeMissionTest extends TestCase
         $this->assertDatabaseCount('assessment_submissions', 1);
         $this->assertSame(['B', 'B'], $result->fresh()->answers);
         $rank = StudentLeaderboard::entries()->first();
-        $this->assertSame(250, $rank['points']);
-        $this->assertSame(1, $rank['completed']);
+        // This oral result has no recorded official WRP. Practice must not create one.
+        $this->assertNull($rank);
+        $this->assertNull($result->fresh('assessment')->scorePercentage());
         $this->get(route('student.practice.index'))->assertOk()->assertSee('25 coins');
     }
 
@@ -238,7 +240,7 @@ class PracticeMissionTest extends TestCase
         $this->assertDatabaseCount('practice_coin_transactions', 2);
         $this->patch(route('student.wardrobe.update'), ['avatar' => $look])->assertSessionHasNoErrors();
         $this->assertSame('star_cap', $student->fresh()->avatar_config['headwear']);
-        $this->get(route('student.wardrobe.edit'))->assertOk()->assertSee('75 coins')->assertViewHas('options', fn ($items) => !$items['headwear']['items']['star_cap']['locked'] && $items['headwear']['items']['crown']['locked']);
+        $this->get(route('student.wardrobe.edit'))->assertOk()->assertSee('75 coins')->assertViewHas('options', fn ($items) => ! $items['headwear']['items']['star_cap']['locked'] && $items['headwear']['items']['crown']['locked']);
         $this->post(route('student.wardrobe.purchase'), ['item' => 'headwear:crown'])->assertSessionHasNoErrors();
         $this->assertSame(0, $student->practiceCoinBalance());
         $this->post(route('student.wardrobe.purchase'), ['item' => 'accessory:medal'])->assertSessionHasErrors('item');

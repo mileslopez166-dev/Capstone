@@ -3,6 +3,8 @@
 use Illuminate\Support\Str;
 
 return [
+    // Retain existing sessions during the Laravel 13 upgrade.
+    'serialization' => 'php',
 
     /*
     |--------------------------------------------------------------------------

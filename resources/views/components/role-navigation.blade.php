@@ -13,6 +13,7 @@
                 $link('Add Student', route('students.create'), 'person_add', request()->routeIs('students.create')),
                 $link('Reports', route('reports.index'), 'assessment', request()->routeIs('reports.*', 'teacher.phil-iri.*')),
                 $link('Practice', route('teacher.practice.index'), 'flag', request()->routeIs('teacher.practice.*')),
+                $link('Learning diagnostics', route('teacher.learning.index'), 'account_tree', request()->routeIs('teacher.learning.*')),
             ]],
             ['label' => 'Assessments', 'icon' => 'assignment', 'key' => 'assessments', 'children' => [
                 $link('Create Assessment', route('assessments.create'), 'add', $creating),
@@ -34,6 +35,7 @@
                 $link('Numeracy', route('student.activities', ['subject' => 'numeracy']), 'calculate', $activityPage && $subject === 'numeracy'),
                 $link('Worksheet Mission', route('worksheets.mission'), 'menu_book', request()->routeIs('worksheets.mission', 'worksheets.review')),
                 $link('Practice Missions', route('student.practice.index'), 'flag', request()->routeIs('student.practice.*')),
+                $link('Adaptive Practice', route('student.learning.index'), 'school', request()->routeIs('student.learning.*')),
                 $link('Ask Tutor', route('student.tutor.index'), 'chat_bubble_outline', request()->routeIs('student.tutor.*')),
             ]],
             ['label' => 'Progress', 'icon' => 'insights', 'key' => 'progress', 'children' => [

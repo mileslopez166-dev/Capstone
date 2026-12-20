@@ -13,6 +13,9 @@ class RegistrationTest extends TestCase
     public function test_registration_screen_can_be_rendered(): void
     {
         $response = $this->get('/register');
+        if (getenv('CAPTURE_ADVISER_PAGES')) {
+            file_put_contents(storage_path('app/adviser-registration.html'), $response->getContent());
+        }
 
         $response
             ->assertStatus(200)
@@ -73,7 +76,9 @@ class RegistrationTest extends TestCase
 
     public function test_student_registration_redirects_to_the_login_screen(): void
     {
+        \App\Models\StudentEnrollment::create(['student_number' => 'TEST-001', 'name' => 'Student User', 'section' => 'Masunurin']);
         $response = $this->post('/register', [
+            'student_number' => 'TEST-001',
             'first_name' => 'Student',
             'middle_name' => '',
             'last_name' => 'User',
@@ -89,13 +94,15 @@ class RegistrationTest extends TestCase
         $response->assertRedirect(route('login'));
         $response->assertSessionHas('status');
         $this->assertDatabaseHas('users', [
-            'name' => 'Student User',
+            'name' => 'Learner TEST-001',
             'email' => 'student@example.com',
             'role' => 'student',
             'section' => 'Masunurin',
             'gender' => 'female',
             'approval_status' => 'pending',
         ]);
+        $student = User::where('email', 'student@example.com')->firstOrFail();
+        $this->assertSame('Student User', \App\Models\StudentIdentity::find($student->id)->legal_name);
     }
 
     public function test_student_registration_requires_a_section(): void

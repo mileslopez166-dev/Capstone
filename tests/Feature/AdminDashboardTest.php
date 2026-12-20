@@ -92,6 +92,7 @@ class AdminDashboardTest extends TestCase
         $admin = User::factory()->admin()->create();
 
         $response = $this->actingAs($admin)->post(route('admin.users.store'), [
+            'student_number' => 'ADMIN-001',
             'first_name' => 'Created',
             'middle_name' => '',
             'last_name' => 'Student',
@@ -106,7 +107,7 @@ class AdminDashboardTest extends TestCase
 
         $response->assertRedirect(route('admin.dashboard').'#user-management');
         $this->assertDatabaseHas('users', [
-            'name' => 'Created Student',
+            'name' => 'Learner ADMIN-001',
             'email' => 'created.student@example.com',
             'role' => 'student',
             'gender' => 'male',
@@ -468,6 +469,7 @@ class AdminDashboardTest extends TestCase
 
         return $systemAdmin;
     }
+
     public function test_admin_search_routes_role_queries_to_user_management(): void
     {
         $admin = User::factory()->admin()->create();
@@ -485,6 +487,7 @@ class AdminDashboardTest extends TestCase
             ->get(route('admin.search', ['q' => 'token request']))
             ->assertRedirect(route('admin.token-requests.index', ['search' => 'token request']));
     }
+
     public function test_admin_dashboard_search_shows_possible_options(): void
     {
         $admin = User::factory()->admin()->create();

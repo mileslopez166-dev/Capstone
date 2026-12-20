@@ -6,7 +6,7 @@ use App\Models\Assessment;
 use App\Models\AssessmentSubmission;
 use App\Support\MLPredictionService;
 use App\Support\PhilIri;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class MLPredictionFeaturesTest extends TestCase
 {

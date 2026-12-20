@@ -8,7 +8,9 @@ from typing import Any, Literal, Optional
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 
@@ -17,9 +19,38 @@ MODEL_PATH = Path(os.getenv("ML_MODEL_PATH", ROOT / "models" / "reading_level_mo
 MODEL_ROOT = Path(os.getenv("ML_MODEL_ROOT", MODEL_PATH.parent))
 ACTIVE_REGISTRY = Path(os.getenv("ML_ACTIVE_REGISTRY", MODEL_ROOT / "active_models.json"))
 ADMIN_TOKEN = os.getenv("ML_ADMIN_TOKEN", "")
+API_TOKEN = os.getenv("ML_API_TOKEN", "")
 
-app = FastAPI(title="AI-PGAALS ML API", version="1.0.0")
+app = FastAPI(title="AI-PGAALS ML API", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None)
 _packages: dict[str, tuple[float, dict[str, Any]]] = {}
+
+
+@app.middleware("http")
+async def authenticate_service(request: Request, call_next):
+    # Only the minimal liveness check is public. Authentication precedes body
+    # validation, model loading and training on every other request.
+    if request.method == "GET" and request.url.path == "/health":
+        return await call_next(request)
+    if not API_TOKEN.strip():
+        return JSONResponse(status_code=503, content={"detail": "ML API authentication is not configured."})
+    supplied = request.headers.get("X-ML-API-Key", "")
+    if not secrets.compare_digest(supplied.encode("utf-8"), API_TOKEN.encode("utf-8")):
+        return JSONResponse(status_code=403, content={"detail": "Invalid ML API credentials."})
+    if request.url.path.startswith("/admin/"):
+        try:
+            require_admin_token(request.headers.get("X-ML-Admin-Token"))
+        except HTTPException as exc:
+            return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+    return await call_next(request)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # Do not reflect feature records, request bodies or credentials in errors.
+    return JSONResponse(status_code=422, content={"detail": [
+        {"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+        for error in exc.errors()
+    ]})
 
 
 class PredictionInput(BaseModel):
@@ -98,17 +129,28 @@ def load_package(task: str):
 
 
 def require_admin_token(token: str | None) -> None:
-    if not ADMIN_TOKEN:
+    if not ADMIN_TOKEN.strip():
         raise HTTPException(status_code=503, detail="ML administration endpoints are disabled.")
-    if not token or not secrets.compare_digest(token, ADMIN_TOKEN):
+    if not token or not secrets.compare_digest(token.encode("utf-8"), ADMIN_TOKEN.encode("utf-8")):
         raise HTTPException(status_code=403, detail="Invalid ML administration token.")
 
 
 @app.get("/health")
 def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.get("/admin/health")
+def admin_health() -> dict:
+    # Service middleware validates both independent credentials before this runs.
+    return {"status": "ok"}
+
+
+@app.get("/status")
+def status() -> dict:
     return {"status": "ok", "model_available": MODEL_PATH.exists(),
             "active_models": {task: Path(path).name for task, path in registry().items()},
-            "admin_enabled": bool(ADMIN_TOKEN)}
+            "admin_enabled": bool(ADMIN_TOKEN.strip())}
 
 
 @app.post("/predict", response_model=PredictionOutput, response_model_exclude_none=True)

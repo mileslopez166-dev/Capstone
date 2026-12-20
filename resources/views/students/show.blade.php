@@ -70,6 +70,7 @@
                 </section>
 
                 <section class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    <x-learning-evidence :submissions="$submissions" audience="teacher" class="md:col-span-2 lg:col-span-4" />
                     <x-reading-progress-card :progress="$readingProgress" audience="teacher" class="md:col-span-2 shadow-[0_20px_40px_rgba(0,94,159,0.06)]" />
                     <x-reading-progress-card :progress="$numeracyProgress" audience="teacher" subject="numeracy" class="md:col-span-2 shadow-[0_20px_40px_rgba(0,94,159,0.06)]" />
 
@@ -161,7 +162,7 @@
                 <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
                     <div class="space-y-6 lg:col-span-2">
                         <div class="mb-2 flex items-center justify-between">
-                            <h2 class="font-headline text-2xl font-bold">Completed Activities</h2>
+                            <h2 id="student-completed-activities" class="font-headline text-2xl font-bold">Completed Activities</h2>
                         </div>
 
                         @if ($submissions->isEmpty())

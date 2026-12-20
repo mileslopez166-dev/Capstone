@@ -65,6 +65,15 @@
                     </fieldset>
 
                     <div class="register-grid">
+                        <div class="login-field" x-show="role === 'student'" x-transition>
+                            <label for="student_number">School Student ID</label>
+                            <div class="login-field-wrap">
+                                <input class="auth-input" id="student_number" name="student_number" type="text" value="{{ old('student_number') }}" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_-]*" :disabled="role !== 'student'" :required="role === 'student'" aria-describedby="student-number-help student-number-error">
+                                <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+                            </div>
+                            <small id="student-number-help">Use the ID, full name and section on your teacher's enrollment list. Contact your teacher if your details are not yet listed.</small>
+                            <x-input-error id="student-number-error" :messages="$errors->get('student_number')" class="mt-2 text-sm text-error" />
+                        </div>
                         <div class="login-field">
                             <label for="first_name">First name</label>
                             <div class="login-field-wrap">

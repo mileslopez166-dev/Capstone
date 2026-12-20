@@ -17,6 +17,7 @@
     <p class="intervention-comparison-target">{{ $plan->followUpAssessment?->title ?? 'Linked assessment unavailable' }}</p>
     <p class="intervention-comparison-meta">Linked {{ $plan->follow_up_linked_at->format('M d, Y, g:i A') }}</p>
     @if ($plan->comparison_basis)<p class="intervention-comparison-basis"><strong>Comparison basis:</strong> {{ $plan->comparison_basis }}</p>@endif
+    @if($followUp && $difference !== null && !$comparison['confirmed'])<p class="intervention-comparison-meta">Recorded score comparison only. Teacher confirmation of the oral-reading scores is pending.</p>@endif
     @if ($followUp && !$comparison['comparable'])
         <p class="intervention-errors">Assessment details have changed. These results cannot currently be compared.</p>
     @else

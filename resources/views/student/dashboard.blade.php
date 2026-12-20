@@ -38,6 +38,7 @@
         </section>
         <x-reading-progress-card :progress="$readingProgress" audience="student" />
         <x-reading-progress-card :progress="$numeracyProgress" audience="student" subject="numeracy" />
+        <x-learning-evidence :submissions="$evidenceSubmissions" />
         <div class="home-columns">
             <section class="home-section" aria-labelledby="recent-results">
                 <header><h2 id="recent-results">Recent Results</h2><a href="{{ route('student.activities') }}#recorded-outputs">View all<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></header>

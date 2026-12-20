@@ -9,18 +9,34 @@ there. Raw training datasets are not included in the image.
 ## Deploy with Dokploy
 
 1. Select `main` (the production branch) and the repository's `compose.yaml`.
-2. Set a long random `ML_ADMIN_TOKEN` in the Compose environment. Laravel and
-   the ML API receive the same value.
-   Set `QUEUE_CONNECTION=database`, replacing any previous `sync` value.
-3. Deploy or rebuild the Compose application. Confirm that the `app`, `queue`,
-   `ml-api`, and `database` services are running.
-4. Run `php artisan migrate --force` in the app container.
-   Then run `php artisan queue:restart`. This release adds the AI evaluation,
-   recommendation, and queue tables, plus the per-question assessment timer.
+2. Retain the existing `APP_KEY`, database and persistent volumes. Set a private
+   `ML_API_TOKEN` and a separate private `ML_ADMIN_TOKEN`, each at least 32 characters,
+   in the Compose environment. The app, queue worker and Python service receive
+   matching values for each variable. Compose requires both tokens, the existing
+   application key and administrator email. Configure real SMTP delivery and
+   `QUEUE_CONNECTION=database`, replacing any previous `sync` value.
+3. Run the deployment workflow and staging checks first. For the existing installation,
+   enter maintenance, let active requests/jobs finish, and stop the old worker before
+   replacing the release. Follow `docs/deployment-preparation-guide.md`.
+4. Deploy or rebuild the base Compose application. Its one-shot `release` service
+   validates configuration and authenticated ML connectivity, makes a private SQL
+   backup and runs migrations. Web and new queue services wait for its success.
+   The web entrypoint finishes cache preparation and resumes traffic. Confirm
+   `release` exited successfully, then run
+   `php artisan deployment:check --schema --services` in the app container.
 5. Keep the `ml_models` volume during redeployment so trained artifacts and the
    active registry survive image replacement.
-6. Check the `ml-api` service logs or its internal `/health` endpoint. It should
-   report `model_available: true` and `admin_enabled: true`.
+6. The public `/health` endpoint returns only `{"status":"ok"}`. Check the
+   authenticated `/status` endpoint using `X-ML-API-Key` from the app container
+   to review `model_available`, `admin_enabled`, and the active model registry.
+   `GET /admin/health` requires both ML headers and returns only `{"status":"ok"}`;
+   release preflight uses it to verify both credentials without exposing model data.
+
+The image installs `requirements-api.lock` with hash verification. Its 24 runtime
+dependencies were audited on December 20, 2026. Preserve the pinned scikit-learn
+version when loading existing trusted model artifacts; review compatibility and
+rerun tests when updating the runtime. Datasets and local artifacts are excluded
+from its Docker build context.
 
 The queue service processes administrator comparisons on the `ai` queue.
 Its 1200-second timeout is shorter than the 1260-second database retry window.

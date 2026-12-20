@@ -44,6 +44,7 @@
                         <div class="flex flex-col gap-3 border-b border-outline-variant/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                             <div>
                                 <h2 id="enrollment-requests-title" class="font-headline text-xl font-extrabold text-on-surface">Enrollment Requests</h2>
+                                <a class="mt-2 inline-block font-bold text-primary" href="{{ route('enrollment-roster.index') }}">Manage school enrollment list</a>
                                 <p class="mt-2 text-sm text-on-surface-variant">Students waiting to join {{ $teacher->section ?: 'your assigned section' }}.</p>
                             </div>
                             <span class="inline-flex w-fit items-center gap-2 rounded-full bg-primary-container/30 px-3 py-1 text-xs font-bold text-primary">
@@ -72,6 +73,7 @@
                                             <tr>
                                                 <td class="px-8 py-5">
                                                     <p class="font-bold text-on-surface">{{ $pendingStudent->name }}</p>
+                                                    <p class="text-xs">Student ID: {{ $pendingStudent->student_number ?: 'Legacy account — verify against class records' }}</p>
                                                     <p class="ui-table-copy text-xs text-on-surface-variant">{{ $pendingStudent->email }}</p>
                                                 </td>
                                                 <td class="px-8 py-5 text-sm font-semibold text-on-surface">{{ $pendingStudent->section }}</td>

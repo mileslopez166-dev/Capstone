@@ -85,8 +85,7 @@ class AssessmentScoreReportingTest extends TestCase
         $this->actingAs($teacher)->get(route('teacher.dashboard'))->assertOk()
             ->assertSee('aria-label="Literacy reading levels"', false)
             ->assertSee('aria-label="Numeracy proficiency levels"', false)
-            ->assertViewHas('proficiencyCounts', fn (array $counts): bool =>
-                $counts['literacy']['Frustration'] === 1
+            ->assertViewHas('proficiencyCounts', fn (array $counts): bool => $counts['literacy']['Frustration'] === 1
                 && $counts['literacy']['Independent'] === 0
                 && $counts['numeracy']['Advanced'] === 1
                 && array_sum($counts['literacy']) === 1);
@@ -97,6 +96,7 @@ class AssessmentScoreReportingTest extends TestCase
         return Assessment::query()->create([
             'created_by' => $teacher->id,
             'title' => 'Oral Reading Check',
+            'leaderboard_enabled' => true,
             'subject' => 'literacy',
             'quiz_type' => 'multiple_choice',
             'delivery_method' => 'manual',

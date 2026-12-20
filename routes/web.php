@@ -15,7 +15,9 @@ use App\Http\Controllers\Student\PracticeController as StudentPracticeController
 use App\Http\Controllers\Student\SearchController as StudentSearchController;
 use App\Http\Controllers\Student\TutorController;
 use App\Http\Controllers\Teacher\AiAssistantController;
+use App\Http\Controllers\Teacher\EnrollmentRosterController;
 use App\Http\Controllers\Teacher\InterventionPlanController;
+use App\Http\Controllers\Teacher\LeaderboardAssessmentController;
 use App\Http\Controllers\Teacher\PhilIriController;
 use App\Http\Controllers\Teacher\PracticeController as TeacherPracticeController;
 use App\Http\Controllers\Teacher\ProfilePhotoController;
@@ -57,6 +59,26 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return redirect()->route(auth()->user()->dashboardRouteName());
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/student/learning', [\App\Http\Controllers\Student\LearningController::class, 'index'])->name('student.learning.index');
+    Route::post('/student/learning/{review}', [\App\Http\Controllers\Student\LearningController::class, 'answer'])->name('student.learning.answer');
+    Route::get('/teacher/learning', [\App\Http\Controllers\Teacher\LearningController::class, 'index'])->name('teacher.learning.index');
+    Route::post('/teacher/learning/competencies', [\App\Http\Controllers\Teacher\LearningController::class, 'competency'])->name('teacher.learning.competency');
+    Route::patch('/teacher/learning/competencies/{competency}', [\App\Http\Controllers\Teacher\LearningController::class, 'competency'])->name('teacher.learning.competency.update');
+    Route::patch('/teacher/learning/assessments/{assessment}', [\App\Http\Controllers\Teacher\LearningController::class, 'map'])->name('teacher.learning.map');
+    Route::post('/teacher/learning/items', [\App\Http\Controllers\Teacher\LearningController::class, 'item'])->name('teacher.learning.item');
+    Route::post('/teacher/learning/calibrate', [\App\Http\Controllers\Teacher\LearningController::class, 'calibrate'])->middleware('throttle:3,1')->name('teacher.learning.calibrate');
+    Route::get('/assessments/{assessment}/worksheet.pdf', \App\Http\Controllers\WorksheetPdfController::class)->name('worksheets.pdf');
+    Route::get('/teacher/learning/demo', function () {
+        abort_unless(auth()->user()?->isTeacher() && auth()->user()->isApproved(), 403);
+        return view('learning.demo');
+    })->name('teacher.learning.demo');
+    Route::get('/school/enrollment-roster', [EnrollmentRosterController::class, 'index'])->name('enrollment-roster.index');
+    Route::post('/school/enrollment-roster', [EnrollmentRosterController::class, 'store'])->name('enrollment-roster.store');
+    Route::delete('/school/enrollment-roster/{enrollment}', [EnrollmentRosterController::class, 'destroy'])->name('enrollment-roster.destroy');
+    Route::patch('/teacher/assessments/{assessment}/leaderboard', [LeaderboardAssessmentController::class, 'update'])->name('assessments.leaderboard');
+});
 
 Route::post('/notifications/mark-read', [NotificationController::class, 'markRead'])
     ->middleware(['auth', 'verified'])
@@ -320,6 +342,7 @@ Route::get('/student/dashboard', function () use ($visibleAssessmentsForStudent,
     return view('student.dashboard', [
         'pendingAssessments' => $pendingAssessments,
         'recentSubmissions' => $submissions->unique('assessment_id')->take(3),
+        'evidenceSubmissions' => $submissions,
         'studentMetrics' => $studentMetrics,
         'readingProgress' => StudentProgress::literacy($submissions),
         'numeracyProgress' => StudentProgress::numeracy($submissions),
@@ -442,7 +465,10 @@ Route::get('/student/leaderboard/{scope?}', function (?string $scope = 'all') {
 
     abort_unless(array_key_exists($scope, $scopes), 404);
 
-    $fullLeaderboard = StudentLeaderboard::entries($scope === 'all' ? null : $scopes[$scope]);
+    $subject = request()->query('subject');
+    abort_unless($subject === null || in_array($subject, ['literacy', 'numeracy'], true), 404);
+    $section = $scope === 'all' ? null : $scopes[$scope];
+    $fullLeaderboard = StudentLeaderboard::entries($section, $subject);
 
     $currentStudentEntry = $fullLeaderboard->firstWhere('student.id', $student->id);
     $currentStudentRank = $currentStudentEntry['rank'] ?? null;
@@ -450,6 +476,8 @@ Route::get('/student/leaderboard/{scope?}', function (?string $scope = 'all') {
     return view('student.leaderboard', [
         'scope' => $scope,
         'scopeLabel' => $scopes[$scope],
+        'subject' => $subject,
+        'rankedAssessments' => StudentLeaderboard::assessments($section, $subject),
         'leaderboard' => $fullLeaderboard->take(10)->values(),
         'currentStudentRank' => $currentStudentRank,
         'currentStudentEntry' => $currentStudentEntry,
@@ -487,6 +515,7 @@ Route::get('/student/rewards', function () use ($submissionAccuracy, $submission
             'section_rank' => $sectionEntry['rank'] ?? null,
             'tier' => $tier,
             'points' => $overallEntry['points'] ?? 0,
+            'ranking_score' => $overallEntry['ranking_score'] ?? null,
             'completed' => $overallEntry['completed'] ?? 0,
             'accuracy' => $overallEntry['accuracy'] ?? null,
         ],

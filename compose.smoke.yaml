@@ -1,0 +1,7 @@
+# Isolated integration checks use docker/ci.env and disposable project volumes.
+services:
+  mailpit:
+    image: axllent/mailpit:v1.31
+    expose:
+      - "1025"
+      - "8025"

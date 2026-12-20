@@ -1,4 +1,5 @@
 <x-practice-layout title="My Practice Missions">
+    <div class="learning-actions"><a href="{{ route('student.learning.index') }}">Adaptive practice & scheduled reviews</a></div>
     <section class="practice-summary practice-student-summary">
         <div class="practice-mini-avatar"><x-student-character :user="auth()->user()" /></div>
         <div><h2>Your next small win</h2><p>{{ $missions->total() ? 'A little practice. A new adventure.' : 'Your teacher has not assigned a practice mission yet.' }}</p></div>

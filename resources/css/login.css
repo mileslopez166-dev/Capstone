@@ -96,6 +96,9 @@
 .login-submit:hover { background: #06588c; }
 .login-submit:disabled { opacity: .7; cursor: wait; }
 .login-register { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e4ecf1; text-align: center; color: #526575; font-size: 12px; line-height: 1.8; }
+.login-back-link { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 20px; padding: 10px 14px; border: 1px solid #acd1e5; border-radius: 6px; color: #0864a3; font-size: 14px; font-weight: 700; }
+.password-recovery-page .login-form-panel { max-height: 100%; overflow-y: auto; }
+.password-recovery-page .login-main { overflow: auto; }
 .login-app-download { display: flex; align-items: center; width: 100%; gap: 12px; margin-top: 18px; padding: 12px 14px; border: 1px solid #acd1e5; border-radius: 7px; background: #f2f9fd; color: #124e75; text-align: left; text-decoration: none; transition: background .15s, border-color .15s; }
 .login-app-download:hover { border-color: #5da6ce; background: #e7f5fc; text-decoration: none !important; }
 .login-app-download > .material-symbols-outlined:first-child { flex: 0 0 auto; font-size: 23px; color: #0879bb; }

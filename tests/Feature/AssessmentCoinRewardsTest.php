@@ -92,7 +92,7 @@ class AssessmentCoinRewardsTest extends TestCase
         $this->assertDatabaseCount('practice_coin_transactions', 1);
     }
 
-    public function test_allowed_retakes_each_earn_once_and_coins_can_buy_existing_wardrobe_items(): void
+    public function test_improving_retakes_top_up_reward_and_coins_can_buy_existing_wardrobe_items(): void
     {
         $teacher = User::factory()->teacher()->create();
         $student = User::factory()->create();
@@ -103,12 +103,12 @@ class AssessmentCoinRewardsTest extends TestCase
             $this->actingAs($student)->postJson(route('student.assessments.submit', $assessment), $payload)->assertOk();
             $this->postJson(route('student.assessments.submit', $assessment), $payload)->assertOk();
         }
-        $this->assertSame(45, $student->practiceCoinBalance());
+        $this->assertSame(35, $student->practiceCoinBalance());
         $this->post(route('student.wardrobe.purchase'), ['item' => 'headwear:star_cap'])->assertSessionHasNoErrors();
-        $this->assertSame(20, $student->practiceCoinBalance());
+        $this->assertSame(10, $student->practiceCoinBalance());
         $this->assertDatabaseCount('practice_coin_transactions', 3);
         $this->actingAs($teacher)->delete(route('assessments.destroy', $assessment))->assertRedirect();
-        $this->assertSame(20, $student->practiceCoinBalance(), 'Deleting an assessment must not remove earned coins.');
+        $this->assertSame(10, $student->practiceCoinBalance(), 'Deleting an assessment must not remove earned coins.');
     }
 
     public function test_teacher_assisted_completion_credits_only_the_selected_student(): void
@@ -127,7 +127,7 @@ class AssessmentCoinRewardsTest extends TestCase
         $this->assertSame(0, $other->practiceCoinBalance());
     }
 
-    public function test_oral_reading_uses_red_mark_formula_for_rewards_and_pays_once(): void
+    public function test_oral_reading_waits_for_teacher_confirmation_before_rewards_and_pays_once(): void
     {
         $teacher = User::factory()->teacher()->create();
         $student = User::factory()->create();
@@ -138,9 +138,9 @@ class AssessmentCoinRewardsTest extends TestCase
                 $this->payload($assessment, $progress, 0) + ['revision' => 1, 'state' => [
                     'answers' => [], 'phase' => 'finished', 'reading_seconds' => 30, 'timer_status' => 'finished',
                     'word_marks' => array_merge(array_fill(0, $miscues, 2), array_fill(0, 100 - $miscues, 0)),
-                ]])->assertOk()->assertJsonPath('coins_earned', $coins)->assertJsonPath('coins_pending', false);
+                ]])->assertOk()->assertJsonPath('coins_earned', 0)->assertJsonPath('coins_pending', true);
             $submission = $progress->fresh()->submission;
-            $this->assertSame($coins, (int) $submission->coinReward->amount);
+            $this->assertNull($submission->coinReward);
             $grade = ['word_count' => 100, 'miscues' => $miscues];
             $this->patch(route('teacher.phil-iri.update', $submission), $grade)->assertForbidden();
             $this->actingAs(User::factory()->teacher()->create())->patch(route('teacher.phil-iri.update', $submission), $grade)->assertNotFound();

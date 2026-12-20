@@ -6,6 +6,7 @@
             ->contains(fn ($section) => isset($section['heading']) || ! empty($section['paragraphs'])));
     @endphp
     @unless ($teacher)<x-teacher-identity :teacher="$assessment->teacher" />@endunless
+    <div class="learning-actions"><a href="{{ route('worksheets.pdf', $assessment) }}">Download blank worksheet PDF</a>@unless($teacher)<a href="{{ route('student.learning.index', ['subject' => 'numeracy']) }}">Adaptive numeracy practice</a>@endunless</div>
     <section class="worksheet-review-summary">
         <div><h2>{{ $teacher ? $attempt->student->name : 'Your Worksheet' }}</h2><p>Attempt {{ $attempt->progress->attempt_number }} &middot; Submitted {{ $attempt->created_at->format('M d, Y H:i') }}</p></div>
         @if ($attempt->reviewed_at)<strong class="worksheet-score">{{ $attempt->score }} / {{ $attempt->total }} <small>{{ $attempt->total > 0 ? round($attempt->score / $attempt->total * 100) : 0 }}%</small></strong>@else<strong class="worksheet-pending">Awaiting Teacher Review</strong>@endif

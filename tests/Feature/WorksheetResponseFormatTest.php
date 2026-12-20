@@ -30,6 +30,9 @@ class WorksheetResponseFormatTest extends TestCase
         $student = User::factory()->create(['section' => 'Magalang']);
         $types = [];
         foreach (NumeracyWorksheets::all() as $worksheet) {
+            // These are separate completed worksheets, not a burst of submissions
+            // by one learner inside the same rate-limit minute.
+            $this->travel(61)->seconds();
             $assignment = $this->assignment($teacher, $worksheet['number']);
             $progress = AssessmentProgress::forAttempt($assignment, $student, 1);
             $payload = $this->payload($progress, $worksheet);

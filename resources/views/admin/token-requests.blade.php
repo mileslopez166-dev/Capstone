@@ -132,6 +132,7 @@
                                             </div>
                                             <div>
                                                 <p class="font-medium text-on-surface">{{ $requestUser->name }}</p>
+                                                @if($requestUser->isStudent())<p class="text-xs">Student ID: {{ $requestUser->student_number ?: 'Legacy account — verify class records' }}</p>@endif
                                                 <p class="text-xs text-on-surface-variant">{{ $requestUser->email }}</p>
                                             </div>
                                         </div>

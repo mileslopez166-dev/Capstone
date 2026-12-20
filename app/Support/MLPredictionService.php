@@ -45,12 +45,13 @@ class MLPredictionService
 
     private function predictFeatures(array $features): ?array
     {
-        if (! config('ml.enabled') || blank(config('ml.endpoint'))) {
+        if (! config('ml.enabled') || blank(config('ml.endpoint')) || blank(config('ml.api_token'))) {
             return null;
         }
 
         try {
             $response = Http::acceptJson()->asJson()
+                ->withHeaders(['X-ML-API-Key' => (string) config('ml.api_token')])
                 ->timeout((int) config('ml.timeout', 5))
                 ->post(rtrim((string) config('ml.endpoint'), '/').'/predict', $features);
         } catch (ConnectionException) {

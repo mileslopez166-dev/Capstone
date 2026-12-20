@@ -231,6 +231,11 @@
                                                     </button>
                                                 </div>
                                                 <div class="space-y-4">
+                                                        <label class="block text-sm font-bold">Comprehension skill (optional)
+                                                            <select name="manual_questions[{{ $questionIndex }}][comprehension_skill]" class="mt-2 w-full rounded border-outline-variant/20 bg-white px-4 py-3 text-sm">
+                                                                <option value="">Not tagged</option><option value="literal" @selected(($manualQuestion['comprehension_skill'] ?? '') === 'literal')>Literal</option><option value="inferential" @selected(($manualQuestion['comprehension_skill'] ?? '') === 'inferential')>Inferential</option>
+                                                            </select>
+                                                        </label>
                                                     <label class="block text-sm font-bold">Question difficulty
                                                         <select class="mt-2 w-full rounded border-outline-variant/20 bg-white px-4 py-3 text-sm" name="manual_questions[{{ $questionIndex }}][difficulty]">
                                                             <option value="">Unspecified</option>
@@ -462,6 +467,11 @@
                         </button>
                     </div>
                     <div class="space-y-4">
+                            <label class="block text-sm font-bold">Comprehension skill (optional)
+                                <select name="manual_questions[${index}][comprehension_skill]" class="mt-2 w-full rounded border-outline-variant/20 bg-white px-4 py-3 text-sm">
+                                    <option value="">Not tagged</option><option value="literal" ${question.comprehension_skill === 'literal' ? 'selected' : ''}>Literal</option><option value="inferential" ${question.comprehension_skill === 'inferential' ? 'selected' : ''}>Inferential</option>
+                                </select>
+                            </label>
                         <label class="block text-sm font-bold">Question difficulty
                             <select class="mt-2 w-full rounded border-outline-variant/20 bg-white px-4 py-3 text-sm" name="manual_questions[${index}][difficulty]">
                                 <option value="">Unspecified</option>

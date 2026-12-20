@@ -79,13 +79,16 @@ Open **Administration > AI Model Evaluation**. Training and recommendation evalu
 
 Only models registered as validated can be activated. Laravel sends the exact task, algorithm, model name, and version to the protected internal API. The API resolves a server-owned artifact path and verifies its embedded metadata before atomically changing the active registry. Activation records the administrator, timestamp, previous key, and new key. Rollback reactivates the previous validated configuration.
 
-Set the same long random `ML_ADMIN_TOKEN` for the Laravel and ML containers. The ML API is exposed only to the private Compose network. Do not accept uploaded pickle files.
+Set matching `ML_API_TOKEN` values for the Laravel app, queue worker and ML service. Set matching `ML_ADMIN_TOKEN` values as a separate credential for administration. Every data request sends `X-ML-API-Key`; evaluation, activation and rollback also send `X-ML-Admin-Token`. The ML API is exposed only to the private Compose network. Do not accept uploaded pickle files.
 
-After deployment, run:
+Follow the [Deployment Preparation Guide](deployment-preparation-guide.md).
+The one-shot Compose release service creates a private SQL backup and applies
+migrations before new web and queue services start. Retain the existing key and
+volumes; stop old workers and drain active work before the rollout. After the
+release completes, run in the app container:
 
 ```bash
-php artisan migrate --force
-php artisan queue:restart
+php artisan deployment:check --schema --services
 ```
 
 Dokploy should deploy both the `queue` and `ml-api` services from `compose.yaml`. The `ml_models` volume preserves trained artifacts and the active registry between deployments.

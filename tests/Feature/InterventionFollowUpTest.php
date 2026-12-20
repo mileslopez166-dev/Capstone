@@ -15,8 +15,11 @@ class InterventionFollowUpTest extends TestCase
     use RefreshDatabase;
 
     private User $teacher;
+
     private User $student;
+
     private Assessment $assessment;
+
     private AssessmentSubmission $baseline;
 
     protected function setUp(): void
@@ -179,15 +182,15 @@ class InterventionFollowUpTest extends TestCase
             ->assertSeeText('Follow-up completed')->assertDontSeeText('Overdue');
     }
 
-    public function test_numeracy_worksheets_require_the_same_worksheet_and_show_score_without_reading_level(): void
+    public function test_numeracy_worksheets_require_comparison_basis_for_fresh_problems_and_show_score_without_reading_level(): void
     {
         $this->assessment->update(['subject' => 'numeracy', 'worksheet_number' => 1]);
-        $wrongWorksheet = $this->assessment(['subject' => 'numeracy', 'worksheet_number' => 2]);
+        $otherWorksheet = $this->assessment(['subject' => 'numeracy', 'worksheet_number' => 2]);
         $this->actingAs($this->teacher)->put($this->url(), $this->payload([
-            'follow_up_assessment_id' => $wrongWorksheet->id, 'comparison_basis' => 'Different worksheet.',
-        ]))->assertSessionHasErrors(['intervention.follow_up_assessment_id'], null, 'intervention-'.$this->baseline->id);
-        $this->link();
-        $this->submission($this->assessment, ['attempt_number' => 2, 'correct_count' => 3]);
+            'follow_up_assessment_id' => $otherWorksheet->id, 'comparison_basis' => null,
+        ]))->assertSessionHasErrors(['intervention.comparison_basis'], null, 'intervention-'.$this->baseline->id);
+        $this->link(['follow_up_assessment_id' => $otherWorksheet->id, 'comparison_basis' => 'Equivalent numeracy skills and difficulty using fresh problems.']);
+        $this->submission($otherWorksheet, ['correct_count' => 3]);
         $comparison = InterventionFollowUp::comparison($this->baseline->fresh()->interventionPlan, $this->baseline->fresh());
         $this->assertEquals(25, $comparison['difference']);
         $this->assertSame('Assessment score', $comparison['before']['score_label']);
