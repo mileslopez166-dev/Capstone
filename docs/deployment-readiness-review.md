@@ -39,6 +39,8 @@ Follow [Deployment Preparation Guide](deployment-preparation-guide.md) for envir
 
 Before remediation, the December 19 full audit contained **166 advisory entries across 20 packages**, and the December 20 production-only audit contained **160 entries across 18 packages**. The earlier total of 70 was a counting error caused by treating some JSON objects as single advisory entries. These are historical findings; final locked audits after dependency updates report **zero**. FPDF was not flagged in either audit.
 
+The first remote CI audit subsequently identified two Carbon advisories missing from the local audit response. Carbon was updated from 3.14.2 to 3.16.0, with its required time polyfill. This discrepancy is why the remote audit and actual image checks are required before promoting the release; a local zero-advisory response alone is insufficient.
+
 ## Local verification records
 
 | Record | Local path |
