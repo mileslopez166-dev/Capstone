@@ -1,0 +1,7 @@
+﻿case,distinct_submission_rows,reward_rows,total_recorded_coins,current_per_assessment_ceiling,finding
+R01,3,3,105,35,"Historical total above current cap; separate attempts, not proof of duplicate submission"
+R02,3,3,105,35,"Historical total above current cap; separate attempts, not proof of duplicate submission"
+R03,2,2,70,35,"Historical total above current cap; separate attempts, not proof of duplicate submission"
+R04,2,2,45,35,"Historical total above current cap; separate attempts, not proof of duplicate submission"
+R05,2,2,70,35,"Historical total above current cap; separate attempts, not proof of duplicate submission"
+R06,2,2,40,35,"Historical total above current cap; separate attempts, not proof of duplicate submission"

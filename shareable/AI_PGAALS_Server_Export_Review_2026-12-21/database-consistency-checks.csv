@@ -1,0 +1,14 @@
+﻿check,scope,exceptions,result
+CSV row shape and JSON parsing,13 selected CSV exports,0,No exceptions found
+Duplicate assessment result for the same attempt,155 submissions; key = assessment + internal user + attempt number,0,No exceptions found
+Duplicate progress record for the same attempt,195 progress records,0,No exceptions found
+Duplicate assessment reward for the same result,155 assessment-linked reward rows,0,No exceptions found
+Duplicate worksheet for the same progress record,56 worksheet attempts,0,No exceptions found
+Submission references an absent assessment,155 submissions,0,No exceptions found
+Invalid saved answer counts or points,155 submissions,0,No exceptions found
+Progress/result linkage mismatch,155 progress rows linked to a submission,0,No exceptions found
+Prediction/result ownership or linkage mismatch,104 predictions,0,No exceptions found
+Reward/result ownership or linkage mismatch,155 assessment-linked rewards,0,No exceptions found
+Worksheet score/result mismatch,56 worksheets and their linked results,0,No exceptions found
+Saved Literacy label differs from current formula recalculation,99 Literacy submissions,0,No exceptions found
+Prediction confidence outside 0-1,104 saved predictions,0,No exceptions found

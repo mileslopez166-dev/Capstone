@@ -1,0 +1,16 @@
+{
+  "environment": "Local dedicated synthetic MySQL; browser ML responses controlled; not a live-server test",
+  "date_utc": "2026-12-21T06:51:33.964Z",
+  "results": [
+    {
+      "id": "F07",
+      "recommendation": "Student and teacher features",
+      "input": "Inspect numeracy teacher-label contrast in space, meadow and crystal themes at 1366px and 375px",
+      "expected": "Teacher label and name have at least 4.5:1 contrast against an opaque panel independent of the theme image; no horizontal page overflow",
+      "status": "Passed",
+      "actual": "Teacher label/name contrast 15.44:1 or higher; opaque panel and no horizontal overflow in six theme/viewport combinations.",
+      "evidence": "F07-ui-measurements.json; F07-*.png"
+    }
+  ],
+  "js_errors": []
+}

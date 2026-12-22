@@ -1,0 +1,2 @@
+review_id,submission_id,student_record_id,assessment_id,subject,attempt_number,reviewer_record_id,action,reason,source_revision,official_before,official_after,percentage_before,percentage_after,prediction_before,prediction_after,current_prediction_after,model_after,recorded_at_utc
+1,1,2,6,literacy,1,1,reviewed,"Controlled test: checked the recorded answers; the formula-based classification remains official.",0,Frustration,Frustration,33,33,Independent,Independent,yes,controlled_browser_fixture,2026-12-21T01:27:41+00:00

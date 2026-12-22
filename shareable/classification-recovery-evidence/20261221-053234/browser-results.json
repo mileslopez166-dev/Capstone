@@ -1,0 +1,88 @@
+{
+  "scope": "Local controlled software verification, not learner research or ML accuracy evaluation.",
+  "model": "Injected controlled_browser_fixture responses; a 95% oral score deliberately returns HTTP 503.",
+  "date_utc": "2026-12-21T05:33:33.097Z",
+  "results": [
+    {
+      "id": "C1",
+      "scenario": "Conflicting prediction reviewed; official result retained",
+      "expected": "Official Frustration; ML Independent; one teacher review",
+      "actual": "Both labels retained and one review exported",
+      "result": "PASS",
+      "evidence": "01-conflict-review.csv"
+    },
+    {
+      "id": "C2",
+      "scenario": "Teacher review on mobile",
+      "expected": "No horizontal page overflow",
+      "actual": "375px view fits; history scrolls within its table",
+      "result": "PASS",
+      "evidence": "03-review-mobile.png"
+    },
+    {
+      "id": "C3",
+      "scenario": "Teacher correction refreshes ML inputs",
+      "expected": "Corrected 97% official result and a current prediction",
+      "actual": "Correction history exported; comparison status matching",
+      "result": "PASS",
+      "evidence": "04-oral_correction.csv"
+    },
+    {
+      "id": "C4",
+      "scenario": "Correction retained during ML outage",
+      "expected": "Corrected 95% official result; previous ML marked outdated",
+      "actual": "Correction history exported; comparison status outdated",
+      "result": "PASS",
+      "evidence": "04-oral_unavailable.csv"
+    },
+    {
+      "id": "R1",
+      "scenario": "Reading timer survives reload",
+      "expected": "Elapsed time retained and timer paused on page exit",
+      "actual": "Paused at 00:01; no elapsed reset",
+      "result": "PASS",
+      "evidence": "05-reading-timer-paused-after-reload.png"
+    },
+    {
+      "id": "R2",
+      "scenario": "Offline answer, page close, reconnect and reopen",
+      "expected": "Local answer restored and synced to same attempt",
+      "actual": "Two answers retained; one progress row; zero completed results",
+      "result": "PASS",
+      "evidence": "06-after-offline.csv"
+    },
+    {
+      "id": "R3",
+      "scenario": "Question deadline survives refresh and expires",
+      "expected": "Original deadline retained; expired question recorded TIMEOUT",
+      "actual": "Same deadline verified; timeout saved",
+      "result": "PASS",
+      "evidence": "07-question-deadline.csv"
+    },
+    {
+      "id": "R4",
+      "scenario": "Submission commits but its response is lost; retry saving",
+      "expected": "Same result returned; no extra rewards or attempt consumed",
+      "actual": "One result and one reward remain; 35 coins unchanged",
+      "result": "PASS",
+      "evidence": "08-after-retry.csv"
+    },
+    {
+      "id": "R5",
+      "scenario": "Simultaneous duplicate requests from two tabs and two PHP servers",
+      "expected": "One result and reward; no additional retake token",
+      "actual": "Both requests succeeded; 1 result and 1 reward row",
+      "result": "PASS",
+      "evidence": "09-two-tabs.csv"
+    },
+    {
+      "id": "R6",
+      "scenario": "Numeracy timer survives refresh",
+      "expected": "Same saved deadline; expired item records timeout",
+      "actual": "Saved deadline preserved and timeout flag retained",
+      "result": "PASS",
+      "evidence": "10-numeracy-timer.csv"
+    }
+  ],
+  "js_errors": []
+}

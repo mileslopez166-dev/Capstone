@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Appendix A - Selected Source Code and Supporting Documents</title>
+  <style>
+    @page { size: A4; margin: 22mm 20mm 20mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #111; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; }
+    h1, h2, h3 { font-family: Arial, sans-serif; }
+    h1 { margin: 0 0 24pt; font-size: 16pt; text-align: center; }
+    h2 { margin: 18pt 0 8pt; font-size: 14pt; }
+    h3 { margin: 14pt 0 6pt; font-size: 12pt; }
+    p { margin: 0 0 10pt; text-align: justify; }
+    code { font-family: Consolas, monospace; font-size: 10pt; }
+    .title-page { min-height: 245mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+    .title-page p { text-align: center; }
+    .figure-page { min-height: 245mm; page-break-after: always; display: flex; flex-direction: column; }
+    figure { margin: 8pt 0 0; text-align: center; }
+    figure img { display: block; margin: 0 auto 10pt; max-width: 100%; max-height: 210mm; object-fit: contain; }
+    figcaption { font-size: 10.5pt; line-height: 1.35; text-align: center; }
+    .source { display: block; margin-top: 3pt; font-style: italic; }
+    .note { padding: 10pt 12pt; border-left: 4px solid #2f5597; background: #eef3f8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10pt; font-size: 10.5pt; }
+    th, td { border: 1px solid #555; padding: 7pt; vertical-align: top; }
+    th { background: #d9e2f3; font-family: Arial, sans-serif; text-align: left; }
+    .no-break { page-break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <section class="title-page">
+    <h1>APPENDIX A<br>SELECTED SOURCE CODE AND SUPPORTING DOCUMENTS</h1>
+    <p><strong>System:</strong> AI-PGAALS</p>
+    <p>This appendix presents representative and readable portions of the AI-PGAALS source code. The selected excerpts demonstrate the assessment module's database configuration, routing, model definition, add, save, update, and delete operations, together with representative automated tests. The complete approved codebase is provided separately in the required electronic submission.</p>
+    <p class="note"><strong>Confidentiality note.</strong> The database example uses environment-variable references only. Actual passwords, secret keys, tokens, and production credentials are not included.</p>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.1 Relevant Source Code</h2>
+    <h3>Assessment Model</h3>
+    <p>The Assessment model defines the permitted assessment fields, data type conversions, file-cleanup behavior, and relationships with teachers and student submissions.</p>
+    <figure>
+      <img src="appendix-codesnaps/01-relevant-source-model.png" alt="Assessment model source code">
+      <figcaption><strong>Figure A.1. Assessment model definition and relationships.</strong><span class="source">File: <code>app/Models/Assessment.php</code>, lines 14–79.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h3>Assessment Routes</h3>
+    <p>The assessment routes connect teacher requests to the appropriate controller methods for listing, creating, updating, viewing, and deleting assessments.</p>
+    <figure>
+      <img src="appendix-codesnaps/02-relevant-source-routes.png" alt="Assessment route definitions">
+      <figcaption><strong>Figure A.2. Routes used by the assessment management module.</strong><span class="source">File: <code>routes/web.php</code>, lines 759–791.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.2 Database Connection</h2>
+    <p>The system uses Laravel's MySQL database configuration. Connection values are read from environment variables so that credentials are not written directly in the source code.</p>
+    <figure>
+      <img src="appendix-codesnaps/03-database-connection.png" alt="MySQL database connection configuration">
+      <figcaption><strong>Figure A.3. MySQL database connection configuration.</strong><span class="source">File: <code>config/database.php</code>, lines 46–64.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.3 Add Operation</h2>
+    <h3>Input Validation</h3>
+    <p>Before adding an assessment, the controller verifies the teacher's authorization and validates the assessment title, subject, questions, target section, status, retry limit, timing, and expiration settings.</p>
+    <figure>
+      <img src="appendix-codesnaps/04a-add-validation.png" alt="Assessment validation code">
+      <figcaption><strong>Figure A.4. Validation performed before adding an assessment.</strong><span class="source">File: <code>app/Http/Controllers/AssessmentController.php</code>, lines 111–143.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h3>Assessment Record Creation</h3>
+    <p>After validation and question preparation, the system creates a teacher-owned assessment record, sends the required notifications, and redirects the teacher to the assessment list.</p>
+    <figure>
+      <img src="appendix-codesnaps/04b-add-create-record.png" alt="Assessment record creation code">
+      <figcaption><strong>Figure A.5. Creation and storage of a new assessment record.</strong><span class="source">File: <code>app/Http/Controllers/AssessmentController.php</code>, lines 175–210.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.4 Save Operation</h2>
+    <p>The save operation validates the student's current assessment state and uses a database transaction to prevent conflicting updates. A revision check ensures that a delayed autosave cannot overwrite newer progress.</p>
+    <figure>
+      <img src="appendix-codesnaps/05-save-progress.png" alt="Student progress saving code">
+      <figcaption><strong>Figure A.6. Saving student assessment progress.</strong><span class="source">File: <code>app/Http/Controllers/AssessmentController.php</code>, lines 455–481.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.5 Edit or Update Operation</h2>
+    <p>The representative update operation allows an authorized teacher to change an assessment between draft and published status. It also updates the expiration date and sends a publication notification when necessary.</p>
+    <figure>
+      <img src="appendix-codesnaps/06-edit-update.png" alt="Assessment update code">
+      <figcaption><strong>Figure A.7. Updating assessment availability.</strong><span class="source">File: <code>app/Http/Controllers/AssessmentController.php</code>, lines 241–270.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.6 Delete Operation</h2>
+    <p>The delete operation confirms that the current user is a teacher and the owner of the assessment before deleting the record. The teacher is then returned to the assessment list with a confirmation message.</p>
+    <figure>
+      <img src="appendix-codesnaps/07-delete.png" alt="Assessment deletion code">
+      <figcaption><strong>Figure A.8. Deleting an assessment record.</strong><span class="source">File: <code>app/Http/Controllers/AssessmentController.php</code>, lines 362–372.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h2>A.7 Evaluation Tool or Test Documents</h2>
+    <h3>Assessment Creation Test</h3>
+    <p>This automated feature test verifies that a teacher can create a literacy assessment and that the submitted information is correctly stored in the database.</p>
+    <figure>
+      <img src="appendix-codesnaps/08a-test-create.png" alt="Assessment creation feature test">
+      <figcaption><strong>Figure A.9. Automated test for creating an assessment.</strong><span class="source">File: <code>tests/Feature/TeacherAssessmentMakerTest.php</code>, lines 51–70.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="figure-page">
+    <h3>Ownership and Delete-Protection Test</h3>
+    <p>This automated feature test confirms that teachers can only view, update, or delete assessments they created. Attempts to manage another teacher's assessment are rejected.</p>
+    <figure>
+      <img src="appendix-codesnaps/08b-test-access-delete.png" alt="Assessment access and delete protection test">
+      <figcaption><strong>Figure A.10. Automated test for ownership and delete protection.</strong><span class="source">File: <code>tests/Feature/TeacherAssessmentMakerTest.php</code>, lines 303–334.</span></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>A.8 Additional Appendix Materials to Insert</h2>
+    <p>The following requirements are not source-code excerpts. Replace each placeholder with the approved document, actual system screenshot, or properly captioned research evidence.</p>
+    <table>
+      <thead><tr><th>Required Item</th><th>Material to Insert</th><th>Suggested Caption</th></tr></thead>
+      <tbody>
+        <tr><td>Evaluation tool or test documents</td><td>In addition to the automated tests above, attach the approved evaluation instrument, test plan, test cases, acceptance criteria, and summarized results required by the research design.</td><td>Appendix Figure/Table A.11. Approved system evaluation instrument and validation results.</td></tr>
+        <tr><td>Sample input, output, and reports</td><td>Insert screenshots showing a completed assessment form, validation message, saved assessment, student result, and generated teacher report. Use fictitious or anonymized data.</td><td>Appendix Figure A.12. Sample assessment input and validated system output.</td></tr>
+        <tr><td>User's guide</td><td>Attach the final user guide with the actual interface, login instructions, role-specific steps, screenshots, and basic troubleshooting procedures.</td><td>Appendix Figure A.13. Selected page from the AI-PGAALS user's guide.</td></tr>
+        <tr><td>Pictures of data gathering and investigation</td><td>Insert captioned photographs or documentary evidence of interviews, observations, surveys, requirements gathering, or system evaluation. Confirm participant consent and conceal personal information.</td><td>Appendix Figure A.14. Conduct of requirements gathering and system evaluation.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>

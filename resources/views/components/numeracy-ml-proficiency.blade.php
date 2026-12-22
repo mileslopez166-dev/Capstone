@@ -2,7 +2,7 @@
 @php
     $prediction = $submission?->mlPrediction;
     $predictedLevel = $prediction?->prediction;
-    $validPrediction = in_array($predictedLevel, array_keys(\App\Support\NumeracyProficiency::BANDS), true);
+    $validPrediction = $prediction?->isCurrentFor($submission) && in_array($predictedLevel, array_keys(\App\Support\NumeracyProficiency::BANDS), true);
     $officialLevel = \App\Support\NumeracyProficiency::forSubmission($submission);
     $confidence = $prediction && is_numeric($prediction->confidence_score)
         ? rtrim(rtrim(number_format($prediction->confidence_score * 100, 2, '.', ''), '0'), '.').'%' : null;
@@ -16,6 +16,7 @@
             <h2 id="worksheet-ml-proficiency-title">Numeracy Proficiency Level</h2>
         </div>
     </header>
+    <x-classification-comparison :submission="$submission" />
 
     @if ($validPrediction)
         <div class="worksheet-ml-proficiency-body">

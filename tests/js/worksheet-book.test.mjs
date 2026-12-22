@@ -2,6 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { worksheetState, worksheetSettings, answeredParts } from '../../resources/js/worksheet-book.js';
 
+test('an unchecked game cursor survives local restoration with selected responses', () => {
+    const templates = [{responses: {'0-0': {game: {type: 'archer'}}}}];
+    const cursor = {page: 0, key: '0-0', checked: false};
+    assert.deepEqual(worksheetState({game_cursor: cursor}, 1, templates).game_cursor, cursor);
+});
+test('invalid or untyped local game positions are discarded', () => {
+    const templates = [{responses: {'0-0': {game: {type: 'archer'}}}}];
+    for (const cursor of [{page: 99, key: '0-0', checked: false}, {page: 0, key: 'bad', checked: false}, {page: 0, key: '0-0', checked: 'false'}]) {
+        assert.equal(worksheetState({game_cursor: cursor}, 1, templates).game_cursor, undefined);
+    }
+});
+
 test('each worksheet part gets independent answer and drawing storage', () => {
     const state = worksheetState({}, 3);
     assert.equal(state.pages.length, 3);

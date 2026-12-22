@@ -1,0 +1,23 @@
+{
+  "validated_at_utc": "2026-12-21T16:50:05.219626+00:00",
+  "historical_runs": 2,
+  "model_version_records": 6,
+  "table_9a_class_rows_match_saved_metadata_and_arithmetic": 7,
+  "independent_historical_assignment_recounts": 0,
+  "fold_class_rows_marked_not_verified": 105,
+  "learner_overlap_checks_not_verified": true,
+  "original_evidence_files_unchanged": 55,
+  "new_splits": 0,
+  "new_evaluations": 0,
+  "no_raw_learner_identity_or_input_fields_exported": true,
+  "audit_scripts": [
+    {
+      "file": "scripts/qa/audit_historical_split_evidence.py",
+      "sha256": "de06e21cc50c76152afd6a0fc6ec7bbdce4e8f083fa23d9b1ea683518f39eb92"
+    },
+    {
+      "file": "scripts/qa/write_historical_split_report.py",
+      "sha256": "b0c1fc58268fd979ea20fe6b2dc0d315b8dd22b617939024a31fd1191c857748"
+    }
+  ]
+}

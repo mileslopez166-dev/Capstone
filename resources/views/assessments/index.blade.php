@@ -44,6 +44,7 @@
                             <div><dt class="text-on-surface-variant">{{ $assessment->worksheet_number ? 'Worksheet' : 'Questions' }}</dt><dd class="mt-1 font-semibold">{{ $assessment->worksheet_number ? '#'.$assessment->worksheet_number.' / '.$assessment->worksheet_total.' items' : ($assessment->question_selection === 'automatic' ? '8 per student' : count($assessment->manual_questions ?? [])) }}</dd></div>
                         </dl>
                         <div class="assessment-list-item-actions">
+                            <a class="ui-button ui-button-secondary min-h-12" href="{{ route('teacher.assessment-evidence.export', $assessment) }}">Download attempt evidence</a>
                             <form method="POST" action="{{ route('assessments.leaderboard', $assessment) }}">
                                 @csrf @method('PATCH')
                                 <input type="hidden" name="leaderboard_enabled" value="{{ $assessment->leaderboard_enabled ? '0' : '1' }}">

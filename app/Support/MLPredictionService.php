@@ -8,6 +8,7 @@ use App\Models\MLPrediction;
 use App\Models\User;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 class MLPredictionService
@@ -22,6 +23,8 @@ class MLPredictionService
         if (! config('ml.enabled') || blank(config('ml.endpoint'))) {
             return null;
         }
+        $submission->refresh()->loadMissing('assessment');
+        $revision = (int) $submission->classification_revision;
         $features = $this->features($submission);
         $result = $this->predictFeatures($features + [
             'task' => $submission->assessment?->subject === 'numeracy' ? 'numeracy' : 'literacy',
@@ -30,7 +33,11 @@ class MLPredictionService
             return null;
         }
 
-        return MLPrediction::query()->updateOrCreate([
+        return DB::transaction(function () use ($submission, $revision, $features, $result): ?MLPrediction {
+            $current = AssessmentSubmission::whereKey($submission->id)->lockForUpdate()->firstOrFail();
+            // A slow response for an earlier teacher revision must never become current.
+            if ((int) $current->classification_revision !== $revision) return null;
+            $prediction = MLPrediction::query()->updateOrCreate([
             'assessment_submission_id' => $submission->id,
             'model_name' => $result['model_name'],
         ], [
@@ -40,7 +47,13 @@ class MLPredictionService
             'model_evaluation' => $result['evaluation'],
             'input_data' => $features,
             'recommendation' => $this->recommendation($features, $result['prediction']),
+            'source_revision' => $revision, 'recorded_at' => now(),
+            'invalidated_at' => null, 'invalidation_reason' => null,
         ]);
+            $submission->unsetRelation('mlPrediction')->unsetRelation('latestClassificationReview');
+
+            return $prediction;
+        });
     }
 
     private function predictFeatures(array $features): ?array

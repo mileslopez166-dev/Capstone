@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.assisted-picker { margin-bottom: 24px; padding: 20px 0; border-block: 1px solid #bbd1d2; }
+.assisted-picker h2 { margin-bottom: 12px; font-size: 20px; font-weight: 800; }
+.assisted-picker label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.assisted-picker-controls { display: flex; align-items: end; gap: 12px; }
+.assisted-picker-controls select { flex: 1; width: 100%; min-width: 0; border: 1px solid #95afb3; border-radius: 6px; background-color: white; }
+.assisted-picker .ui-button { flex-shrink: 0; }
+.assisted-assignment { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; padding: 18px 20px; border: 1px solid #acc9bf; border-radius: 8px; background: #f4faf7; color: #183d32; }
+.assisted-assignment > div { min-width: 0; overflow-wrap: break-word; }
+.assisted-assignment strong { display: block; font-size: 16px; line-height: 1.5; }
+.assisted-assignment .ui-button { min-height: 44px; border-radius: 8px; }
+.assisted-assignment:focus-within { border-color: #187451; outline: 2px solid #187451; outline-offset: 2px; }
+.assisted-assignment p { margin-top: 4px; font-size: 14px; color: #49656a; }
+.assisted-session { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding: 14px 18px; border-left: 4px solid #147362; background: #e8f6f0; color: #173f37; }
+.assisted-session > div { flex: 1; }
+.assisted-session p { font-size: 12px; font-weight: 700; }
+.assisted-session strong { display: block; font-size: 18px; }
+.assisted-session div > span { font-size: 13px; }
+.assisted-session a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+    .assisted-picker-controls, .assisted-assignment { flex-direction: column; align-items: stretch; }
+    .assisted-assignment { padding: 16px; gap: 12px; }
+    .assisted-session { flex-wrap: wrap; align-items: flex-start; padding: 12px; }
+    .assisted-session > div { flex-basis: calc(100% - 42px); }
+    .assisted-session > a { margin-left: 38px; }
+}
+
+@layer base {
+    /* Clip sideways overflow without creating a scroll container for sticky headers. */
+    html {
+        min-width: 320px;
+        overflow-x: clip;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-background font-body text-on-surface antialiased;
+        min-height: 100dvh;
+        overflow-x: clip;
+    }
+
+    *, ::before, ::after {
+        min-width: 0;
+    }
+
+    button, input, select, textarea {
+        max-width: 100%;
+    }
+
+    p, h1, h2, h3, h4, h5, h6, a, span, dd, dt, label {
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: none;
+    }
+
+    button, [role="button"], [class*="badge"], [class*="status"] {
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
+    }
+}
+
+@layer components {
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+    }
+
+    .auth-input {
+        @apply w-full rounded-lg border-none bg-surface-container-low py-4 pl-12 pr-12 font-medium text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary-container;
+    }
+
+    .app-safe-screen {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .app-game-screen {
+        height: calc(100vh - 64px);
+        height: calc(100dvh - 64px);
+        min-height: 520px;
+    }
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

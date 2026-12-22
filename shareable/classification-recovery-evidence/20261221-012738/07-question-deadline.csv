@@ -1,0 +1,2 @@
+captured_at_utc,assessment_id,student_record_id,progress_id,attempt_number,revision,answered_item_count,reading_seconds,timer_status,question_deadline_ms,worksheet_timer_count,earliest_worksheet_deadline_ms,submission_id,result_rows_for_attempt,reward_rows_for_result,reward_coins_for_result,reward_coins_for_assessment,retake_tokens_remaining
+2026-12-21T01:28:10+00:00,4,2,5,1,1797816489947,1,1,finished,,0,,,0,0,0,0,0

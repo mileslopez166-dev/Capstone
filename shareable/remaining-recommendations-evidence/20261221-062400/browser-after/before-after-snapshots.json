@@ -1,0 +1,1111 @@
+[
+  {
+    "label": "adaptive-initial",
+    "captured_at_utc": "2026-12-21T06:33:03.711Z",
+    "case": "adaptive_resume",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 1797834782105,
+      "submission_id": null,
+      "state": {
+        "phase": "reading",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "running",
+        "sentence_marks": [],
+        "reading_seconds": 0,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  },
+  {
+    "label": "q3-saved-0",
+    "captured_at_utc": "2026-12-21T06:33:04.801Z",
+    "case": "adaptive_resume",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 1797834784285,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [
+          "A"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797834844285,
+        "question_timer_index": 2
+      }
+    }
+  },
+  {
+    "label": "q3-after-reopen",
+    "captured_at_utc": "2026-12-21T06:33:24.666Z",
+    "case": "adaptive_resume",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 1797834803286,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [
+          "A"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797834844285,
+        "question_timer_index": 2
+      }
+    }
+  },
+  {
+    "label": "numeracy-online-answer-0",
+    "captured_at_utc": "2026-12-21T06:33:26.807Z",
+    "case": "num_offline",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "numeracy-online-answer-1",
+    "captured_at_utc": "2026-12-21T06:33:27.190Z",
+    "case": "num_offline",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "numeracy-online-answer-2",
+    "captured_at_utc": "2026-12-21T06:33:27.573Z",
+    "case": "num_offline",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 2,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": {
+              "1-0": {
+                "divisors": [
+                  "2"
+                ],
+                "__timed_out": false
+              }
+            }
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797834926477
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-offline-restored-0",
+    "captured_at_utc": "2026-12-21T06:33:29.338Z",
+    "case": "num_offline",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 3,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": {
+              "1-0": {
+                "divisors": [
+                  "2",
+                  "3"
+                ],
+                "__timed_out": false
+              }
+            }
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797834926477
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-before-lost-confirmation",
+    "captured_at_utc": "2026-12-21T06:34:01.736Z",
+    "case": "num_lost",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 0,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "numeracy-committed-response-lost",
+    "captured_at_utc": "2026-12-21T06:34:02.334Z",
+    "case": "num_lost",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      7
+    ],
+    "assessment_exp": 1750,
+    "total_exp": 1750,
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "wallet": 35,
+    "rank": 1,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 1,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 100,
+      "submission_id": 7,
+      "state": {
+        "page": 1,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "strokes": [],
+            "responses": {
+              "1-0": {
+                "divisors": [
+                  "5"
+                ]
+              },
+              "1-1": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-2": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "1-3": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "9"
+                ]
+              },
+              "1-4": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "1-5": {
+                "divisors": [
+                  "5"
+                ]
+              },
+              "1-6": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-7": {
+                "divisors": [
+                  "3"
+                ]
+              },
+              "1-8": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-9": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "9"
+                ]
+              }
+            }
+          },
+          {
+            "text": "",
+            "strokes": [],
+            "responses": {
+              "0-0": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "9",
+                  "10"
+                ]
+              },
+              "0-1": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "0-2": {
+                "divisors": [
+                  "3",
+                  "9"
+                ]
+              },
+              "0-3": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-4": {
+                "divisors": [
+                  "2",
+                  "3"
+                ]
+              },
+              "0-5": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-6": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-7": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "0-8": {
+                "divisors": [
+                  "3",
+                  "5"
+                ]
+              },
+              "0-9": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-0": {
+                "digit": "3"
+              },
+              "1-1": {
+                "digit": "0"
+              },
+              "1-2": {
+                "digit": "2"
+              },
+              "1-3": {
+                "digit": "0"
+              },
+              "1-4": {
+                "digit": "4"
+              },
+              "1-5": {
+                "digit": "0"
+              },
+              "1-6": {
+                "digit": "2"
+              },
+              "1-7": {
+                "digit": "0"
+              },
+              "1-8": {
+                "digit": "0"
+              },
+              "1-9": {
+                "digit": "0"
+              },
+              "1-10": {
+                "digit": "1"
+              },
+              "1-11": {
+                "digit": "0"
+              },
+              "1-12": {
+                "digit": "3"
+              },
+              "1-13": {
+                "digit": "1"
+              },
+              "1-14": {
+                "digit": "0"
+              }
+            }
+          }
+        ],
+        "phase": "finished",
+        "game_timers": []
+      }
+    }
+  },
+  {
+    "label": "numeracy-after-duplicate-retry",
+    "captured_at_utc": "2026-12-21T06:34:02.801Z",
+    "case": "num_lost",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      7
+    ],
+    "assessment_exp": 1750,
+    "total_exp": 1750,
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "wallet": 35,
+    "rank": 1,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 1,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 100,
+      "submission_id": 7,
+      "state": {
+        "page": 1,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "strokes": [],
+            "responses": {
+              "1-0": {
+                "divisors": [
+                  "5"
+                ]
+              },
+              "1-1": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-2": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "1-3": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "9"
+                ]
+              },
+              "1-4": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "1-5": {
+                "divisors": [
+                  "5"
+                ]
+              },
+              "1-6": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-7": {
+                "divisors": [
+                  "3"
+                ]
+              },
+              "1-8": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-9": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "9"
+                ]
+              }
+            }
+          },
+          {
+            "text": "",
+            "strokes": [],
+            "responses": {
+              "0-0": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "9",
+                  "10"
+                ]
+              },
+              "0-1": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "0-2": {
+                "divisors": [
+                  "3",
+                  "9"
+                ]
+              },
+              "0-3": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-4": {
+                "divisors": [
+                  "2",
+                  "3"
+                ]
+              },
+              "0-5": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-6": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-7": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "0-8": {
+                "divisors": [
+                  "3",
+                  "5"
+                ]
+              },
+              "0-9": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-0": {
+                "digit": "3"
+              },
+              "1-1": {
+                "digit": "0"
+              },
+              "1-2": {
+                "digit": "2"
+              },
+              "1-3": {
+                "digit": "0"
+              },
+              "1-4": {
+                "digit": "4"
+              },
+              "1-5": {
+                "digit": "0"
+              },
+              "1-6": {
+                "digit": "2"
+              },
+              "1-7": {
+                "digit": "0"
+              },
+              "1-8": {
+                "digit": "0"
+              },
+              "1-9": {
+                "digit": "0"
+              },
+              "1-10": {
+                "digit": "1"
+              },
+              "1-11": {
+                "digit": "0"
+              },
+              "1-12": {
+                "digit": "3"
+              },
+              "1-13": {
+                "digit": "1"
+              },
+              "1-14": {
+                "digit": "0"
+              }
+            }
+          }
+        ],
+        "phase": "finished",
+        "game_timers": []
+      }
+    }
+  },
+  {
+    "label": "numeracy-after-retry-and-reward-page",
+    "captured_at_utc": "2026-12-21T06:34:03.417Z",
+    "case": "num_lost",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      7
+    ],
+    "assessment_exp": 1750,
+    "total_exp": 1750,
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "wallet": 35,
+    "rank": 1,
+    "achievement_rows": 1,
+    "achievement_points": 10,
+    "worksheet_attempt_rows": 1,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 100,
+      "submission_id": 7,
+      "state": {
+        "page": 1,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "strokes": [],
+            "responses": {
+              "1-0": {
+                "divisors": [
+                  "5"
+                ]
+              },
+              "1-1": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-2": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "1-3": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "9"
+                ]
+              },
+              "1-4": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "1-5": {
+                "divisors": [
+                  "5"
+                ]
+              },
+              "1-6": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-7": {
+                "divisors": [
+                  "3"
+                ]
+              },
+              "1-8": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-9": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "9"
+                ]
+              }
+            }
+          },
+          {
+            "text": "",
+            "strokes": [],
+            "responses": {
+              "0-0": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "9",
+                  "10"
+                ]
+              },
+              "0-1": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "0-2": {
+                "divisors": [
+                  "3",
+                  "9"
+                ]
+              },
+              "0-3": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-4": {
+                "divisors": [
+                  "2",
+                  "3"
+                ]
+              },
+              "0-5": {
+                "divisors": [
+                  "2",
+                  "3",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-6": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "0-7": {
+                "divisors": [
+                  "2"
+                ]
+              },
+              "0-8": {
+                "divisors": [
+                  "3",
+                  "5"
+                ]
+              },
+              "0-9": {
+                "divisors": [
+                  "2",
+                  "5",
+                  "10"
+                ]
+              },
+              "1-0": {
+                "digit": "3"
+              },
+              "1-1": {
+                "digit": "0"
+              },
+              "1-2": {
+                "digit": "2"
+              },
+              "1-3": {
+                "digit": "0"
+              },
+              "1-4": {
+                "digit": "4"
+              },
+              "1-5": {
+                "digit": "0"
+              },
+              "1-6": {
+                "digit": "2"
+              },
+              "1-7": {
+                "digit": "0"
+              },
+              "1-8": {
+                "digit": "0"
+              },
+              "1-9": {
+                "digit": "0"
+              },
+              "1-10": {
+                "digit": "1"
+              },
+              "1-11": {
+                "digit": "0"
+              },
+              "1-12": {
+                "digit": "3"
+              },
+              "1-13": {
+                "digit": "1"
+              },
+              "1-14": {
+                "digit": "0"
+              }
+            }
+          }
+        ],
+        "phase": "finished",
+        "game_timers": []
+      }
+    }
+  },
+  {
+    "label": "numeracy-before-concurrent",
+    "captured_at_utc": "2026-12-21T06:34:18.875Z",
+    "case": "num_concurrent",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 1750,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 35,
+    "rank": 1,
+    "achievement_rows": 1,
+    "achievement_points": 10,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "literacy-before-submit",
+    "captured_at_utc": "2026-12-21T06:34:51.374Z",
+    "case": "reward_retry",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 3500,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 70,
+    "rank": 1,
+    "achievement_rows": 1,
+    "achievement_points": 10,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "literacy-after-first-submit",
+    "captured_at_utc": "2026-12-21T06:34:51.877Z",
+    "case": "reward_retry",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      9
+    ],
+    "assessment_exp": 300,
+    "total_exp": 3800,
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "wallet": 105,
+    "rank": 1,
+    "achievement_rows": 1,
+    "achievement_points": 10,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": 9,
+      "state": {
+        "phase": "finished",
+        "answers": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        "timer_status": "finished",
+        "reading_seconds": 3
+      }
+    }
+  },
+  {
+    "label": "literacy-after-repeated-submit",
+    "captured_at_utc": "2026-12-21T06:34:52.301Z",
+    "case": "reward_retry",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      9
+    ],
+    "assessment_exp": 300,
+    "total_exp": 3800,
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "wallet": 105,
+    "rank": 1,
+    "achievement_rows": 1,
+    "achievement_points": 10,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": 9,
+      "state": {
+        "phase": "finished",
+        "answers": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        "timer_status": "finished",
+        "reading_seconds": 3
+      }
+    }
+  },
+  {
+    "label": "literacy-reward-state-before-signout",
+    "captured_at_utc": "2026-12-21T06:34:53.024Z",
+    "case": "reward_retry",
+    "actor": "rewards",
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      9
+    ],
+    "assessment_exp": 300,
+    "total_exp": 3800,
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "wallet": 105,
+    "rank": 1,
+    "achievement_rows": 3,
+    "achievement_points": 30,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": 9,
+      "state": {
+        "phase": "finished",
+        "answers": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        "timer_status": "finished",
+        "reading_seconds": 3
+      }
+    }
+  }
+]

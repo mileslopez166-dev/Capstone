@@ -1,0 +1,2 @@
+Recommendation,Test case and input,Expected result,Actual result,Status,Evidence and file path
+"Student and teacher features","F07: Inspect numeracy teacher-label contrast in space, meadow and crystal themes at 1366px and 375px","Teacher label and name have at least 4.5:1 contrast against an opaque panel independent of the theme image; no horizontal page overflow","Teacher label/name contrast 15.44:1 or higher; opaque panel and no horizontal overflow in six theme/viewport combinations.","Passed","F07-ui-measurements.json; F07-*.png"

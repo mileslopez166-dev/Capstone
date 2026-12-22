@@ -160,11 +160,11 @@ class LearningRewardSafeguardsTest extends TestCase
         $this->assertNull(AssessmentCoinRewards::award($submission));
         $this->assertTrue(StudentLeaderboard::entries()->isEmpty());
         $this->actingAs($student)->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 0])->assertForbidden();
-        $this->actingAs($teacher)->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 20])->assertSessionHasNoErrors();
+        $this->actingAs($teacher)->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 20, 'review_reason' => 'Confirmed the original word errors against the reading record.'])->assertSessionHasNoErrors();
         $this->assertSame(20, $student->practiceCoinBalance());
         $this->assertSame(80.0, StudentLeaderboard::entries()->sole()['ranking_score']);
         foreach ([0, 0] as $miscues) {
-            $this->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => $miscues])->assertSessionHasNoErrors();
+            $this->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => $miscues, 'review_reason' => 'Corrected the word errors after checking the observation record.'])->assertSessionHasNoErrors();
         }
         $this->assertSame(35, $student->practiceCoinBalance());
         $this->assertDatabaseCount('practice_coin_transactions', 1);

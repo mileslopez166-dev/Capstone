@@ -1,0 +1,15 @@
+{
+  "laravel_final_tests": 535,
+  "laravel_final_assertions": 14075,
+  "laravel_failures": 0,
+  "javascript_tests": 85,
+  "python_api_contract_tests": 10,
+  "extended_browser_cases": 14,
+  "offline_pdf_checks": 1,
+  "individual_executed_test_rows": 645,
+  "curated_recommendation_rows": 68,
+  "curated_passed_rows": 59,
+  "curated_not_tested_rows": 9,
+  "curated_failed_rows_after_fixes": 0,
+  "all_results_are_local_synthetic_tests": true
+}

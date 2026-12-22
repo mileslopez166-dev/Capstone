@@ -312,7 +312,7 @@
                                         <div class="student-output-details-body border-t border-outline-variant/10 px-5 pb-5">
                                             <x-phil-iri-result :result="$philResult" :submission="$submission" />
                                             <x-assessment-coin-reward :submission="$submission" />
-                                            <x-ml-prediction-result :prediction="$submission->mlPrediction" />
+                                            <x-ml-prediction-result :prediction="$submission->mlPrediction" :submission="$submission" />
                                             <a class="ui-button ui-button-secondary mt-4" href="{{ route('student.tutor.index', ['submission' => $submission->id]) }}"><span class="material-symbols-outlined" aria-hidden="true">chat_bubble_outline</span>Ask Tutor about this assessment</a>
                                             @if ($submission->worksheetAttempt)
                                                 <a class="ui-button ui-button-secondary mt-5" href="{{ route('worksheets.review', $submission->worksheetAttempt) }}"><span class="material-symbols-outlined">fact_check</span>Worksheet Results &amp; Answers</a>

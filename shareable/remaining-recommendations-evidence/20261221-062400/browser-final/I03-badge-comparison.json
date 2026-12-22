@@ -1,0 +1,8 @@
+{
+  "after_retry": [
+    "Unlocked: First successful assessmentOne eligible assessment"
+  ],
+  "after_signin": [
+    "Unlocked: First successful assessmentOne eligible assessment"
+  ]
+}

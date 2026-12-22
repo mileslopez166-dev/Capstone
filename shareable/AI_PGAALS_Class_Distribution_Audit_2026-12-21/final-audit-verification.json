@@ -1,0 +1,11 @@
+{
+  "all_original_evidence_hashes_unchanged": true,
+  "original_source_files_checked": 53,
+  "original_data_models_fitted": 0,
+  "dt_rf_summary_ties_verified": [
+    "literacy",
+    "numeracy"
+  ],
+  "download_copy": "AI_PGAALS_Manuscript_Verified_Class_Distributions_Yellow.docx",
+  "download_copy_matches_reviewed_word_file": true
+}

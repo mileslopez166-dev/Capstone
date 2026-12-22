@@ -1,0 +1,3 @@
+﻿subject,evaluation_id,completed_at_as_exported,labeled_rows,distinct_learner_ids,development_rows,holdout_rows,cv_folds,cv_accuracy,cv_macro_precision,cv_macro_recall,cv_macro_f1,cv_f1_standard_deviation_percentage_points,heldout_accuracy,heldout_distinct_learner_ids
+literacy,39,2026-11-23 00:55:25,94,24,71,23,5,98.82%,98.89%,99.26%,99.00%,2.0,100.00%,5
+numeracy,38,2026-11-09 14:54:56,52,27,38,14,5,97.14%,92.22%,93.33%,92.73%,14.55,100.00%,6

@@ -5,6 +5,13 @@ document.addEventListener('assessment:graded', ({ detail }) => {
     const result = detail?.ml_prediction;
     document.querySelectorAll('[data-ml-live]').forEach(container => {
         container.hidden = false;
+        const comparison = container.querySelector('[data-classification-comparison]');
+        if (comparison && detail?.classification_summary) {
+            comparison.hidden = false;
+            comparison.dataset.status = detail.classification_summary.status;
+            comparison.querySelector('[data-classification-official]').textContent = detail.classification_summary.official_level ?? 'Not available';
+            comparison.querySelector('[data-classification-message]').textContent = detail.classification_summary.message;
+        }
         container.querySelector('[data-ml-unavailable]').hidden = !!result;
         container.querySelector('[data-ml-details]').hidden = !result;
         const evaluation = result?.evaluation;

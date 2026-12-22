@@ -1,0 +1,4 @@
+﻿approach,evaluation_id,evaluated_at_as_exported,interactions,learner_ids,eligible_activities,holdouts,precision_at_5,recall_at_5,ndcg_at_5,catalog_coverage,fallback_rate,response_time_ms,alpha
+content_based,34,2026-11-10 13:10:38,125,30,15,20,13.00%,65.00%,38.92%,73.33%,0.00%,16.18,
+collaborative,35,2026-11-10 13:10:38,125,30,15,20,14.00%,70.00%,46.73%,73.33%,5.00%,15.39,
+hybrid,36,2026-11-10 13:10:38,125,30,15,20,14.00%,70.00%,48.26%,73.33%,5.00%,14.21,0.25

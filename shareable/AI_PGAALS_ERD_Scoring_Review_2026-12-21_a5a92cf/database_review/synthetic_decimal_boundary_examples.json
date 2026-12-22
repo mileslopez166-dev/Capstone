@@ -1,0 +1,191 @@
+[
+    {
+        "path": "comprehension",
+        "raw_percentage": 58.5,
+        "display_2dp": 58.5,
+        "integer_report": 59,
+        "classification": "Frustration"
+    },
+    {
+        "path": "comprehension",
+        "raw_percentage": 58.99,
+        "display_2dp": 58.99,
+        "integer_report": 59,
+        "classification": "Frustration"
+    },
+    {
+        "path": "comprehension",
+        "raw_percentage": 59,
+        "display_2dp": 59,
+        "integer_report": 59,
+        "classification": "Instructional"
+    },
+    {
+        "path": "comprehension",
+        "raw_percentage": 79.5,
+        "display_2dp": 79.5,
+        "integer_report": 80,
+        "classification": "Instructional"
+    },
+    {
+        "path": "comprehension",
+        "raw_percentage": 79.99,
+        "display_2dp": 79.99,
+        "integer_report": 80,
+        "classification": "Instructional"
+    },
+    {
+        "path": "comprehension",
+        "raw_percentage": 79.995,
+        "display_2dp": 80,
+        "integer_report": 80,
+        "classification": "Instructional"
+    },
+    {
+        "path": "comprehension",
+        "raw_percentage": 80,
+        "display_2dp": 80,
+        "integer_report": 80,
+        "classification": "Independent"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 89.5,
+        "display_2dp": 89.5,
+        "integer_report": 90,
+        "classification": "Frustration"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 89.99,
+        "display_2dp": 89.99,
+        "integer_report": 90,
+        "classification": "Frustration"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 89.995,
+        "display_2dp": 90,
+        "integer_report": 90,
+        "classification": "Frustration"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 90,
+        "display_2dp": 90,
+        "integer_report": 90,
+        "classification": "Instructional"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 96.5,
+        "display_2dp": 96.5,
+        "integer_report": 97,
+        "classification": "Instructional"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 96.99,
+        "display_2dp": 96.99,
+        "integer_report": 97,
+        "classification": "Instructional"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 96.995,
+        "display_2dp": 97,
+        "integer_report": 97,
+        "classification": "Instructional"
+    },
+    {
+        "path": "oral_word_reading",
+        "raw_percentage": 97,
+        "display_2dp": 97,
+        "integer_report": 97,
+        "classification": "Independent"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 59.49,
+        "display_2dp": 59.49,
+        "integer_report": 59,
+        "classification": "Beginning"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 59.5,
+        "display_2dp": 59.5,
+        "integer_report": 60,
+        "classification": "Developing"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 59.99,
+        "display_2dp": 59.99,
+        "integer_report": 60,
+        "classification": "Developing"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 60,
+        "display_2dp": 60,
+        "integer_report": 60,
+        "classification": "Developing"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 74.49,
+        "display_2dp": 74.49,
+        "integer_report": 74,
+        "classification": "Developing"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 74.5,
+        "display_2dp": 74.5,
+        "integer_report": 75,
+        "classification": "Proficient"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 74.99,
+        "display_2dp": 74.99,
+        "integer_report": 75,
+        "classification": "Proficient"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 75,
+        "display_2dp": 75,
+        "integer_report": 75,
+        "classification": "Proficient"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 89.49,
+        "display_2dp": 89.49,
+        "integer_report": 89,
+        "classification": "Proficient"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 89.5,
+        "display_2dp": 89.5,
+        "integer_report": 90,
+        "classification": "Advanced"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 89.99,
+        "display_2dp": 89.99,
+        "integer_report": 90,
+        "classification": "Advanced"
+    },
+    {
+        "path": "numeracy",
+        "raw_percentage": 90,
+        "display_2dp": 90,
+        "integer_report": 90,
+        "classification": "Advanced"
+    }
+]

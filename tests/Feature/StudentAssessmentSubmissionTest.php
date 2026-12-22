@@ -258,6 +258,33 @@ class StudentAssessmentSubmissionTest extends TestCase
         $this->assertSame(2, substr_count($response->getContent(), 'data-sync-scroll="oral-story">'));
     }
 
+    public function test_legacy_oral_reading_passage_saved_in_instructions_is_still_displayed(): void
+    {
+        $teacher = User::factory()->teacher()->create();
+        $student = User::factory()->create();
+
+        $assessment = Assessment::query()->create([
+            'created_by' => $teacher->id,
+            'title' => 'Legacy Oral Story Check',
+            'subject' => 'literacy',
+            'quiz_type' => 'multiple_choice',
+            'delivery_method' => 'manual',
+            'assessment_type' => 'oral_reading',
+            'target_section' => 'all',
+            'story_title' => 'A Saved Passage',
+            'story_description' => null,
+            'instructions' => 'This passage was saved before the story field update.',
+            'status' => 'published',
+            'manual_questions' => [],
+        ]);
+
+        $this->actingAs($student)
+            ->get(route('student.assessments.show', $assessment))
+            ->assertOk()
+            ->assertSeeText('This passage was saved before the story field update.')
+            ->assertSee('data-sync-scroll="oral-story"', false);
+    }
+
     public function test_flashcards_assessment_uses_the_river_log_crossing_game(): void
     {
         $teacher = User::factory()->teacher()->create();

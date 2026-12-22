@@ -167,6 +167,12 @@ class WorksheetController extends Controller
             'attempt_key' => ['required', 'uuid'], 'revision' => ['required', 'integer', 'min:1', 'max:9007199254740991'],
             'page' => ['required', 'integer', 'min:0', 'max:'.($count - 1)],
             'step' => ['sometimes', 'required', Rule::in(['read', 'answer'])],
+            'game_timers' => ['sometimes', 'array', 'max:2000'],
+            'game_timers.*' => ['integer', 'min:1', 'max:9007199254740991'],
+            'game_cursor' => ['sometimes', 'required', 'array:page,key,checked'],
+            'game_cursor.page' => ['required_with:game_cursor', 'integer', 'min:0', 'max:'.($count - 1)],
+            'game_cursor.key' => ['required_with:game_cursor', 'string', 'max:20'],
+            'game_cursor.checked' => ['required_with:game_cursor', 'boolean'],
             'pages' => ['required', 'array', 'size:'.$count],
             'pages.*' => ['required', 'array:text,strokes,answers,shading,responses'],
             'pages.*.responses' => ['sometimes', 'array', 'max:100'],
@@ -187,6 +193,13 @@ class WorksheetController extends Controller
             'pages.*.strokes.*.points.*.*' => ['required', 'numeric', 'between:0,1'],
         ]);
         abort_unless(array_keys($data['pages']) === range(0, $count - 1), 422, 'Invalid worksheet pages.');
+        foreach ($data['game_timers'] ?? [] as $key => $deadline) {
+            abort_unless(preg_match('/^(\d{1,3}):(\d{1,3}-\d{1,3})$/', (string) $key, $match)
+                && isset($templates[(int) $match[1]]['responses'][$match[2]]['game']), 422, 'Invalid question timer.');
+        }
+        if (isset($data['game_cursor'])) {
+            abort_unless(isset($templates[$data['game_cursor']['page']]['responses'][$data['game_cursor']['key']]['game']), 422, 'Invalid game position.');
+        }
         foreach ($data['pages'] as $pageIndex => &$page) {
             $page['text'] = $page['text'] ?? '';
             if (isset($page['responses'])) {
@@ -225,7 +238,9 @@ class WorksheetController extends Controller
             $progress = $this->progress($student, $assessment, $data['attempt_key']);
             abort_if($progress->submission_id || WorksheetAttempt::where('progress_id', $progress->id)->exists(), 409, 'Worksheet already submitted.');
             if ($data['revision'] > $progress->revision) {
-                $progress->update(['revision' => $data['revision'], 'state' => ['pages' => $data['pages'], 'page' => $data['page'], 'step' => $data['step'] ?? 'read', 'phase' => 'questions']]);
+                $timers = array_replace($data['game_timers'] ?? [], $progress->state['game_timers'] ?? []);
+                $progress->update(['revision' => $data['revision'], 'state' => ['pages' => $data['pages'], 'page' => $data['page'], 'step' => $data['step'] ?? 'read', 'phase' => 'questions', 'game_timers' => $timers,
+                    ...(isset($data['game_cursor']) ? ['game_cursor' => $data['game_cursor']] : [])]]);
                 $progress->recordAssistance($request->user());
             }
 
@@ -280,7 +295,8 @@ class WorksheetController extends Controller
                 'score' => $grading['correct'] ?? null,
                 'reviewed_at' => $grading ? now() : null,
             ]);
-            $progress->update(['revision' => $data['revision'], 'state' => ['pages' => $data['pages'], 'page' => $data['page'], 'step' => 'answer', 'phase' => 'finished']]);
+            $progress->update(['revision' => $data['revision'], 'state' => ['pages' => $data['pages'], 'page' => $data['page'], 'step' => 'answer', 'phase' => 'finished',
+                'game_timers' => array_replace($data['game_timers'] ?? [], $progress->state['game_timers'] ?? [])]]);
             $progress->recordAssistance($request->user());
 
             $submission = null;
@@ -405,6 +421,7 @@ class WorksheetController extends Controller
             }
         }
 
-        return back()->with('status', 'Worksheet score saved.');
+        return back()->with('status', $submission ? 'Worksheet score saved.'
+            : 'This worksheet has already been graded. The saved score was not changed.');
     }
 }

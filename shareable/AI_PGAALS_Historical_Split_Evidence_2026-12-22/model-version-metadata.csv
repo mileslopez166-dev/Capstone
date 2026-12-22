@@ -1,0 +1,7 @@
+﻿subject,algorithm,version,evaluation_reference,dataset_fingerprint_saved,fingerprint_independently_recomputed,seed_saved,folds_saved,training_date_saved,artifact_path_saved,artifact_available_locally
+literacy,Decision Tree,20261109T082917Z,37,53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d,Not verified,42,5,2026-11-09T08:29:17.995035+00:00,/models/literacy/20261109T082917Z/decision_tree.pkl,False
+literacy,Random Forest,20261109T082917Z,37,53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d,Not verified,42,5,2026-11-09T08:29:17.995035+00:00,/models/literacy/20261109T082917Z/random_forest.pkl,False
+literacy,SVM,20261109T082917Z,37,53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d,Not verified,42,5,2026-11-09T08:29:17.995035+00:00,/models/literacy/20261109T082917Z/svm.pkl,False
+numeracy,Decision Tree,20261109T145443Z,38,b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a,Not verified,42,5,2026-11-09T14:54:43.778107+00:00,/models/numeracy/20261109T145443Z/decision_tree.pkl,False
+numeracy,Random Forest,20261109T145443Z,38,b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a,Not verified,42,5,2026-11-09T14:54:43.778107+00:00,/models/numeracy/20261109T145443Z/random_forest.pkl,False
+numeracy,SVM,20261109T145443Z,38,b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a,Not verified,42,5,2026-11-09T14:54:43.778107+00:00,/models/numeracy/20261109T145443Z/svm.pkl,False

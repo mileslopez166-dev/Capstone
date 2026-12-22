@@ -27,9 +27,10 @@
         $isFlashcards = ($assessment->quiz_type ?? 'multiple_choice') === 'flashcards';
         $isReadingRally = in_array($assessment->quiz_type, ['reading_rally', 'word_rescue', 'treasure_quest'], true);
         $isFishing = ! $isOralReading && ! $isFlashcards && ! $isReadingRally;
-        $storyDescription = $assessment->story_description;
-        $hasReadingStage = ($storyTitle || $storyDescription) && ! $isListeningComprehension;
-        $storyText = $storyDescription ?: $assessment->instructions;
+        // Keep legacy oral-reading assessments readable when their passage was
+        // saved in instructions instead of story_description.
+        $storyText = $assessment->readingPassage();
+        $hasReadingStage = $storyText !== '' && ! $isListeningComprehension;
         $storyParagraphs = collect(preg_split('/\R{2,}/u', trim($storyText ?? '')))
             ->filter(fn (string $paragraph): bool => trim($paragraph) !== '');
         $storyReadOnlyHtml = $storyParagraphs
@@ -766,6 +767,8 @@
                         questionTimerBadge.hidden = false;
                         updateQuestionTimer();
                         if (questionDeadline > Date.now()) questionTimer = setInterval(updateQuestionTimer, 250);
+                        // Save a newly started deadline immediately, including before the first answer.
+                        if (!canResume) persistProgress();
                     }
 
                     function timeoutCurrentQuestion() {
@@ -1016,6 +1019,13 @@
                         const savedQuestionIndex = Number(state.question_timer_index);
                         questionDeadline = Number.isFinite(savedQuestionDeadline) && savedQuestionDeadline > 0 ? savedQuestionDeadline : null;
                         questionTimerIndex = Number.isInteger(savedQuestionIndex) && savedQuestionIndex >= 0 ? savedQuestionIndex : null;
+                        // Adaptive order can skip earlier bank items. Resume the item
+                        // whose saved deadline is active instead of granting another
+                        // item a fresh time allowance on reload.
+                        if (savedPhase === 'questions' && questionDeadline !== null && questionTimerIndex !== null
+                            && questionTimerIndex < targetsNeeded && capturedAnswers[questionTimerIndex] === undefined) {
+                            currentQuestionIndex = questionTimerIndex;
+                        }
                         storyReaderText?.querySelectorAll('.story-sentence').forEach((sentence, index) => setSentenceMark(sentence, Number(state.sentence_marks?.[index] || 0)));
                         storyReaderText?.querySelectorAll('.story-word').forEach((word, index) => setWordMark(word, Number(state.word_marks?.[index] || 0)));
                         storyReaderText?.querySelectorAll('.story-sentence').forEach(syncSentenceMark);

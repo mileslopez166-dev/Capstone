@@ -1,0 +1,15 @@
+id,scenario,expected,actual,result,evidence
+"C1","Conflicting prediction reviewed; official result retained","Official Frustration; ML Independent; one teacher review","Both labels retained and one review exported","PASS","01-conflict-review.csv"
+"C2","Teacher review on mobile","No horizontal page overflow","375px view fits; history scrolls within its table","PASS","03-review-mobile.png"
+"C3","Teacher correction refreshes ML inputs","Corrected 97% official result and a current prediction","Correction history exported; comparison status matching","PASS","04-oral_correction.csv"
+"C4","Correction retained during ML outage","Corrected 95% official result; previous ML marked outdated","Correction history exported; comparison status outdated","PASS","04-oral_unavailable.csv"
+"R1","Reading timer survives reload","Elapsed time retained and timer paused on page exit","Paused at 00:01; no elapsed reset","PASS","05-reading-timer-paused-after-reload.png"
+"R2","Offline answer, page close, reconnect and reopen","Local answer restored and synced to same attempt","Two answers retained; one progress row; zero completed results","PASS","06-after-offline.csv"
+"R3","Question deadline survives refresh and expires","Original deadline retained; expired question recorded TIMEOUT","Same deadline verified; timeout saved","PASS","07-question-deadline.csv"
+"R4","Submission commits but its response is lost; retry saving","Same result returned; no extra rewards or attempt consumed","One result and one reward remain; 35 coins unchanged","PASS","08-after-retry.csv"
+"R5","Simultaneous duplicate requests from two tabs and two PHP servers","One result and reward; no additional retake token","Both requests succeeded; 1 result and 1 reward row","PASS","09-two-tabs.csv"
+"R6","Numeracy timer survives refresh","Same saved deadline; expired item records timeout","Saved deadline preserved and timeout flag retained","PASS","10-numeracy-timer.csv"
+"FAIL","Browser run","All scenarios pass","Browser JavaScript errors: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.; Failed to read the 'localStorage' property from 'Window': Access is denied for this document.; Failed to read the 'localStorage' property from 'Window': Access is denied for this document.; Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+
+4 !== 0
+","FAIL","failure.png"

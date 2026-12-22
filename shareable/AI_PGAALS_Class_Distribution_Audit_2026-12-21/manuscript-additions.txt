@@ -1,0 +1,51 @@
+Verification of Class Distributions and Evaluation Partitions
+
+The following supplementary tables reconcile the manuscript with saved evaluation 37 (Literacy, version 20261109T082917Z) and evaluation 38 (Numeracy, version 20261109T145443Z). All three algorithm-version records within each run contain matching dataset metadata, dataset fingerprint, random seed 42 and a reported five-fold stratified learner-grouped protocol. Verification below concerns saved historical metadata and arithmetic; the original evaluation-input records and split/fold rosters were not available for an independent row-level recount. Later evaluation runs and the separate 44,497-row legacy baseline are not substituted for these runs.
+
+Table 10A. Saved Overall Class Distributions and Unique-Learner Availability
+
+The overall record and learner totals are verified against the saved run metadata, not newly counted from the original input rows. A learner may have records in more than one proficiency class, so unique-learner counts by class can overlap and must not be summed as though the classes contained disjoint learners. Zero Advanced records imply zero Advanced learners in this Numeracy dataset.
+
+[TO BE COMPLETED: Retrieve the exact original input snapshot for each named run and privately count distinct learner groups within each proficiency class. Publish only aggregate counts; do not insert names, student IDs or group-code values into the manuscript.]
+
+Table 10B. Record Counts by Class in Development and Held-Out Partitions
+
+Overall class counts come from dataset_info.class_distribution. Held-out counts come from the recommended Decision Tree's saved per-class support and confusion-matrix row totals. Development counts are derived as overall minus held-out counts. Thus Literacy development counts are 32 + 16 + 26 = 74, and its held-out counts are 3 + 5 + 6 = 14. Numeracy development counts are 25 + 7 + 6 + 0 = 38, and held-out counts are 11 + 3 + 0 + 0 = 14. These are evidence-derived partition counts, not an independently recounted split roster.
+
+The allocation tables are shared at run level because the three algorithm records share the same dataset metadata and current comparison code creates one common development/held-out split before fitting candidates. Exact historical membership equality remains Not verified without archived row assignments. Only the recommended Decision Tree has saved final-holdout performance results; no Random Forest or SVM holdout performance is inferred from these allocation tables.
+
+Table 10C. Unique-Learner Totals and Historical Overlap Verification
+
+[TO BE COMPLETED: Obtain the original development/held-out learner assignments and per-fold training/validation assignments for both runs. Verify zero learner overlap and count learners in each partition directly. Development learner totals are not filled by subtracting aggregate counts because historical disjointness has not been independently verified. Original per-fold class distributions remain Not verified; Appendix J records their availability.]
+
+The reviewed comparison code uses GroupShuffleSplit(test_size=0.2, random_state=42) for the holdout, grouping by learner. This is a learner-grouped holdout and is not a stratified record-level 80/20 split; its record proportions need not equal 80% and 20%. Development cross-validation uses StratifiedGroupKFold with shuffling, seed 42 and learner groups supplied to both GridSearchCV and cross_validate. The code permits fewer than five folds when group support is insufficient, although both saved runs explicitly report five folds.
+
+Median imputation is inside each candidate pipeline, and SVM standard scaling is also inside its pipeline, so those learned transformations are fitted within each training fold. Numeric coercion, duplicate removal and selection of nonempty feature columns occur before splitting. Hyperparameter selection and the reported cross-validation mean reuse the development folds, so the mean is not a nested-cross-validation estimate. Deployment artifacts are refitted on the full dataset; the final-holdout result is computed using a separate winner clone fitted only on development data. Historical execution cannot be independently reconstructed without the original inputs, assignments and runtime versions.
+
+Advanced has zero records in the complete Numeracy run and therefore no Advanced performance was evaluated. The Numeracy held-out set also contains zero Proficient records: Proficient is represented in the overall/development data, but its held-out performance is not established. Zero-support precision/recall/F1 placeholders must not be interpreted as measured class performance. Original validation-fold class coverage remains Not verified.
+
+Figure 60 verification note: the original embedded report displays 0.976, while evaluation 37 and the matching Decision Tree model-version record store mean cross-validation Macro F1 = 0.9748429348429348 (97.48429348429348%). Correct rounding is 0.975 to three decimals or 97.5% to one decimal. The Random Forest record stores the identical mean, supporting a tie on the recorded cross-validation metric, not proof of identical per-fold predictions. The original image is retained as historical evidence; the discrepancy is not explained by rounding the saved value.
+
+[TO BE COMPLETED: Retrieve the original report-generation output or a genuine corrected export for version 20261109T082917Z to resolve the 0.976 displayed in Figure 60. Replace the figure only with authentic same-run evidence; do not generate a new historical screenshot.]
+
+APPENDIX J
+
+CLASS DISTRIBUTION AND EVALUATION EVIDENCE VERIFICATION
+
+This supplementary appendix records the evidence available for the historical Literacy and Numeracy comparisons. The audit did not modify original datasets, retrain a model or construct replacement historical splits. Every Not verified entry identifies evidence that was unavailable in the inspected local files and supplied database exports.
+
+Table J.1. Availability of Original Five-Fold Training and Validation Distributions
+
+Fold numbers 1-5 reflect the reported fold count only. No original fold membership or class counts are asserted. The audit did not infer fold scores from the saved mean and standard deviation. Advanced's zero overall count establishes its absence from this Numeracy dataset; no validation result for Advanced is claimed.
+
+[TO BE COMPLETED: Obtain the original run input snapshot, row order, holdout membership, per-fold training/validation membership, and true/predicted labels or per-fold score logs. Match them to the saved run fingerprint and historical Python, pandas, scikit-learn and code versions. Privately verify group disjointness and produce class/learner counts for every fold; replace Table J.1 with those verified aggregate counts.]
+
+Table J.2. Historical Run Provenance and Saved Comparison Metrics
+
+Evidence sources: supplied ai_model_evaluations.csv entries 37 and 38; matching ai_model_versions.csv entries for the three algorithms in each named version; training/model_comparison.py; app/Support/AlgorithmEvaluationService.php; and the existing evaluation-report Markdown files and Figure 60 image. A separate audit package contains aggregate CSV tables, full dataset fingerprints and SHA-256 source-file hashes. No learner identifiers are reproduced in this appendix.
+
+The available processed clean_dataset.csv and ai_pgaals_training_dataset.csv each contain 44,497 rows. They belong to the separate legacy reading_level_random_forest_v1 pipeline, whose training code uses a stratified record-level train_test_split rather than learner-grouped five-fold comparison. Their processed codes are not verified individual-pupil counts and cannot establish the 88-record Literacy or 52-record Numeracy comparison assignments. The two requested historical model directories, original comparison-input snapshots and original assignment files were not found locally. The later database submission export is not a time-frozen copy of either training run.
+
+A synthetic code check using current pandas 3.0.6 and scikit-learn 1.9.1 confirmed no learner overlap in the current split/fold implementation and identical repeated fold lists for the three candidates. This check fitted no models and did not recreate either historical evaluation. Those current library versions must not be represented as verified versions of the November runs.
+
+[TO BE COMPLETED: Confirm that AI_PGAALS_Manuscript_Organized.docx is the intended manuscript source, or merge these highlighted changes into the latest authorized manuscript. Update the Table of Contents, List of Tables and page numbers for Tables 10A-10C and Appendix J after Word repaginates the document.]

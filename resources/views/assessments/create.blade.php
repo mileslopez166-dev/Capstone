@@ -518,6 +518,7 @@
         function toggleQuestionBuilder() {
             const requiresQuestions = assessmentTypeRequiresQuestions();
             const allowsAutomatic = selectedAssessmentType() === 'silent_reading';
+            storyDescriptionInput.required = selectedAssessmentType() === 'oral_reading';
             questionSelection.querySelector('[value="automatic"]').disabled = !allowsAutomatic;
             if (!allowsAutomatic) questionSelection.value = 'fixed';
             updateStorySetPreview();

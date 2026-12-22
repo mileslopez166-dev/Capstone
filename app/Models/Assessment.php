@@ -117,6 +117,20 @@ class Assessment extends Model
         return (int) $this->retry_limit >= self::UNLIMITED_RETRY_LIMIT;
     }
 
+    /**
+     * Return the passage used by reading assessments, including legacy records
+     * that stored it in the instructions column before story_description was
+     * required by the builder.
+     */
+    public function readingPassage(): string
+    {
+        $description = trim((string) ($this->story_description ?? ''));
+
+        return $description !== ''
+            ? $description
+            : trim((string) ($this->instructions ?? ''));
+    }
+
     public function retryLimitFormValue(): string
     {
         return $this->hasUnlimitedRetries() ? 'unlimited' : (string) (int) $this->retry_limit;

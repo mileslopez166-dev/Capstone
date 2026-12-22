@@ -1,0 +1,124 @@
+{
+  "environment": "Local dedicated synthetic MySQL; browser ML responses controlled; not a live-server test",
+  "date_utc": "2026-12-21T06:39:13.772Z",
+  "results": [
+    {
+      "id": "I01",
+      "recommendation": "Assessment interruption and retry",
+      "input": "Answer Q1 correctly; save active bank item Q3 with 60-second deadline; close and reopen after 18 seconds",
+      "expected": "Restore Q3 and its original deadline, with approximately 42 seconds remaining; Q1 answer retained",
+      "status": "Passed",
+      "actual": "{\"active_question\":\"QA Q3 challenging\",\"remaining_seconds\":40,\"closed_duration_seconds\":20,\"deadline_unchanged\":true,\"answer1\":\"A\"}",
+      "evidence": "I01-measurements.json; I01-before-close-Q3.png; I01-after-reopen.png"
+    },
+    {
+      "id": "I02",
+      "recommendation": "Assessment interruption and retry",
+      "input": "Numeracy: select an option online, another offline; close, reconnect and reopen in the same browser",
+      "expected": "Both selections and the original item deadline restored to the same attempt",
+      "status": "Passed",
+      "actual": "Two selected divisors restored and synchronized; one attempt, no result, original deadline unchanged. Recovery required the same browser and reconnection.",
+      "evidence": "I02-numeracy-offline-restored.png; before-after-snapshots.json"
+    },
+    {
+      "id": "I03",
+      "recommendation": "Assessment interruption and retry",
+      "input": "Numeracy: discard confirmation after server commit; retry; refresh; sign out and sign in",
+      "expected": "One worksheet/result/reward, same EXP, wallet, rank and earned badge state after retry and login",
+      "status": "Passed",
+      "actual": "One result, one worksheet and one coin transaction; 1750 assessment EXP and 35 coins. Totals, rank and badges unchanged after refresh/sign-in.",
+      "evidence": "before-after-snapshots.json; I03-badge-comparison.json; I03-numeracy-profile-after-signin.png"
+    },
+    {
+      "id": "I04",
+      "recommendation": "Assessment interruption and retry",
+      "input": "Numeracy: simultaneous identical submissions from two tabs and two independent PHP servers",
+      "expected": "Both calls return the same worksheet; one result/reward; no duplicate EXP or coins",
+      "status": "Passed",
+      "actual": "Both HTTP 200 responses reference the same worksheet. One result/reward; EXP delta 1750; wallet delta 35.",
+      "evidence": "before-after-snapshots.json; I04-concurrent-numeracy-profile.png"
+    },
+    {
+      "id": "I05",
+      "recommendation": "Rewards, privacy and security",
+      "input": "Literacy: submit six correct answers, repeat the same request, refresh and sign in again",
+      "expected": "Exactly 300 assessment EXP and 35 coins once; same saved result, wallet, rank and badge state",
+      "status": "Passed",
+      "actual": "One result and one reward; 300 assessment EXP and 35 coins. Wallet, total EXP, rank and badge list unchanged by repeat, refresh and sign-in.",
+      "evidence": "before-after-snapshots.json; I05-literacy-profile-after-signin.png"
+    },
+    {
+      "id": "C01",
+      "recommendation": "Classification conflict and teacher review",
+      "input": "Inspect Literacy agreement/disagreement and Numeracy agreement/disagreement; record owner-teacher review",
+      "expected": "Separate official and ML labels; matching/disagreement status correct; review keeps official result",
+      "status": "Passed",
+      "actual": "All four cases displayed the expected status/official label. Teacher reviews retained Frustration and Beginning and exported review history. Teacher dashboard loaded.",
+      "evidence": "C01-*.csv; C01-*.png"
+    },
+    {
+      "id": "C02",
+      "recommendation": "Classification conflict and teacher review",
+      "input": "Correct two oral records to 97% and 95%; ML fixture deliberately unavailable for 95%",
+      "expected": "Correction saved with reason/history; 97% prediction current; 95% prediction outdated; rewards issued after confirmation",
+      "status": "Passed",
+      "actual": "97% correction produced matching/current prediction. 95% correction remained official while old ML was outdated; both correction histories exported. Reward details also checked by backend tests.",
+      "evidence": "C02-oral_correction.csv; C02-oral_unavailable.csv; C02-*.png"
+    },
+    {
+      "id": "F01",
+      "recommendation": "Student and teacher features",
+      "input": "Open teacher learning dashboard on desktop/mobile and attempt access as student",
+      "expected": "Teacher miscue/competency evidence visible; student access denied; no page overflow",
+      "status": "Passed",
+      "actual": "Teacher dashboard showed competency and miscue sections on 1366px/375px views; student request returned HTTP 403.",
+      "evidence": "F01-teacher-learning-desktop.png; F01-teacher-learning-mobile.png"
+    },
+    {
+      "id": "F02",
+      "recommendation": "Student and teacher features",
+      "input": "Narration start/stop, no installed voice, and unavailable speech API using controlled browser API fixtures",
+      "expected": "Start requests speech, Stop cancels; missing voice/API presents readable fallback",
+      "status": "Passed",
+      "actual": "Controlled API: start invoked speech once, Stop cancelled it; no-voice fallback appeared; unavailable API disabled Listen. Audible real-device output was not assessed.",
+      "evidence": "F02-narration-stopped.png; F02-no-voice-fallback.png"
+    },
+    {
+      "id": "F03",
+      "recommendation": "Student and teacher features",
+      "input": "Download an authorized Numeracy worksheet PDF for subsequent offline opening",
+      "expected": "HTTP 200 PDF attachment with a valid PDF header",
+      "status": "Passed",
+      "actual": "Downloaded 470574 bytes as a PDF attachment. Offline open/render is recorded separately by the PDF verification command.",
+      "evidence": "F03-numeracy-worksheet.pdf"
+    },
+    {
+      "id": "F04",
+      "recommendation": "Student and teacher features",
+      "input": "Clock-controlled test of 20 active minutes, then acknowledgement",
+      "expected": "Reminder hidden before 20 minutes, visible at threshold, hidden/reset after acknowledgement",
+      "status": "Passed",
+      "actual": "With the browser clock advanced through active intervals, reminder was hidden at 19:55, visible at 20:00 and reset by I took a break. This is accelerated timing verification.",
+      "evidence": "F04-twenty-minute-reminder.png"
+    },
+    {
+      "id": "F05",
+      "recommendation": "Student and teacher features",
+      "input": "Inspect practice text contrast, primary controls, saved-progress feedback and desktop/mobile layout",
+      "expected": "Selected primary controls at least 48px; normal text contrast at least 4.5:1; no horizontal page overflow",
+      "status": "Passed",
+      "actual": "Selected text contrast 15.53:1; sampled primary controls meet 48px; no page overflow at 375px. This is a sampled check, not a complete accessibility certification.",
+      "evidence": "F05-ui-measurements.json; F05-student-desktop.png; F05-student-mobile.png"
+    },
+    {
+      "id": "F06",
+      "recommendation": "Student and teacher features",
+      "input": "Forgot-password page, visible back-to-login link, registration layout at desktop/mobile widths",
+      "expected": "Both forms render; back link leads to login; no horizontal page overflow",
+      "status": "Passed",
+      "actual": "Password recovery and registration forms rendered at desktop/mobile widths; Back to login opened /login. Valid/mismatched/duplicate/pending registration and reset flows are covered in backend evidence.",
+      "evidence": "F06-forgot-password-desktop.png; F06-forgot-password-mobile.png; F06-register-mobile.png"
+    }
+  ],
+  "js_errors": []
+}

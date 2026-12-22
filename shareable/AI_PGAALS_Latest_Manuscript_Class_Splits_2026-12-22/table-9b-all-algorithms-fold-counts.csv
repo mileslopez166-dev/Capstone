@@ -1,0 +1,106 @@
+﻿subject,model_version,algorithm,reported_fold,class,training_records,validation_records,training_unique_learners,validation_unique_learners,learner_overlap,basis
+literacy,20261109T082917Z,Decision Tree,1,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,2,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,3,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,4,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,5,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,1,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,2,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,3,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,4,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,5,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,1,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,2,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,3,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,4,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,5,Frustration,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,1,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,2,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,3,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,4,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,5,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,1,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,2,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,3,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,4,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,5,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,1,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,2,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,3,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,4,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,5,Instructional,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,1,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,2,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,3,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,4,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Decision Tree,5,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,1,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,2,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,3,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,4,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,Random Forest,5,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,1,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,2,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,3,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,4,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+literacy,20261109T082917Z,SVM,5,Independent,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,1,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,2,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,3,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,4,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,5,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,1,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,2,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,3,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,4,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,5,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,1,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,2,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,3,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,4,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,5,Beginning,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,1,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,2,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,3,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,4,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,5,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,1,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,2,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,3,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,4,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,5,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,1,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,2,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,3,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,4,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,5,Developing,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,1,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,2,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,3,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,4,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,5,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,1,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,2,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,3,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,4,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,5,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,1,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,2,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,3,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,4,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,5,Proficient,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,1,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,2,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,3,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,4,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Decision Tree,5,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,1,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,2,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,3,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,4,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,Random Forest,5,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,1,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,2,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,3,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,4,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.
+numeracy,20261109T145443Z,SVM,5,Advanced,Not verified,Not verified,Not verified,Not verified,Not verified,Five reported folds; no original fold roster. No replacement split generated.

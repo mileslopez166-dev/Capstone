@@ -141,7 +141,7 @@ class AssessmentCoinRewardsTest extends TestCase
                 ]])->assertOk()->assertJsonPath('coins_earned', 0)->assertJsonPath('coins_pending', true);
             $submission = $progress->fresh()->submission;
             $this->assertNull($submission->coinReward);
-            $grade = ['word_count' => 100, 'miscues' => $miscues];
+            $grade = ['word_count' => 100, 'miscues' => $miscues, 'review_reason' => 'Confirmed the oral reading observations for this reward test.'];
             $this->patch(route('teacher.phil-iri.update', $submission), $grade)->assertForbidden();
             $this->actingAs(User::factory()->teacher()->create())->patch(route('teacher.phil-iri.update', $submission), $grade)->assertNotFound();
             $this->actingAs($teacher)->patch(route('teacher.phil-iri.update', $submission), $grade)->assertSessionHasNoErrors();

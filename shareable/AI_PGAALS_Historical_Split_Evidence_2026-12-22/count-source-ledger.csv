@@ -1,0 +1,22 @@
+﻿subject,class,partition,value,basis,exact_source_field,independently_recounted_from_original_assignments
+literacy,Frustration,Overall,35,S: stored class_distribution,ai_model_evaluations.csv[id=37].dataset_info.class_distribution.Frustration,Not verified
+literacy,Frustration,Development,32,C: subtraction,ai_model_evaluations.csv[id=37].dataset_info.class_distribution / final_test_metrics.per_class.Frustration.support,Not verified
+literacy,Frustration,Heldout,3,S: stored per-class support; checked against confusion-matrix row,ai_model_evaluations.csv[id=37].final_test_metrics.per_class.Frustration.support,Not verified
+literacy,Instructional,Overall,21,S: stored class_distribution,ai_model_evaluations.csv[id=37].dataset_info.class_distribution.Instructional,Not verified
+literacy,Instructional,Development,16,C: subtraction,ai_model_evaluations.csv[id=37].dataset_info.class_distribution / final_test_metrics.per_class.Instructional.support,Not verified
+literacy,Instructional,Heldout,5,S: stored per-class support; checked against confusion-matrix row,ai_model_evaluations.csv[id=37].final_test_metrics.per_class.Instructional.support,Not verified
+literacy,Independent,Overall,32,S: stored class_distribution,ai_model_evaluations.csv[id=37].dataset_info.class_distribution.Independent,Not verified
+literacy,Independent,Development,26,C: subtraction,ai_model_evaluations.csv[id=37].dataset_info.class_distribution / final_test_metrics.per_class.Independent.support,Not verified
+literacy,Independent,Heldout,6,S: stored per-class support; checked against confusion-matrix row,ai_model_evaluations.csv[id=37].final_test_metrics.per_class.Independent.support,Not verified
+numeracy,Beginning,Overall,36,S: stored class_distribution,ai_model_evaluations.csv[id=38].dataset_info.class_distribution.Beginning,Not verified
+numeracy,Beginning,Development,25,C: subtraction,ai_model_evaluations.csv[id=38].dataset_info.class_distribution / final_test_metrics.per_class.Beginning.support,Not verified
+numeracy,Beginning,Heldout,11,S: stored per-class support; checked against confusion-matrix row,ai_model_evaluations.csv[id=38].final_test_metrics.per_class.Beginning.support,Not verified
+numeracy,Developing,Overall,10,S: stored class_distribution,ai_model_evaluations.csv[id=38].dataset_info.class_distribution.Developing,Not verified
+numeracy,Developing,Development,7,C: subtraction,ai_model_evaluations.csv[id=38].dataset_info.class_distribution / final_test_metrics.per_class.Developing.support,Not verified
+numeracy,Developing,Heldout,3,S: stored per-class support; checked against confusion-matrix row,ai_model_evaluations.csv[id=38].final_test_metrics.per_class.Developing.support,Not verified
+numeracy,Proficient,Overall,6,S: stored class_distribution,ai_model_evaluations.csv[id=38].dataset_info.class_distribution.Proficient,Not verified
+numeracy,Proficient,Development,6,C: subtraction,ai_model_evaluations.csv[id=38].dataset_info.class_distribution / final_test_metrics.per_class.Proficient.support,Not verified
+numeracy,Proficient,Heldout,0,S: stored per-class support; checked against confusion-matrix row,ai_model_evaluations.csv[id=38].final_test_metrics.per_class.Proficient.support,Not verified
+numeracy,Advanced,Overall,0,C: total minus all stored class counts; class absent from saved distribution,ai_model_evaluations.csv[id=38].dataset_info.rows minus sum(class_distribution),Not verified
+numeracy,Advanced,Development,0,C: subtraction,ai_model_evaluations.csv[id=38].dataset_info.class_distribution / final_test_metrics.per_class.Advanced.support,Not verified
+numeracy,Advanced,Heldout,0,C: heldout total minus all stored supports; absent class,ai_model_evaluations.csv[id=38].final_test_metrics.rows minus sum(per_class.support),Not verified

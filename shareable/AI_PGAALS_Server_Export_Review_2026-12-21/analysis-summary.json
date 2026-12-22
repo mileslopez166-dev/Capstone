@@ -1,0 +1,56 @@
+{
+  "analysis_created_at_utc": "2026-12-21T02:28:30.712402+00:00",
+  "scope": "Read-only audit of user-supplied CSV exports; no direct live connection, import, write, retraining or live interruption test",
+  "tables_read": 13,
+  "supplied_tables_left_unopened": 16,
+  "assessment_rows": 26,
+  "submission_rows": 155,
+  "distinct_user_ids_with_submissions": 31,
+  "progress_rows": 195,
+  "linked_completed_progress_rows": 155,
+  "unsubmitted_progress_rows": 40,
+  "worksheet_attempts": 56,
+  "saved_predictions": 104,
+  "historical_comparisons": 104,
+  "matching_historical_labels": 99,
+  "different_historical_labels": 5,
+  "classification_comparison_by_subject": [
+    {
+      "subject": "literacy",
+      "submission_rows": 99,
+      "with_saved_prediction": 98,
+      "without_saved_prediction": 1,
+      "matching": 94,
+      "different": 4,
+      "coverage": "98.99%"
+    },
+    {
+      "subject": "numeracy",
+      "submission_rows": 56,
+      "with_saved_prediction": 6,
+      "without_saved_prediction": 50,
+      "matching": 5,
+      "different": 1,
+      "coverage": "10.71%"
+    }
+  ],
+  "oral_records_with_nonnull_ml_comprehension": 25,
+  "oral_ml_records": 26,
+  "oral_saved_ml_reading_score_rounding_differences": 6,
+  "assessment_reward_rows": 155,
+  "historical_pairs_over_current_coin_cap": 6,
+  "highest_historical_pair_coins": 105,
+  "oral_positive_rewards_without_current_teacher_confirmation": 26,
+  "progress_rows_with_positive_reading_elapsed": 76,
+  "progress_rows_with_saved_question_deadline": 4,
+  "progress_rows_with_saved_numeracy_game_timers": 0,
+  "new_review_tracking_present": false,
+  "exported_migrations": 42,
+  "local_migration_names_absent_from_export": [
+    "2026_12_14_000001_add_verified_enrollment_and_ranked_assessments",
+    "2026_12_19_000001_add_learning_support",
+    "2026_12_21_000001_add_classification_review_tracking"
+  ],
+  "duplicate_result_groups": 0,
+  "duplicate_reward_groups": 0
+}

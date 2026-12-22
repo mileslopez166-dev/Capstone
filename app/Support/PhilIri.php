@@ -126,14 +126,14 @@ class PhilIri
         $result = [
             'version' => self::VERSION, 'assessment_type' => $type,
             'correct_count' => $correct, 'question_count' => $questions,
-            'word_count' => self::wordCount($assessment->story_description),
+            'word_count' => self::wordCount($assessment->readingPassage()),
             'marked_miscues' => null,
             'miscues' => null, 'reading_seconds' => null,
             'word_reading_source' => null,
             'reviewed_by' => null, 'reviewed_at' => null,
         ];
         if ($type === 'oral_reading') {
-            $result = array_merge($result, self::oralReadingMarks($assessment->story_description ?: $assessment->instructions, $state));
+            $result = array_merge($result, self::oralReadingMarks($assessment->readingPassage(), $state));
         }
         if ($type === 'silent_reading' && ($state['timer_status'] ?? null) === 'finished' && ($state['reading_seconds'] ?? 0) > 0) {
             $result['reading_seconds'] = (int) $state['reading_seconds'];

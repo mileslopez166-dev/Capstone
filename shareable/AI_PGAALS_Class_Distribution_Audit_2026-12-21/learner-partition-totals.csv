@@ -1,0 +1,3 @@
+﻿subject,overall_records,overall_unique_learners,development_records,development_unique_learners,heldout_records,heldout_unique_learners,historical_learner_overlap,verification_level
+literacy,88,23,74,Not verified,14,5,Not verified,Saved metadata; original learner assignments not available
+numeracy,52,27,38,Not verified,14,6,Not verified,Saved metadata; original learner assignments not available

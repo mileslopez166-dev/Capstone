@@ -1,0 +1,13 @@
+{
+    "source_commit": "a5a92cfe029f9edb9ed1002162372e1bcc02fd80",
+    "origin": "Current migrations applied to an isolated empty local MySQL database; not a live database export.",
+    "mysql_version": "8.0.30",
+    "migration_count": 44,
+    "application_tables_empty": true,
+    "table_count": 37,
+    "column_count": 387,
+    "foreign_key_column_count": 58,
+    "structure_import_verified": true,
+    "all_imported_tables_empty": true,
+    "indexes_exported": true
+}

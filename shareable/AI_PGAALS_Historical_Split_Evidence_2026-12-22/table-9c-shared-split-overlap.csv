@@ -1,0 +1,7 @@
+﻿subject,algorithm,matching_saved_dataset_metadata_and_fingerprint,original_input_snapshot_identity,same_historical_heldout_membership_across_algorithms,same_historical_fold_membership_across_algorithms,development_vs_heldout_learner_overlap,training_vs_validation_learner_overlap_each_fold,imputation_inside_training_fold_implementation,svm_scaling_inside_training_fold_implementation,historical_fit_execution_and_statistics
+literacy,Decision Tree,Verified: stored metadata agrees,Not verified,Not verified,Not verified,Not verified,Not verified,Verified by source inspection,Not applicable,Not verified
+literacy,Random Forest,Verified: stored metadata agrees,Not verified,Not verified,Not verified,Not verified,Not verified,Verified by source inspection,Not applicable,Not verified
+literacy,SVM,Verified: stored metadata agrees,Not verified,Not verified,Not verified,Not verified,Not verified,Verified by source inspection,Verified by source inspection,Not verified
+numeracy,Decision Tree,Verified: stored metadata agrees,Not verified,Not verified,Not verified,Not verified,Not verified,Verified by source inspection,Not applicable,Not verified
+numeracy,Random Forest,Verified: stored metadata agrees,Not verified,Not verified,Not verified,Not verified,Not verified,Verified by source inspection,Not applicable,Not verified
+numeracy,SVM,Verified: stored metadata agrees,Not verified,Not verified,Not verified,Not verified,Not verified,Verified by source inspection,Verified by source inspection,Not verified

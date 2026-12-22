@@ -22,6 +22,14 @@ export function worksheetState(state, count, templates = [], gameOnly = false) {
     return {
         page,
         step: gameOnly || state?.step === 'answer' ? 'answer' : 'read',
+        ...(Number.isInteger(state?.game_cursor?.page) && templates[state.game_cursor.page]?.responses?.[state.game_cursor.key]?.game
+            && typeof state.game_cursor.checked === 'boolean'
+            ? { game_cursor: { page: state.game_cursor.page, key: state.game_cursor.key, checked: state.game_cursor.checked } } : {}),
+        game_timers: Object.fromEntries(Object.entries(state?.game_timers && typeof state.game_timers === 'object' ? state.game_timers : {})
+            .filter(([key, deadline]) => {
+                const match = /^(\d{1,3}):(\d{1,3}-\d{1,3})$/.exec(key);
+                return match && templates[Number(match[1])]?.responses?.[match[2]]?.game && Number.isSafeInteger(deadline) && deadline > 0;
+            }).slice(0, 2000)),
         pages: Array.from({ length: count }, (_, i) => ({
             text: typeof state?.pages?.[i]?.text === 'string' ? state.pages[i].text.slice(0, 10000) : '',
             responses: normalizeResponses(state?.pages?.[i]?.responses, templates[i]?.responses),
@@ -98,16 +106,16 @@ export function initWorksheetBook(root) {
             if (position < 0 || position >= playablePages.length - 1) return false;
             navigate(playablePages[position + 1]);
             return true;
-        });
+        }, () => changed(false));
     const snapshot = () => ({ ...state, revision, attempt_key: config.attemptKey });
     function backup() {
         try { localStorage.setItem(config.storageKey, JSON.stringify(snapshot())); return true; } catch { return false; }
     }
-    function changed() {
+    function changed(refreshControls = true) {
         if (readonly || submitted) return;
         revision++;
         status.textContent = backup() ? 'Saved on this device; syncing...' : 'Saving...';
-        updateControls();
+        if (refreshControls) updateControls();
         clearTimeout(timer);
         timer = setTimeout(save, 650);
     }

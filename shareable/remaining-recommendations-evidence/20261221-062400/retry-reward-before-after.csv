@@ -1,0 +1,16 @@
+﻿Stage,Case,Result records,Worksheet records,Assessment EXP,Total EXP,Coin transaction count,Coins for this assessment,Wallet balance,Rank,Achievement transaction count,Achievement points
+numeracy-before-lost-confirmation,num_lost,0,0,0,0,0,0,0,Not ranked,0,0
+numeracy-committed-response-lost,num_lost,1,1,1750,1750,1,35,35,1,0,0
+numeracy-after-duplicate-retry,num_lost,1,1,1750,1750,1,35,35,1,0,0
+numeracy-after-retry-and-reward-page,num_lost,1,1,1750,1750,1,35,35,1,1,10
+numeracy-after-profile-refresh,num_lost,1,1,1750,1750,1,35,35,1,1,10
+numeracy-after-signin,num_lost,1,1,1750,1750,1,35,35,1,1,10
+numeracy-before-concurrent,num_concurrent,0,0,0,1750,0,0,35,1,1,10
+numeracy-after-concurrent,num_concurrent,1,1,1750,3500,1,35,70,1,1,10
+numeracy-concurrent-rewards-rendered,num_concurrent,1,1,1750,3500,1,35,70,1,2,20
+literacy-before-submit,reward_retry,0,0,0,3500,0,0,70,1,2,20
+literacy-after-first-submit,reward_retry,1,0,300,3800,1,35,105,1,2,20
+literacy-after-repeated-submit,reward_retry,1,0,300,3800,1,35,105,1,2,20
+literacy-reward-state-before-signout,reward_retry,1,0,300,3800,1,35,105,1,3,30
+literacy-after-refresh,reward_retry,1,0,300,3800,1,35,105,1,3,30
+literacy-after-signin,reward_retry,1,0,300,3800,1,35,105,1,3,30

@@ -190,6 +190,7 @@
                                             <span class="rounded-full bg-secondary-container/40 px-3 py-1 text-xs font-black text-secondary-dim">{{ $accuracy === null ? 'Awaiting score' : $accuracy.'%' }}</span>
                                         </div>
                                         <x-phil-iri-result :result="\App\Support\PhilIri::forSubmission($submission)" :submission="$submission" />
+                                        <x-classification-comparison :submission="$submission" />
                                         <x-intervention-plan :submission="$submission" :assessments="$followUpAssessments" return-to="profile" />
                                     </div>
                                 @endforeach

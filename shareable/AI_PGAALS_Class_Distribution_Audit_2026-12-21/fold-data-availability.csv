@@ -1,0 +1,11 @@
+﻿subject,version,reported_fold_number,training_records_by_class,validation_records_by_class,training_unique_learners,validation_unique_learners,learner_overlap,reason
+literacy,20261109T082917Z,1,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+literacy,20261109T082917Z,2,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+literacy,20261109T082917Z,3,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+literacy,20261109T082917Z,4,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+literacy,20261109T082917Z,5,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+numeracy,20261109T145443Z,1,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+numeracy,20261109T145443Z,2,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+numeracy,20261109T145443Z,3,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+numeracy,20261109T145443Z,4,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed
+numeracy,20261109T145443Z,5,Not verified,Not verified,Not verified,Not verified,Not verified,Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed

@@ -1,0 +1,3 @@
+﻿subject,submission_rows,with_saved_prediction,without_saved_prediction,matching,different,coverage
+literacy,99,98,1,94,4,98.99%
+numeracy,56,6,50,5,1,10.71%

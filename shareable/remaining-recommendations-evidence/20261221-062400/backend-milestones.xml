@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\laragon\www\AI-PGAALS\phpunit.xml" tests="8" assertions="123" errors="0" failures="0" skipped="0" time="6.199163">
+    <testsuite name="Feature" tests="8" assertions="123" errors="0" failures="0" skipped="0" time="6.199163">
+      <testsuite name="Tests\Feature\RemainingRecommendationsTest" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" tests="8" assertions="123" errors="0" failures="0" skipped="0" time="6.199163">
+        <testsuite name="Tests\Feature\RemainingRecommendationsTest::test_both_practice_subjects_use_sm2_without_creating_assessment_exp_or_coins" tests="2" assertions="40" errors="0" failures="0" skipped="0" time="4.478757">
+          <testcase name="test_both_practice_subjects_use_sm2_without_creating_assessment_exp_or_coins with data set #0" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="41" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="20" time="4.394397"/>
+          <testcase name="test_both_practice_subjects_use_sm2_without_creating_assessment_exp_or_coins with data set #1" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="41" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="20" time="0.084361"/>
+        </testsuite>
+        <testsuite name="Tests\Feature\RemainingRecommendationsTest::test_calibration_boundary_is_nineteen_then_twenty_connected_learners" tests="2" assertions="22" errors="0" failures="0" skipped="0" time="1.325451">
+          <testcase name="test_calibration_boundary_is_nineteen_then_twenty_connected_learners with data set #0" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="64" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="11" time="0.657197"/>
+          <testcase name="test_calibration_boundary_is_nineteen_then_twenty_connected_learners with data set #1" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="64" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="11" time="0.668254"/>
+        </testsuite>
+        <testsuite name="Tests\Feature\RemainingRecommendationsTest::test_mastery_requires_unrounded_eighty_percent_and_five_items_in_both_subjects" tests="2" assertions="12" errors="0" failures="0" skipped="0" time="0.119828">
+          <testcase name="test_mastery_requires_unrounded_eighty_percent_and_five_items_in_both_subjects with data set #0" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="94" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="6" time="0.073437"/>
+          <testcase name="test_mastery_requires_unrounded_eighty_percent_and_five_items_in_both_subjects with data set #1" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="94" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="6" time="0.046390"/>
+        </testsuite>
+        <testcase name="test_reviewed_numeracy_worksheet_does_not_support_a_second_grade_or_duplicate_reward" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="117" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="8" time="0.103795"/>
+        <testcase name="test_badges_unlock_at_distinct_item_assessment_and_day_milestones_without_repeat_inflation" file="C:\laragon\www\AI-PGAALS\tests\Feature\RemainingRecommendationsTest.php" line="143" class="Tests\Feature\RemainingRecommendationsTest" classname="Tests.Feature.RemainingRecommendationsTest" assertions="41" time="0.171332"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

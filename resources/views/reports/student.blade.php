@@ -155,6 +155,7 @@
                                                 @endif
                                             </div>
                                             <x-phil-iri-result :result="\App\Support\PhilIri::forSubmission($submission)" :submission="$submission" />
+                                            <x-classification-comparison :submission="$submission" />
                                             <x-intervention-plan :submission="$submission" :assessments="$followUpAssessments" return-to="report" />
                                         </div>
                                     </details>

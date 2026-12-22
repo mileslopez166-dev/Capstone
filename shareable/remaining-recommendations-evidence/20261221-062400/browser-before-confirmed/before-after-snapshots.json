@@ -1,0 +1,37 @@
+[
+  {
+    "label": "adaptive-initial",
+    "captured_at_utc": "2026-12-21T06:29:28.013Z",
+    "case": "adaptive_resume",
+    "actor": "student",
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "assessment_exp": 0,
+    "total_exp": 550,
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "wallet": 0,
+    "rank": null,
+    "achievement_rows": 0,
+    "achievement_points": 0,
+    "worksheet_attempt_rows": 0,
+    "progress": {
+      "attempt_number": 1,
+      "revision": 1797834566382,
+      "submission_id": null,
+      "state": {
+        "phase": "reading",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "running",
+        "sentence_marks": [],
+        "reading_seconds": 0,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  }
+]

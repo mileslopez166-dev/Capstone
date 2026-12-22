@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-12-21T22:40:02.621981+00:00",
+  "source_manuscript": "C:\\Users\\Miles\\Downloads\\AI_PGAALS_Manuscript_Figure60_and_Class_Distribution_Revised.docx",
+  "output_manuscript": "C:\\laragon\\www\\AI-PGAALS\\shareable\\AI_PGAALS_Latest_Manuscript_Class_Splits_2026-12-22\\AI_PGAALS_Manuscript_Figure60_and_Class_Distribution_Algorithm_Specific_Yellow.docx",
+  "download_copy": "C:\\Users\\Miles\\Downloads\\AI_PGAALS_Manuscript_Figure60_and_Class_Distribution_Algorithm_Specific_Yellow.docx",
+  "historical_model_versions": [
+    "20261109T082917Z",
+    "20261109T145443Z"
+  ],
+  "algorithm_records": 6,
+  "algorithm_specific_class_tables": 6,
+  "algorithm_specific_fold_tables": 6,
+  "unverified_original_fold_class_rows": 105,
+  "original_evidence_unchanged": true,
+  "new_splits_or_evaluations": 0,
+  "preservation": {
+    "source": "C:\\Users\\Miles\\Downloads\\AI_PGAALS_Manuscript_Figure60_and_Class_Distribution_Revised.docx",
+    "source_sha256": "977030a239e42f09f29d2d60320750c0569902cde31b20784d6d6251b9c12156",
+    "output": "C:\\laragon\\www\\AI-PGAALS\\shareable\\AI_PGAALS_Latest_Manuscript_Class_Splits_2026-12-22\\AI_PGAALS_Manuscript_Figure60_and_Class_Distribution_Algorithm_Specific_Yellow.docx",
+    "output_sha256": "b57e507b603df7ba6bc926dd055fedfe3da09a2167760a51d9aee5f30e58d654",
+    "zip_entries_preserved": 137,
+    "media_files_byte_preserved": 122,
+    "changed_package_parts": [
+      "word/document.xml"
+    ],
+    "original_body_nodes_preserved_unchanged": 731,
+    "original_audit_body_nodes_replaced": 11,
+    "related_paragraphs_revised": 2,
+    "record_tables_each_identifying_one_algorithm": 6,
+    "fold_tables_each_identifying_one_algorithm": 6,
+    "table_9c_verification_values_preserved": true,
+    "table_10_and_figure_60_preserved": true,
+    "all_additions_and_revisions_highlighted_yellow": true,
+    "new_model_runs_or_splits": 0,
+    "table_captions": [
+      "Table 9a. Literacy \u2014 Decision Tree: Class and Partition Evidence",
+      "Table 9a (continued). Literacy \u2014 Random Forest: Class and Partition Evidence",
+      "Table 9a (continued). Literacy \u2014 SVM: Class and Partition Evidence",
+      "Table 9a (continued). Numeracy \u2014 Decision Tree: Class and Partition Evidence",
+      "Table 9a (continued). Numeracy \u2014 Random Forest: Class and Partition Evidence",
+      "Table 9a (continued). Numeracy \u2014 SVM: Class and Partition Evidence",
+      "Table 9a (continued). Saved Learner Totals by Subject and Algorithm",
+      "Table 9b. Literacy \u2014 Decision Tree: Five-Fold Training and Validation Class Counts",
+      "Table 9b (continued). Literacy \u2014 Random Forest: Five-Fold Training and Validation Class Counts",
+      "Table 9b (continued). Literacy \u2014 SVM: Five-Fold Training and Validation Class Counts",
+      "Table 9b (continued). Numeracy \u2014 Decision Tree: Five-Fold Training and Validation Class Counts",
+      "Table 9b (continued). Numeracy \u2014 Random Forest: Five-Fold Training and Validation Class Counts",
+      "Table 9b (continued). Numeracy \u2014 SVM: Five-Fold Training and Validation Class Counts"
+    ]
+  }
+}

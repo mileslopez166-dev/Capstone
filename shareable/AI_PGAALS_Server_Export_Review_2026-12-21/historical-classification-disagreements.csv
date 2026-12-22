@@ -1,0 +1,6 @@
+﻿case,subject,assessment_type,formula_percentage,rounded_score_percentage,official_level,saved_ml_prediction,saved_model,teacher_confirmation,prediction_revision_verified,review_outcome
+C01,literacy,oral_reading,67.65,68,Frustration,Instructional,reading_level_random_forest_v1,Not recorded,No - source revision fields absent,Not available in supplied export
+C02,literacy,oral_reading,89.42,89,Frustration,Independent,reading_level_random_forest_v1,Not recorded,No - source revision fields absent,Not available in supplied export
+C03,numeracy,worksheet,77.14,77,Proficient,Developing,numeracy_decision_tree_20261108T134303Z,Confirmed under current scoring rules,No - source revision fields absent,Not available in supplied export
+C04,literacy,oral_reading,81.73,82,Frustration,Independent,literacy_decision_tree_20261108T085439Z,Not recorded,No - source revision fields absent,Not available in supplied export
+C05,literacy,oral_reading,78.85,79,Frustration,Instructional,literacy_decision_tree_20261108T085439Z,Not recorded,No - source revision fields absent,Not available in supplied export

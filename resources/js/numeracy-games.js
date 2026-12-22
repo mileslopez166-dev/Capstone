@@ -1,6 +1,6 @@
 import { gameNames, gameAnswerExists, gradeGameAnswer, gameHint } from './numeracy-game-rules.js';
 
-export function initNumeracyGames(root, templates, getState, canEdit, write, advancePart = () => false) {
+export function initNumeracyGames(root, templates, getState, canEdit, write, advancePart = () => false, saveTimer = () => {}) {
     const panel = root.querySelector('[data-numeracy-game]');
     if (!panel) return { sync() {} };
     const find = name => panel.querySelector(`[data-ng-${name}]`);
@@ -66,15 +66,36 @@ export function initNumeracyGames(root, templates, getState, canEdit, write, adv
         if (remaining <= 0) timeoutQuestion();
     }
 
+    function rememberCursor(done) {
+        if (!current()) return false;
+        const cursor = { page, key: current().key, checked: done };
+        if (JSON.stringify(getState().game_cursor) === JSON.stringify(cursor)) return false;
+        getState().game_cursor = cursor;
+        return true;
+    }
+
     function startTimer(reset = true) {
-        if (!current() || panel.hidden || summary || checked || !canEdit() || gameAnswerExists(current().game, values(current().key))) {
+        const cursor = getState().game_cursor;
+        const pending = cursor?.page === page && cursor.key === current()?.key && cursor.checked === false;
+        if (!current() || panel.hidden || summary || checked || !canEdit() || (gameAnswerExists(current().game, values(current().key)) && !pending)) {
             find('timer').hidden = true;
             return;
         }
         find('timer').hidden = false;
         clearInterval(timerId);
         const canResume = !reset && timerItemKey === current().key && Number.isFinite(timerDeadline);
-        if (!canResume) { timerItemKey = current().key; timerDeadline = Date.now() + questionTimeLimitSeconds * 1000; }
+        const cursorChanged = rememberCursor(false);
+        if (!canResume) {
+            timerItemKey = current().key;
+            const timers = getState().game_timers ||= {};
+            const key = `${page}:${timerItemKey}`;
+            const saved = timers[key];
+            timerDeadline = Number.isSafeInteger(saved) && saved > 0 ? saved : Date.now() + questionTimeLimitSeconds * 1000;
+            if (saved !== timerDeadline || cursorChanged) {
+                timers[key] = timerDeadline;
+                saveTimer();
+            }
+        }
         timeoutPending = false;
         updateTimer();
         if (timerDeadline > Date.now()) timerId = setInterval(updateTimer, 250);
@@ -107,6 +128,7 @@ export function initNumeracyGames(root, templates, getState, canEdit, write, adv
         stopTimer();
         write(current().key, { __timed_out: true });
         checked = true;
+        if (rememberCursor(true)) saveTimer();
         panel.dataset.result = 'incorrect';
         find('feedback').textContent = "Time's up. This question was skipped.";
         find('next').hidden = false;
@@ -273,6 +295,11 @@ export function initNumeracyGames(root, templates, getState, canEdit, write, adv
     function setType(type) {
         items = entries.filter(item => item.game.type === type);
         index = Math.max(0, items.findIndex(item => !gameAnswerExists(item.game, values(item.key))));
+        const cursor = getState().game_cursor;
+        if (cursor?.page === page && cursor.checked === false) {
+            const savedIndex = items.findIndex(item => item.key === cursor.key);
+            if (savedIndex >= 0) index = savedIndex;
+        }
         select.value = type;
         render();
     }
@@ -318,7 +345,9 @@ export function initNumeracyGames(root, templates, getState, canEdit, write, adv
                 select.append(option);
             }
             if (entries.length) {
-                const first = entries.find(item => !gameAnswerExists(item.game, values(item.key))) || entries[0];
+                const cursor = state.game_cursor;
+                const pending = cursor?.page === page && cursor.checked === false ? entries.find(item => item.key === cursor.key) : null;
+                const first = pending || entries.find(item => !gameAnswerExists(item.game, values(item.key))) || entries[0];
                 setType(first.game.type);
             } else items = [];
         }
@@ -356,6 +385,7 @@ export function initNumeracyGames(root, templates, getState, canEdit, write, adv
         const result = gradeGameAnswer(game, answer());
         stopTimer();
         checked = true;
+        if (rememberCursor(true)) saveTimer();
         panel.dataset.result = result.correct ? 'correct' : 'incorrect';
         find('feedback').textContent = `${result.correct ? 'Correct!' : 'Not quite.'} ${result.explanation}`;
         find('next').hidden = false;

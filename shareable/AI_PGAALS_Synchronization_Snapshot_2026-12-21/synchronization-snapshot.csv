@@ -1,0 +1,7 @@
+﻿Item,Before test,After synchronization,After refresh or login,Observed in supplied export,Source
+Result records for the attempt,Not captured,Not captured,Not captured,1,"assessment_submissions: same assessment, internal user and attempt number"
+Points or EXP,Not captured,Not captured,Not captured,"1,450 total XP; 50 assessment points for this attempt",assessment_submissions.points: account sum and selected attempt
+Coin balance,Not captured,Not captured,Not captured,50 coins,Sum of practice_coin_transactions.amount for the account
+Rank badge,Not captured,Not captured,Not captured,Not verifiable from supplied exports,Calculated by the application; no saved rank/badge history for these stages
+Reward transaction count,Not captured,Not captured,Not captured,1,practice_coin_transactions rows linked to the selected submission
+Reward coins for this attempt,Not captured,Not captured,Not captured,10 coins,Sum of practice_coin_transactions.amount linked to the selected submission

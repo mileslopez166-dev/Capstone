@@ -34,6 +34,15 @@
     text-shadow: 2px 0 #102558, -2px 0 #102558, 0 3px #102558;
 }
 .worksheet-galaxy-mode .worksheet-heading p { color: #63e7ff; }
+.worksheet-galaxy-mode > .teacher-identity {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #0b1d42;
+}
+.worksheet-galaxy-mode > .teacher-identity .teacher-identity-copy :is(small, strong) { color: #e9faff; }
 .worksheet-galaxy-mode .worksheet-heading .worksheet-icon {
     border: 3px solid #25c1f3;
     background: #f3ffff;

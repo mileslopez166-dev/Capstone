@@ -1,0 +1,2 @@
+review_id,submission_id,student_record_id,assessment_id,subject,attempt_number,reviewer_record_id,action,reason,source_revision,official_before,official_after,percentage_before,percentage_after,prediction_before,prediction_after,current_prediction_after,model_after,recorded_at_utc
+2,6,2,16,numeracy,1,1,reviewed,"Controlled test: inspected the saved evidence and retained the official formula-based result.",0,Beginning,Beginning,20,20,Advanced,Advanced,yes,controlled_browser_fixture,2026-12-21T06:35:09+00:00

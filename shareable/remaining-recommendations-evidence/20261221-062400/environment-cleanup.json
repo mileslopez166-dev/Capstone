@@ -1,0 +1,10 @@
+﻿{
+    "stopped_utc":  "2026-12-21T06:53:20.3658436Z",
+    "browser_and_ml_fixture_processes_stopped_by_runner":  true,
+    "real_database_accessed":  false,
+    "includes_contrast_follow_up":  true,
+    "recursive_deletion_performed":  false,
+    "browser_fixture_databases_cleaned_by_runner":  true,
+    "port":  33307,
+    "owned_loopback_mysql_stopped":  true
+}

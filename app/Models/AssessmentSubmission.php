@@ -29,6 +29,7 @@ class AssessmentSubmission extends Model
         'points',
         'possible_points',
         'phil_iri',
+        'classification_revision',
         'submitted_at',
     ];
 
@@ -38,6 +39,7 @@ class AssessmentSubmission extends Model
         'selection_context' => 'array',
         'phil_iri' => 'array',
         'submitted_at' => 'datetime',
+        'classification_revision' => 'integer',
     ];
 
     public function assessment(): BelongsTo
@@ -92,7 +94,17 @@ class AssessmentSubmission extends Model
 
     public function mlPrediction(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(MLPrediction::class);
+        return $this->hasOne(MLPrediction::class)->orderByDesc('recorded_at')->orderByDesc('id');
+    }
+
+    public function classificationReviews(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ClassificationReview::class);
+    }
+
+    public function latestClassificationReview(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(ClassificationReview::class)->where('action', 'reviewed')->latest('id');
     }
 
     public function worksheetAttempt(): \Illuminate\Database\Eloquent\Relations\HasOneThrough

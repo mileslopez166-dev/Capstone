@@ -1,0 +1,9 @@
+﻿check,result,detail
+literacy: metadata shared by three algorithm records,Verified,"Identical dataset metadata, fingerprint, seed and reported five-fold protocol"
+literacy: counts and holdout supports reconcile,Verified,Overall equals class totals and development + heldout; matrix row totals equal support
+numeracy: metadata shared by three algorithm records,Verified,"Identical dataset metadata, fingerprint, seed and reported five-fold protocol"
+numeracy: counts and holdout supports reconcile,Verified,Overall equals class totals and development + heldout; matrix row totals equal support
+Literacy Macro F1 rounding,Verified,0.9748429348429348 = 97.48429348429348%; 97.5% at one decimal and 0.975 at three decimals; 0.976 is inconsistent
+Literacy Decision Tree / Random Forest reported CV tie,Verified,"Both algorithm records store the same mean CV Macro F1, accuracy, precision, recall and F1 SD; per-fold predictions unavailable"
+Original row-level learner overlap and class-wise learner counts,Not verified,Exact learner/row partition and fold rosters missing
+Current splitter and candidate pipeline architecture on synthetic inputs,Verified on synthetic data only,No cross-partition learner overlap; identical repeated fold lists for three algorithms; imputer/scaler inside pipeline. Does not verify historical assignments.

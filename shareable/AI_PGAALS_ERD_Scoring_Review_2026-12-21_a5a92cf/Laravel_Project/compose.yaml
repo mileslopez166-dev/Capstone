@@ -1,0 +1,183 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "${APP_PORT:-80}"
+    environment: &app-environment
+      DEPLOYMENT_ROLE: web
+      APP_NAME: ${APP_NAME:-AI-PGAALS}
+      APP_ENV: ${APP_ENV:-production}
+      APP_PORT: ${APP_PORT:-80}
+      APP_KEY: "${APP_KEY:?Keep the existing Laravel APP_KEY in the deployment environment}"
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-https://smartlearn6.site}
+      ASSET_URL: ${ASSET_URL:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
+      LOG_CHANNEL: ${LOG_CHANNEL:-stderr}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DB_CONNECTION: ${DB_CONNECTION:-mysql}
+      DB_HOST: ${DB_HOST:-database}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_DATABASE: ${DB_DATABASE:-pgaals}
+      DB_USERNAME: ${DB_USERNAME:-pgaals}
+      DB_PASSWORD: ${DB_PASSWORD}
+      BROADCAST_DRIVER: ${BROADCAST_DRIVER:-log}
+      CACHE_DRIVER: ${CACHE_DRIVER:-file}
+      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-local}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+      SESSION_DRIVER: ${SESSION_DRIVER:-database}
+      SESSION_DOMAIN: ${SESSION_DOMAIN:-smartlearn6.site}
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+      SESSION_LIFETIME: ${SESSION_LIFETIME:-120}
+      SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-smartlearn6.site}
+      TEACHER_REGISTRATION_CODE: ${TEACHER_REGISTRATION_CODE}
+      ADMIN_BOOTSTRAP_ENABLED: ${ADMIN_BOOTSTRAP_ENABLED:-false}
+      ADMIN_NAME: ${ADMIN_NAME:-System Administrator}
+      ADMIN_EMAIL: "${ADMIN_EMAIL:?Set the existing administrator email in the deployment environment}"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_SECTION: ${ADMIN_SECTION:-Admin-Office}
+      ADMIN_SYNC_PASSWORD: ${ADMIN_SYNC_PASSWORD:-false}
+      MAIL_MAILER: ${MAIL_MAILER:-smtp}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@smartlearn6.site}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-AI-PGAALS}
+      ADMIN_NOTIFICATION_EMAILS: ${ADMIN_NOTIFICATION_EMAILS:-}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-https://smartlearn6.site}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      OPENAI_TUTOR_ENABLED: ${OPENAI_TUTOR_ENABLED:-false}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_TUTOR_MODEL: ${OPENAI_TUTOR_MODEL:-gpt-6-astra}
+      ML_PREDICTIONS_ENABLED: "true"
+      ML_PREDICTION_API_URL: http://ml-api:8001
+      ML_API_TOKEN: "${ML_API_TOKEN:?Set ML_API_TOKEN before deploying}"
+      ML_PREDICTION_TIMEOUT: ${ML_PREDICTION_TIMEOUT:-5}
+      ML_READING_MODEL_NAME: ${ML_READING_MODEL_NAME:-reading_level_random_forest_v1}
+      ML_ADMIN_TOKEN: "${ML_ADMIN_TOKEN:?Set a separate ML_ADMIN_TOKEN before deploying}"
+      ML_TRAINING_TIMEOUT: ${ML_TRAINING_TIMEOUT:-900}
+      ML_MINIMUM_TRAINING_ROWS: ${ML_MINIMUM_TRAINING_ROWS:-30}
+      ML_HYBRID_ALPHA: ${ML_HYBRID_ALPHA:-0.7}
+      VITE_APP_NAME: ${VITE_APP_NAME:-AI-PGAALS}
+      VITE_PUSHER_APP_KEY: ${VITE_PUSHER_APP_KEY:-}
+      VITE_PUSHER_HOST: ${VITE_PUSHER_HOST:-}
+      VITE_PUSHER_PORT: ${VITE_PUSHER_PORT:-443}
+      VITE_PUSHER_SCHEME: ${VITE_PUSHER_SCHEME:-https}
+      VITE_PUSHER_APP_CLUSTER: ${VITE_PUSHER_APP_CLUSTER:-mt1}
+    volumes:
+      - app_storage:/var/www/html/storage
+    depends_on:
+      release:
+        condition: service_completed_successfully
+      database:
+        condition: service_healthy
+      ml-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit((json_decode((string) @file_get_contents('http://127.0.0.1:'.(getenv('APP_PORT') ?: '80').'/health'), true)['status'] ?? null) === 'ok' ? 0 : 1);"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  release:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    command: ["php", "artisan", "deployment:prepare", "--no-interaction"]
+    environment:
+      <<: *app-environment
+      DEPLOYMENT_ROLE: release
+    volumes:
+      - app_storage:/var/www/html/storage
+    depends_on:
+      database:
+        condition: service_healthy
+      ml-api:
+        condition: service_healthy
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    # Do not let a long ML job hold the entire Dokploy rollout for 21 minutes.
+    # Interrupted database jobs become available for retry after retry_after.
+    stop_grace_period: 30s
+    command: ["php", "artisan", "queue:work", "--queue=ai,default", "--sleep=3", "--tries=1", "--timeout=1200"]
+    environment:
+      <<: *app-environment
+      DEPLOYMENT_ROLE: worker
+    volumes:
+      - app_storage:/var/www/html/storage
+    depends_on:
+      release:
+        condition: service_completed_successfully
+      app:
+        condition: service_healthy
+      database:
+        condition: service_healthy
+      ml-api:
+        condition: service_healthy
+
+  ml-api:
+    build:
+      context: ./ai_pgaals_ml
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8001"
+    environment:
+      ML_MODEL_PATH: /models/reading_level_model.pkl
+      ML_MODEL_ROOT: /models
+      ML_API_TOKEN: "${ML_API_TOKEN:?Set ML_API_TOKEN before deploying}"
+      ML_ADMIN_TOKEN: "${ML_ADMIN_TOKEN:?Set a separate ML_ADMIN_TOKEN before deploying}"
+    volumes:
+      - ml_models:/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; raise SystemExit(json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)).get('status') != 'ok')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  database:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-pgaals}
+      MYSQL_USER: ${DB_USERNAME:-pgaals}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP --host=127.0.0.1 --user=\"$$MYSQL_USER\" --database=\"$$MYSQL_DATABASE\" --execute='SELECT 1' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  adminer:
+    image: adminer:latest
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: database
+    expose:
+      - "8080"
+
+volumes:
+  app_storage:
+  db_data:
+  ml_models:

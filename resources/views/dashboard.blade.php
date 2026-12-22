@@ -15,7 +15,7 @@
                     'percent' => $sectionStudents->isEmpty() ? 0 : (int) round(($completed / $sectionStudents->count()) * 100)];
             })->values();
         $assessmentFilters = $recentSubmissions->pluck('assessment')->filter()->unique('id')->values();
-        $mlInsights = $recentSubmissions->filter(fn ($submission) => $submission->mlPrediction)->take(4);
+        $mlInsights = $recentSubmissions->filter(fn ($submission) => $submission->mlPrediction?->isCurrentFor($submission))->take(4);
     @endphp
 
     <div class="teacher-dashboard-current" data-teacher-dashboard="current">

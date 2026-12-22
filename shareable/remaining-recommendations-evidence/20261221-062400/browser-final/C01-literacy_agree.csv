@@ -1,0 +1,1 @@
+review_id,submission_id,student_record_id,assessment_id,subject,attempt_number,reviewer_record_id,action,reason,source_revision,official_before,official_after,percentage_before,percentage_after,prediction_before,prediction_after,current_prediction_after,model_after,recorded_at_utc

@@ -1,0 +1,7 @@
+﻿subject,algorithm,overall_records_saved,overall_unique_learners_saved,development_records_saved,development_unique_learners,heldout_records_saved,heldout_unique_learners_saved_decision_tree_only,independent_original_assignment_recount
+literacy,Decision Tree,88,23,74,Not verified,14,5,Not verified
+literacy,Random Forest,88,23,74,Not verified,14,Not verified,Not verified
+literacy,SVM,88,23,74,Not verified,14,Not verified,Not verified
+numeracy,Decision Tree,52,27,38,Not verified,14,6,Not verified
+numeracy,Random Forest,52,27,38,Not verified,14,Not verified,Not verified
+numeracy,SVM,52,27,38,Not verified,14,Not verified,Not verified

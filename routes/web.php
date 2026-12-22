@@ -61,6 +61,11 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/teacher/submissions/{submission}/classification-review', [\App\Http\Controllers\Teacher\ClassificationReviewController::class, 'show'])->name('teacher.classification-review.show');
+    Route::post('/teacher/submissions/{submission}/classification-review', [\App\Http\Controllers\Teacher\ClassificationReviewController::class, 'store'])->name('teacher.classification-review.store');
+    Route::post('/teacher/submissions/{submission}/classification-review/refresh', [\App\Http\Controllers\Teacher\ClassificationReviewController::class, 'refresh'])->middleware('throttle:5,1')->name('teacher.classification-review.refresh');
+    Route::get('/teacher/submissions/{submission}/classification-review.csv', [\App\Http\Controllers\Teacher\ClassificationReviewController::class, 'export'])->name('teacher.classification-review.export');
+    Route::get('/teacher/assessments/{assessment}/attempt-evidence.csv', [\App\Http\Controllers\Teacher\ClassificationReviewController::class, 'recoveryExport'])->name('teacher.assessment-evidence.export');
     Route::get('/student/learning', [\App\Http\Controllers\Student\LearningController::class, 'index'])->name('student.learning.index');
     Route::post('/student/learning/{review}', [\App\Http\Controllers\Student\LearningController::class, 'answer'])->name('student.learning.answer');
     Route::get('/teacher/learning', [\App\Http\Controllers\Teacher\LearningController::class, 'index'])->name('teacher.learning.index');

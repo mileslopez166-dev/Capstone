@@ -1,0 +1,8 @@
+﻿subject,version,class,overall_records,overall_unique_learners,development_records,development_unique_learners,heldout_records,heldout_unique_learners,evidence
+literacy,20261109T082917Z,Frustration,35,Not verified,32,Not verified,3,Not verified,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount
+literacy,20261109T082917Z,Instructional,21,Not verified,16,Not verified,5,Not verified,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount
+literacy,20261109T082917Z,Independent,32,Not verified,26,Not verified,6,Not verified,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount
+numeracy,20261109T145443Z,Beginning,36,Not verified,25,Not verified,11,Not verified,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount
+numeracy,20261109T145443Z,Developing,10,Not verified,7,Not verified,3,Not verified,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount
+numeracy,20261109T145443Z,Proficient,6,Not verified,6,Not verified,0,0,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount
+numeracy,20261109T145443Z,Advanced,0,0,0,0,0,0,Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount

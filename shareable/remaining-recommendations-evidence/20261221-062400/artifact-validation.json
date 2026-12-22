@@ -1,0 +1,15 @@
+{
+  "validated_utc": "2026-12-21T06:54:03.008313+00:00",
+  "recommendation_rows": 68,
+  "unique_case_ids": 68,
+  "passed_rows": 59,
+  "not_tested_rows": 9,
+  "executed_test_rows": 645,
+  "executed_rows_passed": 645,
+  "word_tables": 12,
+  "word_zip_and_required_text_valid": true,
+  "source_hashes_match": true,
+  "credential_pattern_findings": [],
+  "credential_scan_scope": "Text artifacts in this synthetic-only evidence directory; heuristic check, not a privacy/compliance audit",
+  "real_learner_data_used": false
+}

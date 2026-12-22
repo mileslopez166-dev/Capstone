@@ -134,7 +134,7 @@ class AssessmentController extends Controller
             'manual_questions.*.comprehension_skill' => ['nullable', Rule::in(['literal', 'inferential'])],
             'instructions' => ['nullable', 'string', 'max:2000'],
             'story_title' => ['nullable', 'string', 'max:255'],
-            'story_description' => ['nullable', 'string', 'max:10000'],
+            'story_description' => ['nullable', 'required_if:assessment_type,oral_reading', 'string', 'max:10000'],
             'status' => ['required', 'in:draft,published'],
             'retry_limit' => $this->retryLimitRules(false),
             'question_time_minutes' => ['sometimes', 'required', 'integer', 'min:0', 'max:60'],
@@ -587,6 +587,7 @@ class AssessmentController extends Controller
         }
 
         $submission->loadMissing('mlPrediction');
+        $classification = \App\Support\ClassificationEvidence::summary($submission);
 
         return response()->json([
             'attempt_number' => $submission->attempt_number,
@@ -598,7 +599,8 @@ class AssessmentController extends Controller
             'coins_pending' => AssessmentCoinRewards::percentage($submission) === null,
             'phil_iri' => PhilIri::forSubmission($submission),
             'accuracy' => AssessmentScores::percentage($submission),
-            'ml_prediction' => $submission->mlPrediction ? [
+            'classification_summary' => $classification,
+            'ml_prediction' => $classification['current_prediction'] ? [
                 'prediction' => $submission->mlPrediction->prediction,
                 'confidence' => $submission->mlPrediction->confidence_score,
                 'evaluation' => $submission->mlPrediction->model_evaluation,

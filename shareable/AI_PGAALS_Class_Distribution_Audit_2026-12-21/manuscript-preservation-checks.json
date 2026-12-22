@@ -1,0 +1,29 @@
+{
+  "source_file": "AI_PGAALS_Manuscript_Organized.docx",
+  "source_sha256": "e23eb81c22f317b8e01f2ed003078b33b975ebb6d3ecc17e573b875f5e535f62",
+  "output_file": "AI_PGAALS_Manuscript_Verified_Class_Distributions_Yellow.docx",
+  "original_zip_parts_preserved_byte_for_byte_except_document_xml": 166,
+  "original_media_parts_preserved": 151,
+  "original_tables_preserved": 27,
+  "only_original_text_replacement": "Figure 60 discussion: 97.6% -> 97.5%",
+  "all_new_visible_runs_yellow": true,
+  "added_body_nodes": 31,
+  "original_manuscript_unchanged": true,
+  "visual_word_pagination_checked": false,
+  "changes": [
+    {
+      "location": "Chapter IV, immediately after Table 10",
+      "action": "Added Tables 10A-10C and evidence/limitation notes",
+      "new_body_nodes": 16
+    },
+    {
+      "location": "Chapter IV, Figure 60 discussion",
+      "action": "Corrected 97.6% to 97.5%; added full-precision evidence and a yellow unresolved-image note; image and Table 10 preserved"
+    },
+    {
+      "location": "New Appendix J",
+      "action": "Added fold-evidence availability, six algorithm/version metrics, source provenance and specific completion notes",
+      "new_body_nodes": 13
+    }
+  ]
+}

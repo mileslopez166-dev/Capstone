@@ -1,0 +1,228 @@
+erDiagram
+    %% Physical MySQL foreign keys only. PK/FK columns shown; see columns.csv for all fields.
+    ai_active_configurations {
+        bigint id PK
+        bigint activated_by FK
+    }
+    ai_model_activation_logs {
+        bigint id PK
+        bigint activated_by FK
+    }
+    ai_model_evaluations {
+        bigint id PK
+        bigint requested_by FK
+    }
+    ai_model_versions {
+        bigint id PK
+        bigint evaluation_id FK
+    }
+    ai_recommendation_evaluations {
+        bigint id PK
+        bigint requested_by FK
+    }
+    app_notifications {
+        bigint id PK
+        bigint user_id FK
+    }
+    assessment_answer_feedback {
+        bigint id PK
+        bigint assessment_submission_id FK
+    }
+    assessment_progress {
+        bigint id PK
+        bigint assessment_id FK
+        bigint user_id FK
+        bigint submission_id FK
+        bigint administered_by FK
+    }
+    assessment_retake_requests {
+        bigint id PK
+        bigint assessment_id FK
+        bigint user_id FK
+        bigint teacher_id FK
+    }
+    assessment_submissions {
+        bigint id PK
+        bigint assessment_id FK
+        bigint user_id FK
+    }
+    assessments {
+        bigint id PK
+        bigint created_by FK
+        bigint competency_id FK
+    }
+    failed_jobs {
+        bigint id PK
+    }
+    intervention_plans {
+        bigint id PK
+        bigint assessment_submission_id FK
+        bigint follow_up_assessment_id FK
+        bigint follow_up_submission_id FK
+    }
+    jobs {
+        bigint id PK
+    }
+    learning_calibrations {
+        bigint id PK
+        bigint owner_id FK
+    }
+    learning_competencies {
+        bigint id PK
+        bigint owner_id FK
+    }
+    learning_items {
+        bigint id PK
+        bigint owner_id FK
+        bigint assessment_id FK
+        bigint competency_id FK
+    }
+    learning_recommendations {
+        bigint id PK
+        bigint student_id FK
+        bigint source_submission_id FK
+        bigint assessment_id FK
+    }
+    learning_review_attempts {
+        bigint id PK
+        bigint user_id FK
+        bigint item_id FK
+        bigint review_id FK
+    }
+    learning_reviews {
+        bigint id PK
+        bigint user_id FK
+        bigint item_id FK
+    }
+    learning_rewards {
+        bigint id PK
+        bigint user_id FK
+        bigint assessment_id FK
+        bigint submission_id FK
+    }
+    migrations {
+        int id PK
+    }
+    ml_predictions {
+        bigint id PK
+        bigint assessment_submission_id FK
+        bigint student_id FK
+    }
+    password_reset_tokens {
+        varchar email PK
+    }
+    personal_access_tokens {
+        bigint id PK
+    }
+    practice_attempts {
+        bigint id PK
+        bigint practice_mission_id FK
+    }
+    practice_coin_transactions {
+        bigint id PK
+        bigint user_id FK
+        bigint practice_mission_id FK
+        bigint assessment_submission_id FK
+    }
+    practice_missions {
+        bigint id PK
+        bigint teacher_id FK
+        bigint student_id FK
+        bigint submission_id FK
+    }
+    profile_change_requests {
+        bigint id PK
+        bigint user_id FK
+        bigint reviewed_by FK
+    }
+    push_subscriptions {
+        bigint id PK
+    }
+    sessions {
+        varchar id PK
+    }
+    student_enrollments {
+        bigint id PK
+        bigint user_id FK
+        bigint created_by FK
+    }
+    student_identities {
+        bigint user_id PK,FK
+    }
+    tutor_chats {
+        bigint id PK
+        bigint user_id FK
+        bigint assessment_submission_id FK
+    }
+    tutor_turns {
+        bigint id PK
+        bigint tutor_chat_id FK
+    }
+    users {
+        bigint id PK
+        bigint approved_by FK
+    }
+    worksheet_attempts {
+        bigint id PK
+        bigint assessment_id FK
+        bigint user_id FK
+        bigint progress_id FK
+    }
+    users o|--o{ ai_active_configurations : "activated_by"
+    users o|--o{ ai_model_activation_logs : "activated_by"
+    users o|--o{ ai_model_evaluations : "requested_by"
+    ai_model_evaluations ||--o{ ai_model_versions : "evaluation_id"
+    users o|--o{ ai_recommendation_evaluations : "requested_by"
+    users ||--o{ app_notifications : "user_id"
+    assessment_submissions ||--o{ assessment_answer_feedback : "assessment_submission_id"
+    users o|--o{ assessment_progress : "administered_by"
+    assessments ||--o{ assessment_progress : "assessment_id"
+    assessment_submissions o|--o{ assessment_progress : "submission_id"
+    users ||--o{ assessment_progress : "user_id"
+    assessments ||--o{ assessment_retake_requests : "assessment_id"
+    users o|--o{ assessment_retake_requests : "teacher_id"
+    users ||--o{ assessment_retake_requests : "user_id"
+    assessments ||--o{ assessment_submissions : "assessment_id"
+    users ||--o{ assessment_submissions : "user_id"
+    learning_competencies o|--o{ assessments : "competency_id"
+    users ||--o{ assessments : "created_by"
+    assessment_submissions ||--o| intervention_plans : "assessment_submission_id"
+    assessments o|--o{ intervention_plans : "follow_up_assessment_id"
+    assessment_submissions o|--o{ intervention_plans : "follow_up_submission_id"
+    users ||--o{ learning_calibrations : "owner_id"
+    users ||--o{ learning_competencies : "owner_id"
+    assessments o|--o{ learning_items : "assessment_id"
+    learning_competencies o|--o{ learning_items : "competency_id"
+    users ||--o{ learning_items : "owner_id"
+    assessments ||--o{ learning_recommendations : "assessment_id"
+    assessment_submissions o|--o{ learning_recommendations : "source_submission_id"
+    users ||--o{ learning_recommendations : "student_id"
+    learning_items ||--o{ learning_review_attempts : "item_id"
+    learning_reviews ||--o{ learning_review_attempts : "review_id"
+    users ||--o{ learning_review_attempts : "user_id"
+    learning_items ||--o{ learning_reviews : "item_id"
+    users ||--o{ learning_reviews : "user_id"
+    assessments ||--o{ learning_rewards : "assessment_id"
+    assessment_submissions ||--o{ learning_rewards : "submission_id"
+    users ||--o{ learning_rewards : "user_id"
+    assessment_submissions o|--o{ ml_predictions : "assessment_submission_id"
+    users ||--o{ ml_predictions : "student_id"
+    practice_missions ||--o{ practice_attempts : "practice_mission_id"
+    assessment_submissions o|--o| practice_coin_transactions : "assessment_submission_id"
+    practice_missions o|--o| practice_coin_transactions : "practice_mission_id"
+    users ||--o{ practice_coin_transactions : "user_id"
+    users ||--o{ practice_missions : "student_id"
+    assessment_submissions o|--o| practice_missions : "submission_id"
+    users ||--o{ practice_missions : "teacher_id"
+    users o|--o{ profile_change_requests : "reviewed_by"
+    users ||--o{ profile_change_requests : "user_id"
+    users o|--o{ student_enrollments : "created_by"
+    users o|--o| student_enrollments : "user_id"
+    users ||--o| student_identities : "user_id"
+    assessment_submissions o|--o{ tutor_chats : "assessment_submission_id"
+    users ||--o{ tutor_chats : "user_id"
+    tutor_chats ||--o{ tutor_turns : "tutor_chat_id"
+    users o|--o{ users : "approved_by"
+    assessments ||--o{ worksheet_attempts : "assessment_id"
+    assessment_progress ||--o| worksheet_attempts : "progress_id"
+    users ||--o{ worksheet_attempts : "user_id"

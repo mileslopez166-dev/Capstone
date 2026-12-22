@@ -108,7 +108,7 @@
                 </div>
 
                 @php
-                    $mlInsights = $recentSubmissions->filter(fn ($submission) => $submission->mlPrediction)->take(4);
+                    $mlInsights = $recentSubmissions->filter(fn ($submission) => $submission->mlPrediction?->isCurrentFor($submission))->take(4);
                 @endphp
                 <section class="teacher-section">
                     <div class="teacher-section-heading">

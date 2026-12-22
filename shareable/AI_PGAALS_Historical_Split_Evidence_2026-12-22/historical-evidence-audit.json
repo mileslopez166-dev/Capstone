@@ -1,0 +1,3320 @@
+{
+  "audited_at_utc": "2026-12-21T16:48:54.108843+00:00",
+  "base_source_commit": "a5a92cfe029f9edb9ed1002162372e1bcc02fd80",
+  "working_tree_has_existing_changes": true,
+  "runs": [
+    {
+      "subject": "literacy",
+      "evaluation_reference": "37",
+      "model_version": "20261109T082917Z",
+      "dataset_info_saved": {
+        "rows": 88,
+        "features": [
+          "reading_score",
+          "reading_accuracy",
+          "reading_speed",
+          "comprehension_score",
+          "assessment_attempts",
+          "previous_score",
+          "completion_time",
+          "intervention_count"
+        ],
+        "learners": 23,
+        "fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+        "held_out_rows": 14,
+        "development_rows": 74,
+        "class_distribution": {
+          "Frustration": 35,
+          "Independent": 32,
+          "Instructional": 21
+        }
+      },
+      "final_test_metrics_saved": {
+        "rows": 14,
+        "labels": [
+          "Frustration",
+          "Instructional",
+          "Independent"
+        ],
+        "method": "learner_grouped_final_holdout",
+        "accuracy": 1,
+        "f1_macro": 1,
+        "learners": 5,
+        "algorithm": "decision_tree",
+        "per_class": {
+          "Frustration": {
+            "f1": 1,
+            "recall": 1,
+            "support": 3,
+            "precision": 1
+          },
+          "Independent": {
+            "f1": 1,
+            "recall": 1,
+            "support": 6,
+            "precision": 1
+          },
+          "Instructional": {
+            "f1": 1,
+            "recall": 1,
+            "support": 5,
+            "precision": 1
+          }
+        },
+        "recall_macro": 1,
+        "precision_macro": 1,
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "prediction_latency_ms_per_row": 0.1191
+      },
+      "comparison_metrics_saved": {
+        "svm": {
+          "folds": 5,
+          "accuracy": 0.9223809523809524,
+          "f1_macro": 0.9172503422503424,
+          "recall_macro": 0.9299206349206348,
+          "best_parameters": {
+            "classifier__C": 1,
+            "classifier__gamma": "scale",
+            "classifier__kernel": "rbf"
+          },
+          "precision_macro": 0.9183333333333332,
+          "standard_deviation_f1": 0.05453210433641666
+        },
+        "decision_tree": {
+          "folds": 5,
+          "accuracy": 0.9741666666666668,
+          "f1_macro": 0.9748429348429348,
+          "recall_macro": 0.9821428571428572,
+          "best_parameters": {
+            "classifier__max_depth": 3,
+            "classifier__min_samples_leaf": 3
+          },
+          "precision_macro": 0.972222222222222,
+          "standard_deviation_f1": 0.031122823560623892
+        },
+        "random_forest": {
+          "folds": 5,
+          "accuracy": 0.9741666666666668,
+          "f1_macro": 0.9748429348429348,
+          "recall_macro": 0.9821428571428572,
+          "best_parameters": {
+            "classifier__max_depth": 6,
+            "classifier__min_samples_leaf": 1
+          },
+          "precision_macro": 0.972222222222222,
+          "standard_deviation_f1": 0.031122823560623892
+        }
+      },
+      "model_versions_saved": [
+        {
+          "subject": "literacy",
+          "algorithm": "decision_tree",
+          "model_name": "literacy_decision_tree_20261109T082917Z",
+          "version": "20261109T082917Z",
+          "status": "validated",
+          "artifact_path": "/models/literacy/20261109T082917Z/decision_tree.pkl",
+          "evaluation_reference": "37",
+          "metrics": {
+            "folds": 5,
+            "accuracy": 0.9741666666666668,
+            "f1_macro": 0.9748429348429348,
+            "recall_macro": 0.9821428571428572,
+            "best_parameters": {
+              "classifier__max_depth": 3,
+              "classifier__min_samples_leaf": 3
+            },
+            "precision_macro": 0.972222222222222,
+            "standard_deviation_f1": 0.031122823560623892
+          },
+          "provenance": {
+            "dataset": {
+              "rows": 88,
+              "features": [
+                "reading_score",
+                "reading_accuracy",
+                "reading_speed",
+                "comprehension_score",
+                "assessment_attempts",
+                "previous_score",
+                "completion_time",
+                "intervention_count"
+              ],
+              "learners": 23,
+              "fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+              "held_out_rows": 14,
+              "development_rows": 74,
+              "class_distribution": {
+                "Frustration": 35,
+                "Independent": 32,
+                "Instructional": 21
+              }
+            },
+            "protocol": {
+              "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+              "model_selection": "5-fold stratified learner-grouped cross-validation",
+              "selection_metric": "macro F1"
+            },
+            "random_seed": 42,
+            "training_date": "2026-11-09T08:29:17.995035+00:00"
+          }
+        },
+        {
+          "subject": "literacy",
+          "algorithm": "random_forest",
+          "model_name": "literacy_random_forest_20261109T082917Z",
+          "version": "20261109T082917Z",
+          "status": "validated",
+          "artifact_path": "/models/literacy/20261109T082917Z/random_forest.pkl",
+          "evaluation_reference": "37",
+          "metrics": {
+            "folds": 5,
+            "accuracy": 0.9741666666666668,
+            "f1_macro": 0.9748429348429348,
+            "recall_macro": 0.9821428571428572,
+            "best_parameters": {
+              "classifier__max_depth": 6,
+              "classifier__min_samples_leaf": 1
+            },
+            "precision_macro": 0.972222222222222,
+            "standard_deviation_f1": 0.031122823560623892
+          },
+          "provenance": {
+            "dataset": {
+              "rows": 88,
+              "features": [
+                "reading_score",
+                "reading_accuracy",
+                "reading_speed",
+                "comprehension_score",
+                "assessment_attempts",
+                "previous_score",
+                "completion_time",
+                "intervention_count"
+              ],
+              "learners": 23,
+              "fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+              "held_out_rows": 14,
+              "development_rows": 74,
+              "class_distribution": {
+                "Frustration": 35,
+                "Independent": 32,
+                "Instructional": 21
+              }
+            },
+            "protocol": {
+              "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+              "model_selection": "5-fold stratified learner-grouped cross-validation",
+              "selection_metric": "macro F1"
+            },
+            "random_seed": 42,
+            "training_date": "2026-11-09T08:29:17.995035+00:00"
+          }
+        },
+        {
+          "subject": "literacy",
+          "algorithm": "svm",
+          "model_name": "literacy_svm_20261109T082917Z",
+          "version": "20261109T082917Z",
+          "status": "validated",
+          "artifact_path": "/models/literacy/20261109T082917Z/svm.pkl",
+          "evaluation_reference": "37",
+          "metrics": {
+            "folds": 5,
+            "accuracy": 0.9223809523809524,
+            "f1_macro": 0.9172503422503424,
+            "recall_macro": 0.9299206349206348,
+            "best_parameters": {
+              "classifier__C": 1,
+              "classifier__gamma": "scale",
+              "classifier__kernel": "rbf"
+            },
+            "precision_macro": 0.9183333333333332,
+            "standard_deviation_f1": 0.05453210433641666
+          },
+          "provenance": {
+            "dataset": {
+              "rows": 88,
+              "features": [
+                "reading_score",
+                "reading_accuracy",
+                "reading_speed",
+                "comprehension_score",
+                "assessment_attempts",
+                "previous_score",
+                "completion_time",
+                "intervention_count"
+              ],
+              "learners": 23,
+              "fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+              "held_out_rows": 14,
+              "development_rows": 74,
+              "class_distribution": {
+                "Frustration": 35,
+                "Independent": 32,
+                "Instructional": 21
+              }
+            },
+            "protocol": {
+              "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+              "model_selection": "5-fold stratified learner-grouped cross-validation",
+              "selection_metric": "macro F1"
+            },
+            "random_seed": 42,
+            "training_date": "2026-11-09T08:29:17.995035+00:00"
+          }
+        }
+      ],
+      "original_input_snapshot_found": false,
+      "original_split_assignments_found": false,
+      "original_fold_assignments_found": false
+    },
+    {
+      "subject": "numeracy",
+      "evaluation_reference": "38",
+      "model_version": "20261109T145443Z",
+      "dataset_info_saved": {
+        "rows": 52,
+        "features": [
+          "numeracy_score",
+          "assessment_attempts",
+          "previous_score",
+          "intervention_count"
+        ],
+        "learners": 27,
+        "fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+        "held_out_rows": 14,
+        "development_rows": 38,
+        "target_definition": {
+          "bands": {
+            "Advanced": [
+              90,
+              100
+            ],
+            "Beginning": [
+              0,
+              59
+            ],
+            "Developing": [
+              60,
+              74
+            ],
+            "Proficient": [
+              75,
+              89
+            ]
+          },
+          "source": "Project-defined completed assessment score bands",
+          "limitation": "The target is derived from the official assessment percentage; model metrics measure reproduction of these operational bands, not independent learning gains."
+        },
+        "class_distribution": {
+          "Beginning": 36,
+          "Developing": 10,
+          "Proficient": 6
+        }
+      },
+      "final_test_metrics_saved": {
+        "rows": 14,
+        "labels": [
+          "Beginning",
+          "Developing",
+          "Proficient"
+        ],
+        "method": "learner_grouped_final_holdout",
+        "accuracy": 1,
+        "f1_macro": 1,
+        "learners": 6,
+        "algorithm": "decision_tree",
+        "per_class": {
+          "Beginning": {
+            "f1": 1,
+            "recall": 1,
+            "support": 11,
+            "precision": 1
+          },
+          "Developing": {
+            "f1": 1,
+            "recall": 1,
+            "support": 3,
+            "precision": 1
+          },
+          "Proficient": {
+            "f1": 0,
+            "recall": 0,
+            "support": 0,
+            "precision": 0
+          }
+        },
+        "recall_macro": 1,
+        "precision_macro": 1,
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "prediction_latency_ms_per_row": 0.1228
+      },
+      "comparison_metrics_saved": {
+        "svm": {
+          "folds": 5,
+          "accuracy": 0.7746031746031747,
+          "f1_macro": 0.7203703703703703,
+          "recall_macro": 0.7666666666666666,
+          "best_parameters": {
+            "classifier__C": 2,
+            "classifier__gamma": "scale",
+            "classifier__kernel": "rbf"
+          },
+          "precision_macro": 0.7233333333333334,
+          "standard_deviation_f1": 0.2871839528436766
+        },
+        "decision_tree": {
+          "folds": 5,
+          "accuracy": 0.9714285714285716,
+          "f1_macro": 0.9272727272727274,
+          "recall_macro": 0.9333333333333332,
+          "best_parameters": {
+            "classifier__max_depth": 3,
+            "classifier__min_samples_leaf": 1
+          },
+          "precision_macro": 0.9222222222222222,
+          "standard_deviation_f1": 0.14545454545454545
+        },
+        "random_forest": {
+          "folds": 5,
+          "accuracy": 0.9714285714285716,
+          "f1_macro": 0.9272727272727274,
+          "recall_macro": 0.9333333333333332,
+          "best_parameters": {
+            "classifier__max_depth": 6,
+            "classifier__min_samples_leaf": 1
+          },
+          "precision_macro": 0.9222222222222222,
+          "standard_deviation_f1": 0.14545454545454545
+        }
+      },
+      "model_versions_saved": [
+        {
+          "subject": "numeracy",
+          "algorithm": "decision_tree",
+          "model_name": "numeracy_decision_tree_20261109T145443Z",
+          "version": "20261109T145443Z",
+          "status": "validated",
+          "artifact_path": "/models/numeracy/20261109T145443Z/decision_tree.pkl",
+          "evaluation_reference": "38",
+          "metrics": {
+            "folds": 5,
+            "accuracy": 0.9714285714285716,
+            "f1_macro": 0.9272727272727274,
+            "recall_macro": 0.9333333333333332,
+            "best_parameters": {
+              "classifier__max_depth": 3,
+              "classifier__min_samples_leaf": 1
+            },
+            "precision_macro": 0.9222222222222222,
+            "standard_deviation_f1": 0.14545454545454545
+          },
+          "provenance": {
+            "dataset": {
+              "rows": 52,
+              "features": [
+                "numeracy_score",
+                "assessment_attempts",
+                "previous_score",
+                "intervention_count"
+              ],
+              "learners": 27,
+              "fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+              "held_out_rows": 14,
+              "development_rows": 38,
+              "target_definition": {
+                "bands": {
+                  "Advanced": [
+                    90,
+                    100
+                  ],
+                  "Beginning": [
+                    0,
+                    59
+                  ],
+                  "Developing": [
+                    60,
+                    74
+                  ],
+                  "Proficient": [
+                    75,
+                    89
+                  ]
+                },
+                "source": "Project-defined completed assessment score bands",
+                "limitation": "The target is derived from the official assessment percentage; model metrics measure reproduction of these operational bands, not independent learning gains."
+              },
+              "class_distribution": {
+                "Beginning": 36,
+                "Developing": 10,
+                "Proficient": 6
+              }
+            },
+            "protocol": {
+              "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+              "model_selection": "5-fold stratified learner-grouped cross-validation",
+              "selection_metric": "macro F1"
+            },
+            "random_seed": 42,
+            "training_date": "2026-11-09T14:54:43.778107+00:00"
+          }
+        },
+        {
+          "subject": "numeracy",
+          "algorithm": "random_forest",
+          "model_name": "numeracy_random_forest_20261109T145443Z",
+          "version": "20261109T145443Z",
+          "status": "validated",
+          "artifact_path": "/models/numeracy/20261109T145443Z/random_forest.pkl",
+          "evaluation_reference": "38",
+          "metrics": {
+            "folds": 5,
+            "accuracy": 0.9714285714285716,
+            "f1_macro": 0.9272727272727274,
+            "recall_macro": 0.9333333333333332,
+            "best_parameters": {
+              "classifier__max_depth": 6,
+              "classifier__min_samples_leaf": 1
+            },
+            "precision_macro": 0.9222222222222222,
+            "standard_deviation_f1": 0.14545454545454545
+          },
+          "provenance": {
+            "dataset": {
+              "rows": 52,
+              "features": [
+                "numeracy_score",
+                "assessment_attempts",
+                "previous_score",
+                "intervention_count"
+              ],
+              "learners": 27,
+              "fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+              "held_out_rows": 14,
+              "development_rows": 38,
+              "target_definition": {
+                "bands": {
+                  "Advanced": [
+                    90,
+                    100
+                  ],
+                  "Beginning": [
+                    0,
+                    59
+                  ],
+                  "Developing": [
+                    60,
+                    74
+                  ],
+                  "Proficient": [
+                    75,
+                    89
+                  ]
+                },
+                "source": "Project-defined completed assessment score bands",
+                "limitation": "The target is derived from the official assessment percentage; model metrics measure reproduction of these operational bands, not independent learning gains."
+              },
+              "class_distribution": {
+                "Beginning": 36,
+                "Developing": 10,
+                "Proficient": 6
+              }
+            },
+            "protocol": {
+              "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+              "model_selection": "5-fold stratified learner-grouped cross-validation",
+              "selection_metric": "macro F1"
+            },
+            "random_seed": 42,
+            "training_date": "2026-11-09T14:54:43.778107+00:00"
+          }
+        },
+        {
+          "subject": "numeracy",
+          "algorithm": "svm",
+          "model_name": "numeracy_svm_20261109T145443Z",
+          "version": "20261109T145443Z",
+          "status": "validated",
+          "artifact_path": "/models/numeracy/20261109T145443Z/svm.pkl",
+          "evaluation_reference": "38",
+          "metrics": {
+            "folds": 5,
+            "accuracy": 0.7746031746031747,
+            "f1_macro": 0.7203703703703703,
+            "recall_macro": 0.7666666666666666,
+            "best_parameters": {
+              "classifier__C": 2,
+              "classifier__gamma": "scale",
+              "classifier__kernel": "rbf"
+            },
+            "precision_macro": 0.7233333333333334,
+            "standard_deviation_f1": 0.2871839528436766
+          },
+          "provenance": {
+            "dataset": {
+              "rows": 52,
+              "features": [
+                "numeracy_score",
+                "assessment_attempts",
+                "previous_score",
+                "intervention_count"
+              ],
+              "learners": 27,
+              "fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+              "held_out_rows": 14,
+              "development_rows": 38,
+              "target_definition": {
+                "bands": {
+                  "Advanced": [
+                    90,
+                    100
+                  ],
+                  "Beginning": [
+                    0,
+                    59
+                  ],
+                  "Developing": [
+                    60,
+                    74
+                  ],
+                  "Proficient": [
+                    75,
+                    89
+                  ]
+                },
+                "source": "Project-defined completed assessment score bands",
+                "limitation": "The target is derived from the official assessment percentage; model metrics measure reproduction of these operational bands, not independent learning gains."
+              },
+              "class_distribution": {
+                "Beginning": 36,
+                "Developing": 10,
+                "Proficient": 6
+              }
+            },
+            "protocol": {
+              "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+              "model_selection": "5-fold stratified learner-grouped cross-validation",
+              "selection_metric": "macro F1"
+            },
+            "random_seed": 42,
+            "training_date": "2026-11-09T14:54:43.778107+00:00"
+          }
+        }
+      ],
+      "original_input_snapshot_found": false,
+      "original_split_assignments_found": false,
+      "original_fold_assignments_found": false
+    }
+  ],
+  "count_provenance_codes": {
+    "S": "Saved in original exported aggregate record, checked for internal consistency; original assignment recount Not verified",
+    "C": "Calculated from saved totals/supports; original assignment recount Not verified",
+    "R": "Independently recounted from original named-run row/split/fold assignments (none available)"
+  },
+  "decision_tree_table_9a": [
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "class": "Frustration",
+      "overall_records": 35,
+      "overall_basis": "S: stored class_distribution",
+      "development_records_decision_tree": 32,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 3,
+      "heldout_basis": "S: stored per-class support; checked against confusion-matrix row",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_unique_learners_by_class": "Not verified",
+      "heldout_unique_learners_by_class": "Not verified",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "class": "Instructional",
+      "overall_records": 21,
+      "overall_basis": "S: stored class_distribution",
+      "development_records_decision_tree": 16,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 5,
+      "heldout_basis": "S: stored per-class support; checked against confusion-matrix row",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_unique_learners_by_class": "Not verified",
+      "heldout_unique_learners_by_class": "Not verified",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "class": "Independent",
+      "overall_records": 32,
+      "overall_basis": "S: stored class_distribution",
+      "development_records_decision_tree": 26,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 6,
+      "heldout_basis": "S: stored per-class support; checked against confusion-matrix row",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_unique_learners_by_class": "Not verified",
+      "heldout_unique_learners_by_class": "Not verified",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "class": "Beginning",
+      "overall_records": 36,
+      "overall_basis": "S: stored class_distribution",
+      "development_records_decision_tree": 25,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 11,
+      "heldout_basis": "S: stored per-class support; checked against confusion-matrix row",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_unique_learners_by_class": "Not verified",
+      "heldout_unique_learners_by_class": "Not verified",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "class": "Developing",
+      "overall_records": 10,
+      "overall_basis": "S: stored class_distribution",
+      "development_records_decision_tree": 7,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 3,
+      "heldout_basis": "S: stored per-class support; checked against confusion-matrix row",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_unique_learners_by_class": "Not verified",
+      "heldout_unique_learners_by_class": "Not verified",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "class": "Proficient",
+      "overall_records": 6,
+      "overall_basis": "S: stored class_distribution",
+      "development_records_decision_tree": 6,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 0,
+      "heldout_basis": "S: stored per-class support; checked against confusion-matrix row",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_unique_learners_by_class": "Not verified",
+      "heldout_unique_learners_by_class": "0 (C: zero support)",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "class": "Advanced",
+      "overall_records": 0,
+      "overall_basis": "C: total minus all stored class counts; class absent from saved distribution",
+      "development_records_decision_tree": 0,
+      "development_basis": "C: overall minus Decision Tree heldout support",
+      "heldout_records_decision_tree": 0,
+      "heldout_basis": "C: heldout total minus all stored supports; absent class",
+      "overall_unique_learners_by_class": "0 (C: zero reported records)",
+      "development_unique_learners_by_class": "0 (C: zero derived records)",
+      "heldout_unique_learners_by_class": "0 (C: zero support)",
+      "original_assignments_independently_recounted": "Not verified",
+      "manuscript_table_9a_match": "Matches saved metadata/arithmetic"
+    }
+  ],
+  "algorithm_count_availability": [
+    {
+      "subject": "literacy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T082917Z",
+      "class": "Frustration",
+      "overall_records": 35,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": 32,
+      "heldout_records": 3,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T082917Z",
+      "class": "Frustration",
+      "overall_records": 35,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "SVM",
+      "model_version": "20261109T082917Z",
+      "class": "Frustration",
+      "overall_records": 35,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T082917Z",
+      "class": "Instructional",
+      "overall_records": 21,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": 16,
+      "heldout_records": 5,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T082917Z",
+      "class": "Instructional",
+      "overall_records": 21,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "SVM",
+      "model_version": "20261109T082917Z",
+      "class": "Instructional",
+      "overall_records": 21,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T082917Z",
+      "class": "Independent",
+      "overall_records": 32,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": 26,
+      "heldout_records": 6,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T082917Z",
+      "class": "Independent",
+      "overall_records": 32,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "SVM",
+      "model_version": "20261109T082917Z",
+      "class": "Independent",
+      "overall_records": 32,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T145443Z",
+      "class": "Beginning",
+      "overall_records": 36,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": 25,
+      "heldout_records": 11,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T145443Z",
+      "class": "Beginning",
+      "overall_records": 36,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "model_version": "20261109T145443Z",
+      "class": "Beginning",
+      "overall_records": 36,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T145443Z",
+      "class": "Developing",
+      "overall_records": 10,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": 7,
+      "heldout_records": 3,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T145443Z",
+      "class": "Developing",
+      "overall_records": 10,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "model_version": "20261109T145443Z",
+      "class": "Developing",
+      "overall_records": 10,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T145443Z",
+      "class": "Proficient",
+      "overall_records": 6,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": 6,
+      "heldout_records": 0,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T145443Z",
+      "class": "Proficient",
+      "overall_records": 6,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "model_version": "20261109T145443Z",
+      "class": "Proficient",
+      "overall_records": 6,
+      "overall_basis": "S: stored class_distribution",
+      "overall_unique_learners_by_class": "Not verified",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "model_version": "20261109T145443Z",
+      "class": "Advanced",
+      "overall_records": 0,
+      "overall_basis": "C: total minus all stored class counts; class absent from saved distribution",
+      "overall_unique_learners_by_class": "0 (C: zero reported records)",
+      "development_records": 0,
+      "heldout_records": 0,
+      "development_heldout_basis": "DT saved support and subtraction; original roster Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "model_version": "20261109T145443Z",
+      "class": "Advanced",
+      "overall_records": 0,
+      "overall_basis": "C: total minus all stored class counts; class absent from saved distribution",
+      "overall_unique_learners_by_class": "0 (C: zero reported records)",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "model_version": "20261109T145443Z",
+      "class": "Advanced",
+      "overall_records": 0,
+      "overall_basis": "C: total minus all stored class counts; class absent from saved distribution",
+      "overall_unique_learners_by_class": "0 (C: zero reported records)",
+      "development_records": "Not verified",
+      "heldout_records": "Not verified",
+      "development_heldout_basis": "Common split intended by source, but no original assignments or algorithm-specific heldout supports",
+      "independent_original_assignment_recount": "Not verified"
+    }
+  ],
+  "learner_totals": [
+    {
+      "subject": "literacy",
+      "algorithm": "Decision Tree",
+      "overall_records_saved": 88,
+      "overall_unique_learners_saved": 23,
+      "development_records_saved": 74,
+      "development_unique_learners": "Not verified",
+      "heldout_records_saved": 14,
+      "heldout_unique_learners_saved_decision_tree_only": 5,
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Random Forest",
+      "overall_records_saved": 88,
+      "overall_unique_learners_saved": 23,
+      "development_records_saved": 74,
+      "development_unique_learners": "Not verified",
+      "heldout_records_saved": 14,
+      "heldout_unique_learners_saved_decision_tree_only": "Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "SVM",
+      "overall_records_saved": 88,
+      "overall_unique_learners_saved": 23,
+      "development_records_saved": 74,
+      "development_unique_learners": "Not verified",
+      "heldout_records_saved": 14,
+      "heldout_unique_learners_saved_decision_tree_only": "Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "overall_records_saved": 52,
+      "overall_unique_learners_saved": 27,
+      "development_records_saved": 38,
+      "development_unique_learners": "Not verified",
+      "heldout_records_saved": 14,
+      "heldout_unique_learners_saved_decision_tree_only": 6,
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "overall_records_saved": 52,
+      "overall_unique_learners_saved": 27,
+      "development_records_saved": 38,
+      "development_unique_learners": "Not verified",
+      "heldout_records_saved": 14,
+      "heldout_unique_learners_saved_decision_tree_only": "Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "overall_records_saved": 52,
+      "overall_unique_learners_saved": 27,
+      "development_records_saved": 38,
+      "development_unique_learners": "Not verified",
+      "heldout_records_saved": 14,
+      "heldout_unique_learners_saved_decision_tree_only": "Not verified",
+      "independent_original_assignment_recount": "Not verified"
+    }
+  ],
+  "model_metadata": [
+    {
+      "subject": "literacy",
+      "algorithm": "Decision Tree",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset_fingerprint_saved": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+      "fingerprint_independently_recomputed": "Not verified",
+      "seed_saved": 42,
+      "folds_saved": 5,
+      "training_date_saved": "2026-11-09T08:29:17.995035+00:00",
+      "artifact_path_saved": "/models/literacy/20261109T082917Z/decision_tree.pkl",
+      "artifact_available_locally": false
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Random Forest",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset_fingerprint_saved": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+      "fingerprint_independently_recomputed": "Not verified",
+      "seed_saved": 42,
+      "folds_saved": 5,
+      "training_date_saved": "2026-11-09T08:29:17.995035+00:00",
+      "artifact_path_saved": "/models/literacy/20261109T082917Z/random_forest.pkl",
+      "artifact_available_locally": false
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "SVM",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset_fingerprint_saved": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+      "fingerprint_independently_recomputed": "Not verified",
+      "seed_saved": 42,
+      "folds_saved": 5,
+      "training_date_saved": "2026-11-09T08:29:17.995035+00:00",
+      "artifact_path_saved": "/models/literacy/20261109T082917Z/svm.pkl",
+      "artifact_available_locally": false
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset_fingerprint_saved": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+      "fingerprint_independently_recomputed": "Not verified",
+      "seed_saved": 42,
+      "folds_saved": 5,
+      "training_date_saved": "2026-11-09T14:54:43.778107+00:00",
+      "artifact_path_saved": "/models/numeracy/20261109T145443Z/decision_tree.pkl",
+      "artifact_available_locally": false
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset_fingerprint_saved": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+      "fingerprint_independently_recomputed": "Not verified",
+      "seed_saved": 42,
+      "folds_saved": 5,
+      "training_date_saved": "2026-11-09T14:54:43.778107+00:00",
+      "artifact_path_saved": "/models/numeracy/20261109T145443Z/random_forest.pkl",
+      "artifact_available_locally": false
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset_fingerprint_saved": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+      "fingerprint_independently_recomputed": "Not verified",
+      "seed_saved": 42,
+      "folds_saved": 5,
+      "training_date_saved": "2026-11-09T14:54:43.778107+00:00",
+      "artifact_path_saved": "/models/numeracy/20261109T145443Z/svm.pkl",
+      "artifact_available_locally": false
+    }
+  ],
+  "fold_counts": [
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Frustration",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Instructional",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "literacy",
+      "model_version": "20261109T082917Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Independent",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Beginning",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Developing",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Proficient",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 1,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 2,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 3,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 4,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Decision Tree",
+      "reported_fold": 5,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 1,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 2,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 3,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 4,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "Random Forest",
+      "reported_fold": 5,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 1,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 2,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 3,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 4,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    },
+    {
+      "subject": "numeracy",
+      "model_version": "20261109T145443Z",
+      "algorithm": "SVM",
+      "reported_fold": 5,
+      "class": "Advanced",
+      "training_records": "Not verified",
+      "validation_records": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "basis": "Five reported folds; no original fold roster. No replacement split generated."
+    }
+  ],
+  "shared_split_overlap_checks": [
+    {
+      "subject": "literacy",
+      "algorithm": "Decision Tree",
+      "matching_saved_dataset_metadata_and_fingerprint": "Verified: stored metadata agrees",
+      "original_input_snapshot_identity": "Not verified",
+      "same_historical_heldout_membership_across_algorithms": "Not verified",
+      "same_historical_fold_membership_across_algorithms": "Not verified",
+      "development_vs_heldout_learner_overlap": "Not verified",
+      "training_vs_validation_learner_overlap_each_fold": "Not verified",
+      "imputation_inside_training_fold_implementation": "Verified by source inspection",
+      "svm_scaling_inside_training_fold_implementation": "Not applicable",
+      "historical_fit_execution_and_statistics": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "Random Forest",
+      "matching_saved_dataset_metadata_and_fingerprint": "Verified: stored metadata agrees",
+      "original_input_snapshot_identity": "Not verified",
+      "same_historical_heldout_membership_across_algorithms": "Not verified",
+      "same_historical_fold_membership_across_algorithms": "Not verified",
+      "development_vs_heldout_learner_overlap": "Not verified",
+      "training_vs_validation_learner_overlap_each_fold": "Not verified",
+      "imputation_inside_training_fold_implementation": "Verified by source inspection",
+      "svm_scaling_inside_training_fold_implementation": "Not applicable",
+      "historical_fit_execution_and_statistics": "Not verified"
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "SVM",
+      "matching_saved_dataset_metadata_and_fingerprint": "Verified: stored metadata agrees",
+      "original_input_snapshot_identity": "Not verified",
+      "same_historical_heldout_membership_across_algorithms": "Not verified",
+      "same_historical_fold_membership_across_algorithms": "Not verified",
+      "development_vs_heldout_learner_overlap": "Not verified",
+      "training_vs_validation_learner_overlap_each_fold": "Not verified",
+      "imputation_inside_training_fold_implementation": "Verified by source inspection",
+      "svm_scaling_inside_training_fold_implementation": "Verified by source inspection",
+      "historical_fit_execution_and_statistics": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Decision Tree",
+      "matching_saved_dataset_metadata_and_fingerprint": "Verified: stored metadata agrees",
+      "original_input_snapshot_identity": "Not verified",
+      "same_historical_heldout_membership_across_algorithms": "Not verified",
+      "same_historical_fold_membership_across_algorithms": "Not verified",
+      "development_vs_heldout_learner_overlap": "Not verified",
+      "training_vs_validation_learner_overlap_each_fold": "Not verified",
+      "imputation_inside_training_fold_implementation": "Verified by source inspection",
+      "svm_scaling_inside_training_fold_implementation": "Not applicable",
+      "historical_fit_execution_and_statistics": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "Random Forest",
+      "matching_saved_dataset_metadata_and_fingerprint": "Verified: stored metadata agrees",
+      "original_input_snapshot_identity": "Not verified",
+      "same_historical_heldout_membership_across_algorithms": "Not verified",
+      "same_historical_fold_membership_across_algorithms": "Not verified",
+      "development_vs_heldout_learner_overlap": "Not verified",
+      "training_vs_validation_learner_overlap_each_fold": "Not verified",
+      "imputation_inside_training_fold_implementation": "Verified by source inspection",
+      "svm_scaling_inside_training_fold_implementation": "Not applicable",
+      "historical_fit_execution_and_statistics": "Not verified"
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "SVM",
+      "matching_saved_dataset_metadata_and_fingerprint": "Verified: stored metadata agrees",
+      "original_input_snapshot_identity": "Not verified",
+      "same_historical_heldout_membership_across_algorithms": "Not verified",
+      "same_historical_fold_membership_across_algorithms": "Not verified",
+      "development_vs_heldout_learner_overlap": "Not verified",
+      "training_vs_validation_learner_overlap_each_fold": "Not verified",
+      "imputation_inside_training_fold_implementation": "Verified by source inspection",
+      "svm_scaling_inside_training_fold_implementation": "Verified by source inspection",
+      "historical_fit_execution_and_statistics": "Not verified"
+    }
+  ],
+  "legacy_processed_recounts_excluded": [
+    {
+      "file": "ai_pgaals_ml/processed/ai_pgaals_training_dataset.csv",
+      "records_recounted": 44497,
+      "class_counts_recounted": {
+        "Instructional": 14376,
+        "Independent": 2780,
+        "Frustration": 27341
+      },
+      "historical_target_run_match": "No: legacy/source preprocessing, not either named hosted comparison input"
+    },
+    {
+      "file": "ai_pgaals_ml/processed/clean_dataset.csv",
+      "records_recounted": 44497,
+      "class_counts_recounted": {
+        "Instructional": 14376,
+        "Independent": 2780,
+        "Frustration": 27341
+      },
+      "historical_target_run_match": "No: legacy/source preprocessing, not either named hosted comparison input"
+    },
+    {
+      "file": "ai_pgaals_ml/processed/crla_processed.csv",
+      "records_recounted": 6121,
+      "class_counts_recounted": {
+        "Instructional": 2473,
+        "Independent": 164,
+        "Frustration": 3484
+      },
+      "historical_target_run_match": "No: legacy/source preprocessing, not either named hosted comparison input"
+    },
+    {
+      "file": "ai_pgaals_ml/processed/lana_processed.csv",
+      "records_recounted": 68282,
+      "class_counts_recounted": {
+        "Unlabeled": 6890,
+        "Frustration": 41796,
+        "Instructional": 16918,
+        "Independent": 2678
+      },
+      "historical_target_run_match": "No: legacy/source preprocessing, not either named hosted comparison input"
+    },
+    {
+      "file": "ai_pgaals_ml/processed/nat_processed.csv",
+      "records_recounted": 6636,
+      "class_counts_recounted": {
+        "Frustration": 2425,
+        "Instructional": 3056,
+        "Independent": 1155
+      },
+      "historical_target_run_match": "No: legacy/source preprocessing, not either named hosted comparison input"
+    },
+    {
+      "file": "ai_pgaals_ml/processed/student_performance_processed.csv",
+      "records_recounted": 1044,
+      "class_counts_recounted": {
+        "Frustration": 534,
+        "Instructional": 388,
+        "Independent": 122
+      },
+      "historical_target_run_match": "No: legacy/source preprocessing, not either named hosted comparison input"
+    }
+  ],
+  "prediction_export_inventory": {
+    "rows": 104,
+    "model_name_counts": {
+      "reading_level_random_forest_v1": 87,
+      "literacy_decision_tree_20261108T085439Z": 11,
+      "numeracy_decision_tree_20261108T134303Z": 6
+    },
+    "target_run_prediction_rows": 0,
+    "split_or_fold_fields_present": false,
+    "limitation": "Application inference history from older models; not original OOF/holdout predictions. No learner IDs or inputs exported."
+  },
+  "source_implementation_evidence": {
+    "current_comparison_source_sha256": "b6db2ffb75d941d51d04ac8f57c2dd9bbd8d032d08f1e4d918380aceabe7967e",
+    "pre_run_git_commit": "b2fd1fb21051ff69fc87ab31222345447e090962",
+    "pre_run_git_blob_sha256": "b6db2ffb75d941d51d04ac8f57c2dd9bbd8d032d08f1e4d918380aceabe7967e",
+    "source_bytes_equal_pre_run_blob": true,
+    "functions": {
+      "pipeline": {
+        "start_line": 37,
+        "end_line": 42
+      },
+      "candidates": {
+        "start_line": 45,
+        "end_line": 54
+      },
+      "prepare": {
+        "start_line": 57,
+        "end_line": 80
+      },
+      "metric_summary": {
+        "start_line": 83,
+        "end_line": 94
+      },
+      "learner_group_split": {
+        "start_line": 97,
+        "end_line": 103
+      },
+      "compare_models": {
+        "start_line": 106,
+        "end_line": 172
+      }
+    },
+    "pipeline_logic": "Median imputer in all candidate Pipelines; StandardScaler inside SVM Pipeline; GroupShuffleSplit once before candidate loop; seeded StratifiedGroupKFold supplied with learner groups to GridSearchCV and cross_validate.",
+    "historical_runtime_code_commit_and_dependency_versions": "Not verified",
+    "historical_fitted_preprocessor_objects_or_fold_statistics": "Not verified",
+    "new_split_generated": false,
+    "new_model_evaluation_run": false
+  },
+  "search": {
+    "roots": [
+      "ai_pgaals_ml",
+      "storage/app",
+      "storage/logs",
+      "docs",
+      "C:\\Users\\Miles\\Downloads\\pgaals"
+    ],
+    "candidate_files": [
+      {
+        "path": "ai_pgaals_ml/processed/ai_pgaals_training_dataset.csv",
+        "bytes": 3980114
+      },
+      {
+        "path": "ai_pgaals_ml/processed/model_evaluation_report.md",
+        "bytes": 1027
+      },
+      {
+        "path": "docs/ai-algorithm-comparison.md",
+        "bytes": 11876
+      },
+      {
+        "path": "docs/evaluation-reports/hybrid-recommendation-evaluation-report.md",
+        "bytes": 2458
+      },
+      {
+        "path": "docs/evaluation-reports/literacy-decision-tree-evaluation-report.md",
+        "bytes": 2351
+      },
+      {
+        "path": "docs/evaluation-reports/numeracy-decision-tree-evaluation-report.md",
+        "bytes": 2600
+      },
+      {
+        "path": "supplied_database_exports/ai_model_evaluations.csv",
+        "bytes": 33461
+      },
+      {
+        "path": "supplied_database_exports/ai_recommendation_evaluations.csv",
+        "bytes": 10830
+      },
+      {
+        "path": "supplied_database_exports/ml_predictions.csv",
+        "bytes": 51711
+      }
+    ],
+    "notebooks_found": [],
+    "archives_checked": [
+      {
+        "archive": "ai_pgaals_ml/datasets/raw/student+performance/student.zip",
+        "members": 4,
+        "historical_assignment_candidates": []
+      },
+      {
+        "archive": "appendix-codesnaps.zip",
+        "members": 10,
+        "historical_assignment_candidates": []
+      },
+      {
+        "archive": "APPENDIX_MANUSCRIPT_PACKAGE.zip",
+        "members": 12,
+        "historical_assignment_candidates": []
+      }
+    ],
+    "drive_search_terms": [
+      "PGAALS",
+      "AI-PGAALS",
+      "AI_PGAALS_Manuscript",
+      "20261109T082917Z",
+      "20261109T145443Z"
+    ],
+    "matching_manuscript_or_named_run_archive_found_on_drive": false,
+    "connected_word_sessions": 0,
+    "training_log_inventory": [
+      {
+        "file": "storage/logs/adviser-account-tests.log",
+        "bytes": 260,
+        "sha256": "1ce81ed01c6581b206663d14484bc11569526de79d612dca1504e21b2429ecb8",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/adviser-adaptive-tests.log",
+        "bytes": 152,
+        "sha256": "39a876eb1b9fd2520c5cf0802f2bee870ae301a4d8278ef6bf8ca60aa64e89ba",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/adviser-build.log",
+        "bytes": 6734,
+        "sha256": "9dd636caa84a4286952e295fd120f6a5ab3bc5d0f9c7f678384563f1c0383d11",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/adviser-final-focused-tests.log",
+        "bytes": 204,
+        "sha256": "3c7f959c222e3a761c7775fd7091ec99be79ea3c3c317d990cb3b00eb27e054f",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/adviser-follow-up-tests.log",
+        "bytes": 234,
+        "sha256": "535e5530c5f1cd2ee18db1f1ebde3766720fc13e7f2bd25f1f953d616a0d7f2a",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/adviser-recommendations-tests.log",
+        "bytes": 1122,
+        "sha256": "6056625e10797cf6ceb25ee1c06b1ad21382b192dbc6bd31bdfd3abe247f9f04",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/adviser-reward-tests.log",
+        "bytes": 100996,
+        "sha256": "a7fd80870f6b5377a1a13f32ab65d66f02b1f890665e38458327382ae3a5966e",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/classification-review-targeted.log",
+        "bytes": 2670,
+        "sha256": "1fd2a2c49c8c71c6c989a45a7f9bc67e33b4a8f05614748dd7dfd2f07525261d",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/compliance-api-final.log",
+        "bytes": 4190,
+        "sha256": "2eb4e2391d2f47017aa73f0a2cae0520c3587cfcd5dcf9101d5ba0b650840164",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/compliance-build.log",
+        "bytes": 6734,
+        "sha256": "b6de85dcfb400703ce63d31ea8fd772c04041d90eaa52d70e86f3578445231de",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/compliance-focused-tests.log",
+        "bytes": 220,
+        "sha256": "3f48d9ea15307d790a454e5c392cba18ec62b130e947c938ddbe1569e2ccfd36",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/compliance-full-tests.log",
+        "bytes": 1146,
+        "sha256": "f9e27361e346bd7a40a2110bbf6c7fc2e9dc8279cf766327396d4a0c26df462a",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/compliance-python-tests.log",
+        "bytes": 14328,
+        "sha256": "71ef0c41516f487d111339912e07a77ece24bf9d2c5d765740c9d5439dfa0318",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-assets.log",
+        "bytes": 6830,
+        "sha256": "708dcc561d8277306ce813bc936fa9741d7a93323c34bce0b095bab60432aa88",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-auth-tests.log",
+        "bytes": 17892,
+        "sha256": "21330a742c3e2f824c8dd6451a0d0715daef9b2a87eb2895e4ef70c76ec89a5b",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-composer-install.log",
+        "bytes": 26986,
+        "sha256": "c68bc83740c8091222fb312b9947e1d1dd287ebcebdc28b9ae0b201fb287b70c",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-composer-lock-final.log",
+        "bytes": 1256,
+        "sha256": "899cf59f5b1407dd7797d2895b68c2054a4050980c97940bdd7439928eca1d6f",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-composer-resolve.log",
+        "bytes": 6325,
+        "sha256": "f02af7dfb311d580cb23f3f499d5b01649b2862a602f9e8a148443ecb303d8f1",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-full-tests-after-ci.log",
+        "bytes": 129432,
+        "sha256": "7fe0705d82088f9ce02b58b21e34717a5cce6ac937d60e03a4261525b511e79c",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-full-tests.log",
+        "bytes": 129538,
+        "sha256": "2c51234c2655aff87ec6457cbdc34778fd8a4719124cfee2ebe664d3e10d9cbc",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-learning-browser.log",
+        "bytes": 168,
+        "sha256": "0aa6a80449c0e3db5f5676dcd94cf4c9bad50a34f0015d3ff78f6d7327471b74",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-npm-upgrade.log",
+        "bytes": 956,
+        "sha256": "8b7afd5005ec74a7029a2741fabcd5eda95fadf1fde784ef2ea00e358cb624a7",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-package-discovery.log",
+        "bytes": 2242,
+        "sha256": "ba4c438a8beae1f491da95a04caaa9e7ed424dff556b259fc669ce9151e8b8a4",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-python-install.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-python-tests.log",
+        "bytes": 14966,
+        "sha256": "404b7e4993fd4a8c281a6d46c53a8a7650d9fb768f2254f1dd674528560550fb",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-readiness-tests.log",
+        "bytes": 3582,
+        "sha256": "29383c1e2954fddb492264efc02de1d7f7f619339b3aaba767f3dcda921815fc",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-recovery-browser.log",
+        "bytes": 140,
+        "sha256": "0eaee829a0c6f39321c435e9b943eae24376cb21af9b60a67bd5adc6d3e68fea",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-recovery-captures.log",
+        "bytes": 2518,
+        "sha256": "9a33ff2c5c6a88f628c15331cf48fc8307ea9accbf5ec8a386480b50da3c312d",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-targeted-tests.log",
+        "bytes": 7800,
+        "sha256": "0aaca38088a1ebb713bb05b695f5a12d8729c8dccc3293e32c1cd3df0c2b1a90",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-upgrade-tests.log",
+        "bytes": 269410,
+        "sha256": "b8809fd51a06ce1e21bd8227571e7591620bf7645294a73147086dde204694a8",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/deployment-validation.log",
+        "bytes": 426,
+        "sha256": "d954f9af1a011979f067abaa7edea876a786bfc1f3668954aa28fa254c56675d",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/evidence-ml-error.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/evidence-ml.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/evidence-web-8097-error.log",
+        "bytes": 9213,
+        "sha256": "1a7a4b942a01c11f9bde8e44f02fffea86253ec2ec09e19223b715edcd4b02fe",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/evidence-web-8097.log",
+        "bytes": 411,
+        "sha256": "f5ed07a2ec9fc1f67ca1b3d7dd228417028dd3b5584a74954231b5cf6c78ef82",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/evidence-web-8098-error.log",
+        "bytes": 89,
+        "sha256": "875492fc6f218839965297e5a2279f9edbfcc591b4f76e27935db16ad6fcc966",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/evidence-web-8098.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/laravel.log",
+        "bytes": 5661989,
+        "sha256": "fd4636cebb5ec5ac8599061ff7801300e3e8783270dc26b96923d0bbe1d9529a",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/ml-api-error.log",
+        "bytes": 202,
+        "sha256": "0fb2d09131fc5a473b4db287e9185d108020e52b98311ca4fe1a41f44236bddd",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/ml-api-output.log",
+        "bytes": 61,
+        "sha256": "1613808b2ef8e3e92a56299cb3b8919b16b82bbbf35f9c9a6ba5ae32c4835c04",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/recommendations-baseline-browser-20261221.log",
+        "bytes": 1606,
+        "sha256": "d14b7ee6aedd1cf69d013a4f0a1dea8da468c6831f30d9cb223446d1aab0c38c",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/recommendations-baseline-targeted-20261221.log",
+        "bytes": 19720,
+        "sha256": "41131f7e192340dfd6c716071439c17b38f9d5f6c300ebc8942b2f764210ad32",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-all-js.log",
+        "bytes": 13088,
+        "sha256": "31348ba0107120db5aa5e0800561c9cfd0dcacf3884a1530bb589f71dffc9073",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-browser-final.log",
+        "bytes": 1606,
+        "sha256": "01acc90d9e99af575a61cbfa3541fcce1aa6f909682f029cc309a78e481788a0",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-browser.log",
+        "bytes": 1320,
+        "sha256": "086366027c7397083d21feea715b7a148aa0333f44cd07c59f6f7bcacd82177b",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-build.log",
+        "bytes": 7692,
+        "sha256": "066eb715ecdd24e658f2eccf681149f63f712b7b8a939ce43a0deaf2031d090a",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-final-targeted.log",
+        "bytes": 7744,
+        "sha256": "4fe895bc75c67b285fe85eb3f7318ce99d0a5af9a49af6bb3fffd80619b6dd6d",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-full-tests.log",
+        "bytes": 132916,
+        "sha256": "e654394f612f17f28e0c759340f417211eaaed501f8684df80b4900b0a8e85ea",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-js.log",
+        "bytes": 2264,
+        "sha256": "f5e87b63a9331eab829a30e96ce33a981157bdf9f3645a5c20c29765198bd43c",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/review-recovery-targeted.log",
+        "bytes": 15380,
+        "sha256": "96c896b0b21eab0ed89b193c82bd9290b2856a6c56e1e6372d40500428bac4c0",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-assets.log",
+        "bytes": 6734,
+        "sha256": "16ad10b8e60b30cf6b58711c6d43cf2e53e14d93e3e13e8339f419f67d696531",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-full-tests.log",
+        "bytes": 126510,
+        "sha256": "ea5acaa5fc6ed3045abb7a56525e3ef15178bf96ef06fa4978c5bb7c33cd293d",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-initial-tests.log",
+        "bytes": 3730,
+        "sha256": "bf6138ff32dc612ccaf7ebfadb0fdab7d85b1183c8b2547ecee15a2639c407d4",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-layout-tests.log",
+        "bytes": 5932,
+        "sha256": "d0618419ad98c4ea371f1d0ed8a16ad57f1e56ba4e1fd3ce55993bae9eb93440",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-learning-tests.log",
+        "bytes": 6714,
+        "sha256": "4468871c92a114e7e76e9d1b0943e9003534a143428627e24baa4155a79f9cff",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-targeted-tests.log",
+        "bytes": 19152,
+        "sha256": "816be9b0670e7c64331e1b03efd31659fcbc550e3e15a5cc5a17da48be412956",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      },
+      {
+        "file": "storage/logs/third-ui-check.log",
+        "bytes": 168,
+        "sha256": "0aa6a80449c0e3db5f5676dcd94cf4c9bad50a34f0015d3ff78f6d7327471b74",
+        "literacy_target_version_mentions": 0,
+        "numeracy_target_version_mentions": 0,
+        "evidence_type": "Application/QA log; no raw content published; no original run-linked assignment log identified"
+      }
+    ]
+  },
+  "missing_evidence": [
+    {
+      "evidence": "Original prepared input snapshots for both named versions",
+      "expected_location": "Not persisted by inspected compare_models implementation; check separately archived requests, frozen assessment exports, notebooks or server backups, if any.",
+      "impact": "No independent overall/class learner recount or fingerprint recomputation."
+    },
+    {
+      "evidence": "Original development/heldout row and learner assignments",
+      "expected_location": "Not written by inspected implementation; only in-memory indices. No known original filename.",
+      "impact": "Exact memberships, RF/SVM per-class allocation and learner overlap Not verified."
+    },
+    {
+      "evidence": "Original training/validation membership for each of five folds",
+      "expected_location": "Not written by inspected implementation; check separately retained fold manifests/notebooks, if any.",
+      "impact": "All original per-fold class/learner counts and overlap Not verified."
+    },
+    {
+      "evidence": "Historical model packages",
+      "expected_location": "/models/{literacy|numeracy}/{named_version}/{decision_tree|random_forest|svm}.pkl in deployed ml_models Docker volume; paths saved in ai_model_versions.csv.",
+      "impact": "Packages absent locally. Inspect only in authorized server/backup access; packages alone do not restore missing rosters."
+    },
+    {
+      "evidence": "Comparison JSON",
+      "expected_location": "/models/comparisons/{literacy|numeracy}/latest.json in deployed ml_models volume; latest.json is overwritten by later runs.",
+      "impact": "May corroborate aggregate metadata if still the matching version; does not contain input rows/fold rosters in inspected source."
+    },
+    {
+      "evidence": "Original out-of-fold and heldout true/predicted row pairs",
+      "expected_location": "Not saved by inspected comparison function. ml_predictions.csv is older application inference history, not evaluation predictions.",
+      "impact": "No row-level audit of historical metrics or partition class support beyond stored DT aggregate report."
+    },
+    {
+      "evidence": "Historical source commit and environment/package lock for execution",
+      "expected_location": "Deployment build/release logs or image digest and historical Python/pandas/scikit-learn versions, if retained.",
+      "impact": "Pre-run source is corroborated, but actual historical execution and preprocessing fit statistics Not verified."
+    },
+    {
+      "evidence": "Any newer manuscript with existing Tables 9a-9c",
+      "expected_location": "No connected Word session or matching newer Drive file found. Latest relevant local copy is the 21 December highlighted manuscript.",
+      "impact": "New highlighted copy based on that available local file; no claim it includes unprovided later edits."
+    }
+  ],
+  "all_original_evidence_unchanged": true,
+  "new_split_generated": false,
+  "new_evaluation_run": false,
+  "independently_recounted_historical_assignment_counts": 0,
+  "source_manuscript": "C:\\Users\\Miles\\Downloads\\AI_PGAALS_Manuscript_Verified_Class_Distributions_Yellow.docx"
+}

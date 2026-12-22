@@ -126,7 +126,7 @@ class PhilIriScoringTest extends TestCase
             ->assertJsonPath('phil_iri.miscues', null)->assertJsonPath('phil_iri.comprehension_percent', null);
         $submission = AssessmentSubmission::firstOrFail();
         $this->actingAs($teacher)->patch(route('teacher.phil-iri.update', $submission), [
-            'word_count' => 100, 'miscues' => 4, 'reading_seconds' => 120,
+            'word_count' => 100, 'miscues' => 4, 'reading_seconds' => 120, 'review_reason' => 'Checked the passage counts and confirmed the reading observations.',
             'comprehension_correct' => 4, 'comprehension_questions' => 5,
         ])->assertRedirect(route('teacher.phil-iri.show', $submission));
         $result = $submission->fresh()->phil_iri;
@@ -155,11 +155,11 @@ class PhilIriScoringTest extends TestCase
         $this->submit($assessment, User::factory()->create(), 0)->assertOk();
         $submission = AssessmentSubmission::firstOrFail();
         $route = route('teacher.phil-iri.update', $submission);
-        $this->actingAs($teacher)->patch($route, ['word_count' => 100, 'miscues' => 0])->assertRedirect();
+        $this->actingAs($teacher)->patch($route, ['word_count' => 100, 'miscues' => 0, 'review_reason' => 'Confirmed the observations against the oral reading record.'])->assertRedirect();
         $this->assertSame('complete', $submission->fresh()->phil_iri['status']);
         $this->assertSame('Independent', $submission->fresh()->phil_iri['level']);
         $this->assertNull($submission->fresh()->phil_iri['words_per_minute']);
-        $this->patch($route, ['word_count' => 100, 'miscues' => 100, 'comprehension_correct' => 0, 'comprehension_questions' => 5])->assertRedirect();
+        $this->patch($route, ['word_count' => 100, 'miscues' => 100, 'comprehension_correct' => 0, 'comprehension_questions' => 5, 'review_reason' => 'Corrected the recorded miscues and comprehension counts.'])->assertRedirect();
         $this->assertSame('Frustration', $submission->fresh()->phil_iri['level']);
     }
 
@@ -201,7 +201,7 @@ class PhilIriScoringTest extends TestCase
         // Subsequent content edits must not regrade the already submitted marks.
         $assessment->update(['story_description' => 'A changed passage.']);
         $this->assertEquals($snapshot, PhilIri::forSubmission($submission->fresh()));
-        $this->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 2])->assertRedirect();
+        $this->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 2, 'review_reason' => 'Corrected the miscue count after reviewing the observations.'])->assertRedirect();
         $result = $submission->fresh()->phil_iri;
         $this->assertSame(4, $result['marked_miscues']);
         $this->assertSame(2, $result['miscues']);
@@ -272,7 +272,7 @@ class PhilIriScoringTest extends TestCase
         $this->actingAs($teacher)->patchJson(route('teacher.phil-iri.update', $submission), [
             'word_count' => 100, 'miscues' => 0, 'comprehension_correct' => 5, 'comprehension_questions' => 5,
         ])->assertUnprocessable();
-        $this->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 0])->assertRedirect();
+        $this->patch(route('teacher.phil-iri.update', $submission), ['word_count' => 100, 'miscues' => 0, 'review_reason' => 'Confirmed the word observations without changing scored comprehension.'])->assertRedirect();
         $this->assertSame('Instructional', $submission->fresh()->phil_iri['level']);
     }
 
@@ -369,6 +369,7 @@ class PhilIriScoringTest extends TestCase
         $submission = AssessmentSubmission::firstOrFail();
         foreach ([4 => 'strong understanding', 3 => 'developing understanding', 2 => 'currently challenging'] as $correct => $expected) {
             $this->actingAs($teacher)->patch(route('teacher.phil-iri.update', $submission), [
+                'review_reason' => 'Reviewed and corrected the orally administered comprehension observations.',
                 'word_count' => 100, 'miscues' => 0,
                 'comprehension_correct' => $correct, 'comprehension_questions' => 5,
             ])->assertRedirect();

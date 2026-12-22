@@ -1,0 +1,2 @@
+Recommendation,Test case and input,Expected result,Actual result,Status,Evidence and file path
+"Assessment interruption and retry","I01: Answer Q1 correctly; save active bank item Q3 with 60-second deadline; close and reopen after 18 seconds","Restore Q3 and its original deadline, with approximately 42 seconds remaining; Q1 answer retained","Reopen selected a different bank item","Failed","I01-failure.png; I01-visible-error-state.json"

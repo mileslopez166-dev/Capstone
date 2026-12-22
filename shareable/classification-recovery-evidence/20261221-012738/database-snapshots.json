@@ -1,0 +1,1583 @@
+[
+  {
+    "label": "first-answer-saved-0",
+    "captured_at_utc": "2026-12-21T01:27:55.057Z",
+    "assessment_id": 1,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 4,
+      "attempt_number": 1,
+      "revision": 1797816474228,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [
+          "A"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 2,
+        "question_deadline_ms": 1797816594228,
+        "question_timer_index": 1
+      }
+    }
+  },
+  {
+    "label": "offline-answers-restored-0",
+    "captured_at_utc": "2026-12-21T01:27:57.284Z",
+    "assessment_id": 1,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 4,
+      "attempt_number": 1,
+      "revision": 1797816476400,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [
+          "A",
+          "A"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 2,
+        "question_deadline_ms": 1797816595828,
+        "question_timer_index": 2
+      }
+    }
+  },
+  {
+    "label": "deadline-started-0",
+    "captured_at_utc": "2026-12-21T01:28:00.047Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816478605,
+      "submission_id": null,
+      "state": {
+        "phase": "reading",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "running",
+        "sentence_marks": [],
+        "reading_seconds": 0,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  },
+  {
+    "label": "deadline-started-1",
+    "captured_at_utc": "2026-12-21T01:28:00.536Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816479777,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "deadline-after-reload",
+    "captured_at_utc": "2026-12-21T01:28:02.747Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482062,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-0",
+    "captured_at_utc": "2026-12-21T01:28:03.013Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482062,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-1",
+    "captured_at_utc": "2026-12-21T01:28:03.523Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-2",
+    "captured_at_utc": "2026-12-21T01:28:04.015Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-3",
+    "captured_at_utc": "2026-12-21T01:28:04.503Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-4",
+    "captured_at_utc": "2026-12-21T01:28:05.000Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-5",
+    "captured_at_utc": "2026-12-21T01:28:05.497Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-6",
+    "captured_at_utc": "2026-12-21T01:28:06.014Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-7",
+    "captured_at_utc": "2026-12-21T01:28:06.537Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-8",
+    "captured_at_utc": "2026-12-21T01:28:07.029Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-9",
+    "captured_at_utc": "2026-12-21T01:28:07.532Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816482443,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-10",
+    "captured_at_utc": "2026-12-21T01:28:08.021Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816487304,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-11",
+    "captured_at_utc": "2026-12-21T01:28:08.526Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816487304,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-12",
+    "captured_at_utc": "2026-12-21T01:28:09.031Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816487304,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-13",
+    "captured_at_utc": "2026-12-21T01:28:09.535Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816487304,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-14",
+    "captured_at_utc": "2026-12-21T01:28:10.056Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816487304,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": 1797816489776,
+        "question_timer_index": 0
+      }
+    }
+  },
+  {
+    "label": "timeout-after-resume-15",
+    "captured_at_utc": "2026-12-21T01:28:10.562Z",
+    "assessment_id": 4,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 5,
+      "attempt_number": 1,
+      "revision": 1797816489947,
+      "submission_id": null,
+      "state": {
+        "phase": "questions",
+        "answers": [
+          "TIMEOUT"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  },
+  {
+    "label": "before-lost-response",
+    "captured_at_utc": "2026-12-21T01:28:13.245Z",
+    "assessment_id": 2,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 6,
+      "attempt_number": 1,
+      "revision": 1797816491776,
+      "submission_id": null,
+      "state": {
+        "phase": "reading",
+        "answers": [],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "running",
+        "sentence_marks": [],
+        "reading_seconds": 0,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  },
+  {
+    "label": "committed-response-lost",
+    "captured_at_utc": "2026-12-21T01:28:18.246Z",
+    "assessment_id": 2,
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      4
+    ],
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 6,
+      "attempt_number": 1,
+      "revision": 1797816496545,
+      "submission_id": 4,
+      "state": {
+        "phase": "finished",
+        "answers": [
+          "A",
+          "A",
+          "A"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  },
+  {
+    "label": "after-retry",
+    "captured_at_utc": "2026-12-21T01:28:18.983Z",
+    "assessment_id": 2,
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      4
+    ],
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 6,
+      "attempt_number": 1,
+      "revision": 1797816496545,
+      "submission_id": 4,
+      "state": {
+        "phase": "finished",
+        "answers": [
+          "A",
+          "A",
+          "A"
+        ],
+        "mark_mode": "word",
+        "word_marks": [],
+        "scroll_ratio": 0,
+        "timer_status": "finished",
+        "sentence_marks": [],
+        "reading_seconds": 1,
+        "question_deadline_ms": null,
+        "question_timer_index": null
+      }
+    }
+  },
+  {
+    "label": "before-two-tabs",
+    "captured_at_utc": "2026-12-21T01:28:19.911Z",
+    "assessment_id": 3,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 7,
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "after-two-server-requests",
+    "captured_at_utc": "2026-12-21T01:28:20.959Z",
+    "assessment_id": 3,
+    "progress_rows": 1,
+    "result_rows": 1,
+    "result_ids": [
+      5
+    ],
+    "reward_rows": 1,
+    "reward_coins": 35,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 7,
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": 5,
+      "state": {
+        "phase": "finished",
+        "answers": [
+          "A",
+          "A",
+          "A"
+        ],
+        "timer_status": "finished",
+        "reading_seconds": 2
+      }
+    }
+  },
+  {
+    "label": "numeracy-deadline-0",
+    "captured_at_utc": "2026-12-21T01:28:22.194Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "numeracy-deadline-1",
+    "captured_at_utc": "2026-12-21T01:28:22.696Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 0,
+      "submission_id": null,
+      "state": []
+    }
+  },
+  {
+    "label": "numeracy-deadline-2",
+    "captured_at_utc": "2026-12-21T01:28:23.187Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-reloaded",
+    "captured_at_utc": "2026-12-21T01:28:25.013Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-0",
+    "captured_at_utc": "2026-12-21T01:28:25.233Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-1",
+    "captured_at_utc": "2026-12-21T01:28:25.720Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-2",
+    "captured_at_utc": "2026-12-21T01:28:26.219Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-3",
+    "captured_at_utc": "2026-12-21T01:28:26.698Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-4",
+    "captured_at_utc": "2026-12-21T01:28:27.179Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-5",
+    "captured_at_utc": "2026-12-21T01:28:27.659Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-6",
+    "captured_at_utc": "2026-12-21T01:28:28.147Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-7",
+    "captured_at_utc": "2026-12-21T01:28:28.642Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-8",
+    "captured_at_utc": "2026-12-21T01:28:29.153Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-9",
+    "captured_at_utc": "2026-12-21T01:28:29.651Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-10",
+    "captured_at_utc": "2026-12-21T01:28:30.138Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-11",
+    "captured_at_utc": "2026-12-21T01:28:30.661Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-12",
+    "captured_at_utc": "2026-12-21T01:28:31.151Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-13",
+    "captured_at_utc": "2026-12-21T01:28:31.645Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-14",
+    "captured_at_utc": "2026-12-21T01:28:32.142Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-15",
+    "captured_at_utc": "2026-12-21T01:28:32.618Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 1,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  },
+  {
+    "label": "numeracy-timeout-16",
+    "captured_at_utc": "2026-12-21T01:28:33.086Z",
+    "assessment_id": 5,
+    "progress_rows": 1,
+    "result_rows": 0,
+    "result_ids": [],
+    "reward_rows": 0,
+    "reward_coins": 0,
+    "remaining_retake_tokens": 0,
+    "progress": {
+      "id": 8,
+      "attempt_number": 1,
+      "revision": 2,
+      "submission_id": null,
+      "state": {
+        "page": 0,
+        "step": "answer",
+        "pages": [
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": {
+              "1-0": {
+                "__timed_out": true
+              }
+            }
+          },
+          {
+            "text": "",
+            "answers": [],
+            "shading": [],
+            "strokes": [],
+            "responses": []
+          }
+        ],
+        "phase": "questions",
+        "game_timers": {
+          "0:1-0": 1797816511907
+        }
+      }
+    }
+  }
+]

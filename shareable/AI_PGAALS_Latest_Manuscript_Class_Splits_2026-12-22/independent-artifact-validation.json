@@ -1,0 +1,14 @@
+{
+  "validated_at_utc": "2026-12-21T22:41:01.123059+00:00",
+  "exact_requested_source_used": true,
+  "source_sha256": "977030a239e42f09f29d2d60320750c0569902cde31b20784d6d6251b9c12156",
+  "record_tables_independently_compared_to_original_exports": 6,
+  "fold_tables_with_explicit_algorithm_labels": 6,
+  "all_unavailable_fold_counts_marked_not_verified": true,
+  "word_table_count": 39,
+  "media_files_byte_preserved": 122,
+  "source_evidence_files_unchanged": 55,
+  "figure60_and_other_unrelated_content_preserved": true,
+  "published_raw_learner_identity_fields": 0,
+  "new_splits_or_evaluations": 0
+}

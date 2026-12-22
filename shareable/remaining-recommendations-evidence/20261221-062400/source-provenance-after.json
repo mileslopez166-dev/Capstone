@@ -1,0 +1,1946 @@
+{
+  "source_commit": "a5a92cfe029f9edb9ed1002162372e1bcc02fd80",
+  "branch": "codex/classification-review-interruption-evidence",
+  "testing_started_utc": "2026-12-21T06:24:00.284266+00:00",
+  "report_created_utc": "2026-12-21T06:53:20.841436+00:00",
+  "environment": "Windows local; fresh isolated MySQL 8.0.30 on loopback port 33307, PHP 8.3.38, separate local PHP servers, headless Chrome; synthetic accounts only",
+  "working_tree_not_committed": true,
+  "files_changed_since_start_manifest": [
+    "app/Http/Controllers/WorksheetController.php",
+    "resources/css/worksheets.css",
+    "resources/js/numeracy-games.js",
+    "resources/js/worksheet-book.js",
+    "resources/views/student/assessment.blade.php",
+    "scripts/qa/build_remaining_recommendations_report.py",
+    "scripts/qa/remaining-recommendations-fixture.php",
+    "scripts/verify-classification-recovery.ps1",
+    "tests/Browser/remaining-recommendations.cjs",
+    "tests/Feature/RemainingRecommendationsTest.php",
+    "tests/Feature/WorksheetInterruptionTest.php",
+    "tests/js/worksheet-book.test.mjs"
+  ],
+  "source_manifest": [
+    {
+      "file": "ai_pgaals_ml/api/main.py",
+      "sha256": "5e9910fd72e8d24b59a63669dea754fbde720f5632580e169a9944adbc301ae9"
+    },
+    {
+      "file": "ai_pgaals_ml/tests/test_api_contract.py",
+      "sha256": "d5b4cd92963384333273f93242cff69a95433a606b201eb9fcab3b8e2a9d09f7"
+    },
+    {
+      "file": "ai_pgaals_ml/tests/test_model_comparison.py",
+      "sha256": "39598d0ecc71eb23889cbb9a797463b0d85c86c96d7d5465bb3b4e18ad51b32c"
+    },
+    {
+      "file": "ai_pgaals_ml/tests/test_preprocessing.py",
+      "sha256": "3963cc2ededcb84a94506d414a74de63cad0543e436e2c4315c8f35bcedcdf1c"
+    },
+    {
+      "file": "ai_pgaals_ml/tests/test_training_metrics.py",
+      "sha256": "f995e947f5f40907ceeb8b29be6e4536ee01e98bd3ff14be7ca6a57e5f134edd"
+    },
+    {
+      "file": "app/Console/Commands/BackfillNumeracyScores.php",
+      "sha256": "a87fb81efde1b566e4bea1fb1afd0a2f85ea5aa0f1446aff29f0416cb4617ee5"
+    },
+    {
+      "file": "app/Console/Commands/CheckDeployment.php",
+      "sha256": "b6868c0aab413a08cf521f17132ac80a803319965228738c4600348b2261c79c"
+    },
+    {
+      "file": "app/Console/Commands/PrepareDeployment.php",
+      "sha256": "65f0142aa1509220055f5d93158a78298e9c3dfe520c5361454280b47c2d7a8c"
+    },
+    {
+      "file": "app/Console/Commands/PurgeTrashedUsers.php",
+      "sha256": "055f2dc5091ff72f5440d917e931b5612a42ef2b6c42bf5edc20e68bab895296"
+    },
+    {
+      "file": "app/Console/Kernel.php",
+      "sha256": "7d016844ca6bf71c1767cd3400355c7ea87dabd96c4925d638bd276c79af61d3"
+    },
+    {
+      "file": "app/Exceptions/Handler.php",
+      "sha256": "e61ed0430e8da3ead07e49e068ab42457e5c4e5e5f2973382137e5d2dd4cb377"
+    },
+    {
+      "file": "app/Http/Controllers/Admin/AiModelEvaluationController.php",
+      "sha256": "920f531d79d3f565250d88b95a1f7818daee0b896436c8c84789bc2431d943fb"
+    },
+    {
+      "file": "app/Http/Controllers/Admin/DashboardController.php",
+      "sha256": "5ff0a5d6401e0abe6a52e0b13aa152159d33c18aad85500b1b60c30a97f8eb05"
+    },
+    {
+      "file": "app/Http/Controllers/Admin/SearchController.php",
+      "sha256": "939c6d4ece5f79b7a0ac8ade4d697768bbe8ee3dbe2c9ab30104f7d07d097f81"
+    },
+    {
+      "file": "app/Http/Controllers/Admin/TokenRequestController.php",
+      "sha256": "8e8ed47e043e8ba77018ec7b9e316128969b02082857e93a651d5627ae28cfc6"
+    },
+    {
+      "file": "app/Http/Controllers/Admin/UserManagementController.php",
+      "sha256": "fdd66afbd6d734357c9b0536b8fba314045b0c17b0262d6493ef9018bcd8b1c7"
+    },
+    {
+      "file": "app/Http/Controllers/AssessmentController.php",
+      "sha256": "850f475f0f9b38cb7c20c981a076113175264c8622f122044148ba1aab8755fd"
+    },
+    {
+      "file": "app/Http/Controllers/AssessmentRetakeRequestController.php",
+      "sha256": "94919b3edaeb7c4b36f32616e88c7681ac60254dc23e8acdf9aa464ef6a89cda"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "sha256": "fc9f7c79842514b6aed587ed00aedb2a945401381b440fe5b75b5b3852010acb"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/ConfirmablePasswordController.php",
+      "sha256": "ef9b28ac6d6807823297254b19a4308bd9d3c5e145334efb686c03851ae8ec3d"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/EmailVerificationNotificationController.php",
+      "sha256": "5c6ec943c7de7133022d2cd049c7db9d9788430860d79c670e6dbe00f8c9db46"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/EmailVerificationPromptController.php",
+      "sha256": "c4f0e648958cb22bd7350e7bed67989664366688dfd71fb1f3ec33c42b784921"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/NewPasswordController.php",
+      "sha256": "fb639cf4ba91c761f4ab5bc2541d80d59e2677ae7e719a4b40d4300ddfd30222"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/PasswordController.php",
+      "sha256": "81f68e0aa74f66038082364499dde9a1b1d93ca961448bd8b46bc77aa17117fd"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/PasswordResetLinkController.php",
+      "sha256": "034022ca8e34f375c903e48a455a73f1cde0cb6f6f036b50b9ebc1be16ea0444"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/RegisteredUserController.php",
+      "sha256": "e8cb8a376d94093017dbb9b482a85b0fe4286e7192faff6e1c730e9737e2962b"
+    },
+    {
+      "file": "app/Http/Controllers/Auth/VerifyEmailController.php",
+      "sha256": "a9326c0f602d7afc06f616492fb6a8d9229b54253bbf04cfdc1b41cf1764f0c6"
+    },
+    {
+      "file": "app/Http/Controllers/Controller.php",
+      "sha256": "3effce205b2b7decb667ea1ce7429699b51d5af89f7a98dbd1d946abba04e8c8"
+    },
+    {
+      "file": "app/Http/Controllers/HealthController.php",
+      "sha256": "3d372f379a75d1a1ef83e730cf2b5911dd9cebda47f62ccb90b091905922aaa1"
+    },
+    {
+      "file": "app/Http/Controllers/NotificationController.php",
+      "sha256": "c176a6e77919fe6d9f5a99c111b1688c36e31394a0b791b7b97ae1b26426dac7"
+    },
+    {
+      "file": "app/Http/Controllers/ProfileController.php",
+      "sha256": "92a44919ea62e08088425a007f4b9dcb482acdfc7e5f9c92f989897cc29fee55"
+    },
+    {
+      "file": "app/Http/Controllers/PushSubscriptionController.php",
+      "sha256": "45ef32bb4772c8c65f0ee1abfc7e35668cf2a4742a633a3c919b041e07401fdd"
+    },
+    {
+      "file": "app/Http/Controllers/Student/AvatarController.php",
+      "sha256": "a4ab55896b650d21637c75392cf8e7c21fc8f129b3aef2cb41910678b0c4a700"
+    },
+    {
+      "file": "app/Http/Controllers/Student/LearningController.php",
+      "sha256": "652b78623878431204042fe25002572a05f3d4775b31155b01485df90480a1a3"
+    },
+    {
+      "file": "app/Http/Controllers/Student/PracticeController.php",
+      "sha256": "655ad7f2cd1ee008cd6561827dd16dad6311f6d3f5213d007560465c0ec059dd"
+    },
+    {
+      "file": "app/Http/Controllers/Student/SearchController.php",
+      "sha256": "8468db562a625e52945d4b1105f4183c778e27db6bc579bd0051c5f556139386"
+    },
+    {
+      "file": "app/Http/Controllers/Student/TutorController.php",
+      "sha256": "5439943c57012787579638cf8a8fa2252785c32a1fdb4fb412bca6bb3d524ebf"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/AiAssistantController.php",
+      "sha256": "cfe0894356f683bb40c131cb603867be45c9630c274edf78d530249c61e59a50"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/ClassificationReviewController.php",
+      "sha256": "de851b146adc48e5f18fec91b0884fab2455498a5c73e6d6e90c83440c4feeb9"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/EnrollmentRosterController.php",
+      "sha256": "7f5b19948fc546daf71b434bc6ae0c460499072f3b32436dc4e6ed051c76487b"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/InterventionPlanController.php",
+      "sha256": "82e1893dbdbebc2634a409c1938d6aa8fae01d3017ba824f72f2f57aa61514c6"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/LeaderboardAssessmentController.php",
+      "sha256": "8d5dee5de8f2f55d5b5232e6a0de7cdef87740a472526d348a8bf142d44e7039"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/LearningController.php",
+      "sha256": "3cae475eaad4b55d04a2780a6556e27688a48c34f01c44dd766e03f2c423e784"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/PhilIriController.php",
+      "sha256": "01034ce7904ec4fbb8613b3021c958cb6e36c586a7cba12926a76456f3f7aef2"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/PracticeController.php",
+      "sha256": "a9c9604354976f9975f27f27516e14e61ed2a214c0f743ee45442e7d598728bc"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/ProfilePhotoController.php",
+      "sha256": "d56b86a8882ad610e5cf02d270e82c6f1179d9ad488b26f415bd4ee5769376e7"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/SearchController.php",
+      "sha256": "3305207ddc8fe2c5bd8915bdda2c0d30aff8fbf1cb536bbf80990552028a8f70"
+    },
+    {
+      "file": "app/Http/Controllers/Teacher/StudentController.php",
+      "sha256": "dde41a6b978d19bbf59dc6e7ca27447a21d2c220539e613024d3a3aefd7a856f"
+    },
+    {
+      "file": "app/Http/Controllers/WorksheetController.php",
+      "sha256": "1d54bfd5e1a5ad0bee0729ab102b3075c8b08bb2c2387d46231547cf3160a194"
+    },
+    {
+      "file": "app/Http/Controllers/WorksheetPdfController.php",
+      "sha256": "ddd63298510282a7432b2e633237eab5d3343e5c13ba1bc36002587b1649ddba"
+    },
+    {
+      "file": "app/Http/Kernel.php",
+      "sha256": "cca32c823bc3531ccfe33732ed7e6c071fad7e589cd809efa191968933fceb05"
+    },
+    {
+      "file": "app/Http/Middleware/Authenticate.php",
+      "sha256": "c69d845968ffde805f6a18a062a42023ee921f990a0f41ff61bdd23de24f3394"
+    },
+    {
+      "file": "app/Http/Middleware/EncryptCookies.php",
+      "sha256": "958e86e38afd4321b443b8c4aaef17fc956bbac93410d54af2f74213c52e9b87"
+    },
+    {
+      "file": "app/Http/Middleware/PreventBackHistory.php",
+      "sha256": "7e98363bcb037ab776fb08d47ae973975e34ba62a2125c4134701f363e1f54b6"
+    },
+    {
+      "file": "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+      "sha256": "63a907517beed52be7dad5dbda73e9ecd504b1cece86a80c007526998e146974"
+    },
+    {
+      "file": "app/Http/Middleware/RedirectIfAuthenticated.php",
+      "sha256": "10d59df78fd90885f2b9985eeb2e5296c4156964745e2fe6c35ba86d295152c3"
+    },
+    {
+      "file": "app/Http/Middleware/ThrottleWriteRequests.php",
+      "sha256": "eb204bc1c90a4c619863a3bb45dc822560e49669cb3c8aaf2c4dbdd6d9c2e982"
+    },
+    {
+      "file": "app/Http/Middleware/TrimStrings.php",
+      "sha256": "107bf2dc8b970b2956548ab63221b350587f1fb94792f786f047723da5e2c615"
+    },
+    {
+      "file": "app/Http/Middleware/TrustHosts.php",
+      "sha256": "899cfaccd4420dfa7c15c0e650e22e5397bdc699344576518b8f972be45b17dc"
+    },
+    {
+      "file": "app/Http/Middleware/TrustProxies.php",
+      "sha256": "c703381b2ef4df121f4173890cd640f3bfef68057bf9d20b731f2240306e1dfe"
+    },
+    {
+      "file": "app/Http/Middleware/ValidateSignature.php",
+      "sha256": "b63174bf5ac6fbb47dc97cc29e243d68500c27fa1845961a789df1587b8a35d4"
+    },
+    {
+      "file": "app/Http/Middleware/VerifyCsrfToken.php",
+      "sha256": "afd92abbfb99b8dced84b7b3bd3bf3521dadc513526fc06905bbf49828071b5c"
+    },
+    {
+      "file": "app/Http/Requests/Auth/LoginRequest.php",
+      "sha256": "d0b4461bae109c82566e26fca4643c90242658f6e629beedede8c929778b0645"
+    },
+    {
+      "file": "app/Http/Requests/ProfileUpdateRequest.php",
+      "sha256": "460cd3dbf40c308a662b2a1f35e24f063b48957b1bd8dfd351cce514621ff23e"
+    },
+    {
+      "file": "app/Jobs/EvaluateClassificationModels.php",
+      "sha256": "ba5822444afa9c3731572ac222267451dbf489af5afbecada0a176dd8e6b07b0"
+    },
+    {
+      "file": "app/Jobs/EvaluateRecommendations.php",
+      "sha256": "499257948158eeb709a0833bddfa96d989fe85365b6d13312402122a6b9be843"
+    },
+    {
+      "file": "app/Models/AiActiveConfiguration.php",
+      "sha256": "bab82a80dd4be04abdc32f619c78c64a1bc9ca399f1dc057483eea49192c30fb"
+    },
+    {
+      "file": "app/Models/AiModelActivationLog.php",
+      "sha256": "a9896895057d0e7c247c36777ece4e19b59401b779d8428a20b8e250e2b8f9fc"
+    },
+    {
+      "file": "app/Models/AiModelEvaluation.php",
+      "sha256": "6eb77b22c249cad86065869abeed5d4c7e43a7c48cbdec5a5ce4194fb8208532"
+    },
+    {
+      "file": "app/Models/AiModelVersion.php",
+      "sha256": "ea659d482c4df9227c26315032526a326ad4818b8abee276b876f0f7d751fb77"
+    },
+    {
+      "file": "app/Models/AiRecommendationEvaluation.php",
+      "sha256": "05fb88abed8cae28cdb64f0f56bf8b357081fdd479e99f3cf2d7b65d3d2d9ead"
+    },
+    {
+      "file": "app/Models/AppNotification.php",
+      "sha256": "bbe0088773b8a964fb37f581f2d17f0ec15c4ff9ce519c1dff6c89545a37bb82"
+    },
+    {
+      "file": "app/Models/Assessment.php",
+      "sha256": "8a4bf2ccf154c1e8886736dee6ba0c48656cf76acf94266a6c5a99f28a7ed884"
+    },
+    {
+      "file": "app/Models/AssessmentAnswerFeedback.php",
+      "sha256": "8485e73962984164b4e7d407846d2ccc8c441cf475dac80456e511c91e99f149"
+    },
+    {
+      "file": "app/Models/AssessmentProgress.php",
+      "sha256": "3655383996667cc255f75d9a6fb40df4e0d95648ca15380adb4aaa571f8e8aad"
+    },
+    {
+      "file": "app/Models/AssessmentRetakeRequest.php",
+      "sha256": "ff94c8546f51d4d9694b1ae681cec7897d76fdadd761d13c1acaeaa8ad6dfc49"
+    },
+    {
+      "file": "app/Models/AssessmentSubmission.php",
+      "sha256": "68c273998a8c63fb5663fa1d5a993a371b0f50f68b717b4d40fe5121118725f4"
+    },
+    {
+      "file": "app/Models/ClassificationReview.php",
+      "sha256": "169f7caa742ac2f121a93d2f620b6596f154c39b9a704971c80ed8552469d796"
+    },
+    {
+      "file": "app/Models/InterventionPlan.php",
+      "sha256": "0030b146cc15b42a343bd1f716d839a0c85c81d7189998b4ea66ae52e3358493"
+    },
+    {
+      "file": "app/Models/LearningCompetency.php",
+      "sha256": "4c249223cecc2bf6539dc77af0efc4e343fc4dcecee50da6ffa19f10a8a691a6"
+    },
+    {
+      "file": "app/Models/LearningItem.php",
+      "sha256": "3a2476fbcb0be9cf377c24b1b924debd083d2ebcbb5add644a2074d922419bcc"
+    },
+    {
+      "file": "app/Models/LearningRecommendation.php",
+      "sha256": "b3dcd9d0bc26cea0f0e30e2c16e962c99933f8fd7fcbb797acece3691e56bdee"
+    },
+    {
+      "file": "app/Models/LearningReview.php",
+      "sha256": "ef84bed4913819f203538d4ab5e1bb814167c14c730df4869abdbef98a34dd10"
+    },
+    {
+      "file": "app/Models/MLPrediction.php",
+      "sha256": "3cb5415948f2aa5f3729bd68cf8bcc7b588db05f59badd009e21d7482c5d1054"
+    },
+    {
+      "file": "app/Models/PracticeAttempt.php",
+      "sha256": "43155ee805c6def69f95400a4701fc71e3ed14530b7535725a214c0285071aa2"
+    },
+    {
+      "file": "app/Models/PracticeCoinTransaction.php",
+      "sha256": "ac30281cb1b23afa123d966988e821139d38f9b0c65f776eb976d301f017a25a"
+    },
+    {
+      "file": "app/Models/PracticeMission.php",
+      "sha256": "ecc44cbb4f28fc4f24be36f30556b16ded4cdfe26919e503ca2c4b661c24245d"
+    },
+    {
+      "file": "app/Models/ProfileChangeRequest.php",
+      "sha256": "09db40034c30154dc2cd42aacfa136b77c1e40313f7f4eef070b3123ae53e868"
+    },
+    {
+      "file": "app/Models/StudentEnrollment.php",
+      "sha256": "fd691e08529dd40a31ac6981fa1e516596d8a17463951a5af0e28941874f9ab6"
+    },
+    {
+      "file": "app/Models/StudentIdentity.php",
+      "sha256": "a74b8d252c53a6b5d20a93db037c6596f0635762e5c1e491f6b422b3ba08d145"
+    },
+    {
+      "file": "app/Models/TutorChat.php",
+      "sha256": "fb1715a9383cedd689663c7b792f6d33c3f383ae5e62464fabfd2f65d170f49e"
+    },
+    {
+      "file": "app/Models/TutorTurn.php",
+      "sha256": "836a86ad92190917535ff595579d40b45873b071830d2024bf36c3cd4dd2d57a"
+    },
+    {
+      "file": "app/Models/User.php",
+      "sha256": "07f675a9670d63f44df9fc7c2b7286dfc73c57cfe6b2579ea4e924a6dab732e2"
+    },
+    {
+      "file": "app/Models/WorksheetAttempt.php",
+      "sha256": "2f5ef34971ac28917cd904fc22e6bb78933ef9b99095b16d50503d89e9ba07ee"
+    },
+    {
+      "file": "app/Notifications/PhonePushNotification.php",
+      "sha256": "d30c785a42bbe46aa601f3b821b2623cfd0190cc29327c8f5a1650fe4ba45cbe"
+    },
+    {
+      "file": "app/Notifications/RegistrationApprovalEmail.php",
+      "sha256": "6cb71cb969b3abd23dfb5533a2a6f66c63ee91070b7b209d12ba4170424a6454"
+    },
+    {
+      "file": "app/Providers/AppServiceProvider.php",
+      "sha256": "3a3766c917a29bbb43ab5f45f93f08de53728f5fa65d53a14f82034b422410b8"
+    },
+    {
+      "file": "app/Providers/AuthServiceProvider.php",
+      "sha256": "5d44e4fac82838d15cbd319fdc152fc29f93945c09c2dbecf92132a18c6ab314"
+    },
+    {
+      "file": "app/Providers/BroadcastServiceProvider.php",
+      "sha256": "1839af2f801cb9fff772430aa25aa7529b1e7937b2441555c70af4fae1541a99"
+    },
+    {
+      "file": "app/Providers/EventServiceProvider.php",
+      "sha256": "c0f2d7d14531d8d92edbe4f1c5ed50973213cb4a119d79f8d2c1dfaf849bba78"
+    },
+    {
+      "file": "app/Providers/RouteServiceProvider.php",
+      "sha256": "c9fc72985a6fcc39eba4b14c21015dfd35dc81876b80abe2ec78c718bffd4b1f"
+    },
+    {
+      "file": "app/Support/AdaptiveQuestions.php",
+      "sha256": "fb324bfd3e0333f977caca50b3c5fd7540c5106502163330443e5d29d4d59388"
+    },
+    {
+      "file": "app/Support/AdminAccountBootstrapper.php",
+      "sha256": "9e557647f209faf9841c4ba91b87c2e4c572a00a11b9f36b28f4b534e7c1fbf4"
+    },
+    {
+      "file": "app/Support/AlgorithmEvaluationService.php",
+      "sha256": "e4814672b38e72bcf92407abed40a35c49c84785c2ad8943ac6b8d6738893d24"
+    },
+    {
+      "file": "app/Support/AssessmentCoinRewards.php",
+      "sha256": "ad056246f3c69290611c79cf295958258599e9df46b20676f60d52f9d79c3e9e"
+    },
+    {
+      "file": "app/Support/AssessmentParticipant.php",
+      "sha256": "a6aacf1e2d1ef7c2610b8cf7d72403b26938c3548090bf69fcc61c741f50b184"
+    },
+    {
+      "file": "app/Support/AssessmentScores.php",
+      "sha256": "b8decaf43c0fe4a8ff3120c5ebaca4daef58070eedd1a8fdf68145492ed08bd1"
+    },
+    {
+      "file": "app/Support/AvatarWardrobe.php",
+      "sha256": "806cc8c8b18a1c2651a5f3f39fe6b481a347caca89bf9469efcd59f82389696b"
+    },
+    {
+      "file": "app/Support/ClassificationEvidence.php",
+      "sha256": "58f9d345f02419fe87ac52c9be2c33527d3e380d7e33b68ac4f50a2fbde0117c"
+    },
+    {
+      "file": "app/Support/CurriculumMastery.php",
+      "sha256": "78ac90bd775b683c3d0a34e442b9cec57f27e0621c548b7324146bec57abbced"
+    },
+    {
+      "file": "app/Support/DatabaseSnapshot.php",
+      "sha256": "2cb2de85ba8c63ce64000954a23a2eb046e73600b1183c2f7ccfc74f4d26f6c2"
+    },
+    {
+      "file": "app/Support/DeploymentReadiness.php",
+      "sha256": "2368c14614cccbd569e789053f54866053d6baa41a1cb41ccd7cfbc5beacb9ca"
+    },
+    {
+      "file": "app/Support/InterventionFollowUp.php",
+      "sha256": "a155042b3613fe72f85c9eb831f373a9f9bc986e7d0299fc8c056996f8baa898"
+    },
+    {
+      "file": "app/Support/LearningEvidence.php",
+      "sha256": "df7c6f5fb134173f6a7c8eef3fbc7c6b838c84c9299d7f4c6823a34dcc9542b9"
+    },
+    {
+      "file": "app/Support/LearningPractice.php",
+      "sha256": "d9431d917dbfecf87dda2e3ecfa551e0085e06bfb6d6432ff3a75877b19de510"
+    },
+    {
+      "file": "app/Support/LearningRecommender.php",
+      "sha256": "39d6f2583dff7d4d9edb3cd08dc0409e43584a33e72db7b546336cb98324f1a0"
+    },
+    {
+      "file": "app/Support/LearningRewards.php",
+      "sha256": "176456d8c8d7ebdb7d56f53c1225461fd2454ce236b245190beb1f1365526974"
+    },
+    {
+      "file": "app/Support/MLPredictionService.php",
+      "sha256": "a246e7546c84f32acffa7ed8f220f589030efe75a6c03258c61ff0dfbfb89cbe"
+    },
+    {
+      "file": "app/Support/NotificationSender.php",
+      "sha256": "81cd7df252a2f0e2e208196bee41fac3a07ffa7494a9762f164ed911d2b47db1"
+    },
+    {
+      "file": "app/Support/NumeracyAttemptScorer.php",
+      "sha256": "9437e97098252a4b50a1762289fcf07d4caca812e8f19d44160f4777435ef275"
+    },
+    {
+      "file": "app/Support/NumeracyProficiency.php",
+      "sha256": "51d1131c618253f0de31d7b0ec33dcd5c1d11b2a70dfcc5d6f1d6934e2a36dc0"
+    },
+    {
+      "file": "app/Support/NumeracyWorksheetGrader.php",
+      "sha256": "e7131aa8c07260073bcb873475da94a915615ea25949b206d5df0b2cd932a4b7"
+    },
+    {
+      "file": "app/Support/NumeracyWorksheets.php",
+      "sha256": "8776a65031855824cebaf7dc5bd8a5bdb547ef93137528ee65982dbee7676ee4"
+    },
+    {
+      "file": "app/Support/PhilIri.php",
+      "sha256": "1784ce0bd3f6d8e97491e48a86dc634d8f709e5e58ead3219ec99968fc99a93f"
+    },
+    {
+      "file": "app/Support/PracticeMissionCreator.php",
+      "sha256": "5fdbceccefbf2cfb3743daa5f6267cd61ba149354461b9915bf655e3b2663d31"
+    },
+    {
+      "file": "app/Support/PracticeSuggestions.php",
+      "sha256": "67cca8d66f9ec24aaa6c9a110e4e2a7ae04e954a80c2b54406aae8c5ba31d127"
+    },
+    {
+      "file": "app/Support/RaschMeasurement.php",
+      "sha256": "797fb832bd1ba0ac21913ff8336eb26f634b6750fcd7aea51ab265941f4ceaea"
+    },
+    {
+      "file": "app/Support/SectionCatalog.php",
+      "sha256": "4714dc6e184bbaf49314f75336082afae0e07ecd24254158a41d013d5b296051"
+    },
+    {
+      "file": "app/Support/SpacedRepetition.php",
+      "sha256": "762b8143eb8d69acfe2f5928b25e52727406ba64a0c2aeee3c4933c9d7a1573c"
+    },
+    {
+      "file": "app/Support/StudentEnrollmentRegistration.php",
+      "sha256": "b818b068cc11dfda581c7d7ab506b839542d76b50af6b088a066d55e8844a239"
+    },
+    {
+      "file": "app/Support/StudentLeaderboard.php",
+      "sha256": "34572ca1a479f82b0f0b856d952bf476e0ba034cbe7a099a6d27db43635b48ce"
+    },
+    {
+      "file": "app/Support/StudentPrivacy.php",
+      "sha256": "74761d6495df7148c95e22343dcc4215cc0affdaf5dfd129d1f52db9f0f4f974"
+    },
+    {
+      "file": "app/Support/StudentProgress.php",
+      "sha256": "9c58c49baf70b65e540215b74d93f294f015677e659f788501290ed2a1c6f7e5"
+    },
+    {
+      "file": "app/Support/StudentTaskQueue.php",
+      "sha256": "5d263141fac515d0153ff764f4084114eb1439347f55585c576bf426d2903c6c"
+    },
+    {
+      "file": "app/Support/StudentTutor.php",
+      "sha256": "d5999f17a3add9b07f451bb9b57411acbee062bf1f000d01d25e713eaa76ee96"
+    },
+    {
+      "file": "app/Support/TeacherProficiencySummary.php",
+      "sha256": "b5f09a24f42ac4c0698f9318054dadd509ecdb8d59a6e7ca7934d92989c1e497"
+    },
+    {
+      "file": "app/Support/TeacherProfilePhoto.php",
+      "sha256": "924a5c186009a1fcade3d06a2263377801d934e26bc2c76ad71397ba212bff90"
+    },
+    {
+      "file": "app/Support/TutorReply.php",
+      "sha256": "873ec3875e4da3c23dd45df0dcb0510153e739139cd16a3f5a1393473a278478"
+    },
+    {
+      "file": "app/Support/TutorUnavailable.php",
+      "sha256": "ff1807f153a70a1580fc3f967cad1a4597f21c3849c7e76152cd7c2a62920660"
+    },
+    {
+      "file": "app/Support/WorksheetGames.php",
+      "sha256": "07ec5877560392a084aae7374c629c571923369d403e8421f8e4f2059b71135e"
+    },
+    {
+      "file": "app/Support/WorksheetMission.php",
+      "sha256": "fdde853c462db7b6fea171ef80b92da1adc0449123661e07647216981d36a83d"
+    },
+    {
+      "file": "app/Support/WorksheetResponses.php",
+      "sha256": "50a280bc33019846515a88cdf9b1fc7205ffc20821f8cbc1aaa87231d7b13448"
+    },
+    {
+      "file": "app/Support/WriteRequestLimits.php",
+      "sha256": "280a961edf0e05def8fc4ea298bc8efe533a2781927d7b00c67ab927c1a1e431"
+    },
+    {
+      "file": "app/View/Components/AppLayout.php",
+      "sha256": "c57c4ac36e5603ca09b66674a3a01b427528948ecf1f7a93d06d52818d9319b5"
+    },
+    {
+      "file": "app/View/Components/GuestLayout.php",
+      "sha256": "35663740cd39dc5f726b24e402babb41d0af62e09567c0e717235586fa3d9f80"
+    },
+    {
+      "file": "config/admin-notifications.php",
+      "sha256": "fc8e754abce347e41c8adf47e99ed2530786cda84cfe6005a964b0a9bef64ae0"
+    },
+    {
+      "file": "config/ai_models.php",
+      "sha256": "b50360de7bc3bc057aa9d7fedf10b02b757e40cce144b5ac39c8209559ff2392"
+    },
+    {
+      "file": "config/app.php",
+      "sha256": "665590618884fd7dddea6880c43ab02f92353153edaa5ca1c5ff2ecf2ed5eb42"
+    },
+    {
+      "file": "config/auth.php",
+      "sha256": "f24ad5c84a8c2c8ca6c79bf72d58bb65942b48cea8c5123ff1f709b093e39502"
+    },
+    {
+      "file": "config/broadcasting.php",
+      "sha256": "d27413cc5203b58d5458541e9cf0573036a358584ebe4a06424ad05eef4f81ce"
+    },
+    {
+      "file": "config/cache.php",
+      "sha256": "51714aa452a89464d270b1f7afe570876423a792d83c304e682a8b78cd134df6"
+    },
+    {
+      "file": "config/cors.php",
+      "sha256": "7a1b9af42b73b20126219eca484ea7eb02c25a5d179eab1ac00251779d808c49"
+    },
+    {
+      "file": "config/database.php",
+      "sha256": "fb2684d2c3fc7e4359342a49629c08c2293ff2b6a6e55faa8368e81af13374d5"
+    },
+    {
+      "file": "config/deployment.php",
+      "sha256": "36a0385a242731089e8ccc2751e599bbdcff792ed235777d1005b994847af4da"
+    },
+    {
+      "file": "config/filesystems.php",
+      "sha256": "16c11e34d3544712e925282c70b6c3864dc4e6ca1dda9edeaaf4154a47c0f1bb"
+    },
+    {
+      "file": "config/gamification.php",
+      "sha256": "9d5fc19878a6a3a9f397e702d238f8478266b6e951cc969c0e8671cd26983297"
+    },
+    {
+      "file": "config/hashing.php",
+      "sha256": "7040c9c4ca2e642bacf50a19e411d14cf438998e6c791e1f0d0176245f7688d6"
+    },
+    {
+      "file": "config/learning.php",
+      "sha256": "a95ae3c24b6c800710b7203b7685ac5ef19747f9d0f640a93e222cdc4ec0124e"
+    },
+    {
+      "file": "config/logging.php",
+      "sha256": "78d93d69386ab0dc2069713fd0c3c9f012d682e7f103ce0b4b59109ce077c618"
+    },
+    {
+      "file": "config/mail.php",
+      "sha256": "e2226a1bc7cd72287fe64929931e5720c309bd6093e0b254e37f9110853eb971"
+    },
+    {
+      "file": "config/ml.php",
+      "sha256": "d686e17129594fec429945caac7b66ada5bc964f6621e9c8f778f13e954c05fd"
+    },
+    {
+      "file": "config/queue.php",
+      "sha256": "81977aced3d0f01382903af979d3a3184f90c965d3a5abe4eb016842c9313cc7"
+    },
+    {
+      "file": "config/request_limits.php",
+      "sha256": "a80c24652d7425833221aa9cbc3e19f5aa5fc41c1bd271515bf66b6cd1fa8ffd"
+    },
+    {
+      "file": "config/sanctum.php",
+      "sha256": "b4c1c5ca7d2bf7d40bade82b7fc18cdff3f13d6cf5319fd521ddd2ddea2d19de"
+    },
+    {
+      "file": "config/services.php",
+      "sha256": "76f41873f7a25f3f91bcf5e8b5fecc4655b046fdefb4ab67d6f7e7ff56e73141"
+    },
+    {
+      "file": "config/session.php",
+      "sha256": "a9ee3dffef7aae0a435696ed9ce2da4c7f5a590dabc89672749229a976dfb950"
+    },
+    {
+      "file": "config/tutor.php",
+      "sha256": "5140b19f3d0ca4818133de746b26e941e47e1c601b17dd39b0df638deb7ceddf"
+    },
+    {
+      "file": "config/view.php",
+      "sha256": "31296429fea0b7bc8392bdf63c5a664524c84634cdcd8d54c51d73d762c4b2ef"
+    },
+    {
+      "file": "database/migrations/2014_10_12_000000_create_users_table.php",
+      "sha256": "cd605d03471c325b24b8d1e4f5f44e02369636142da6060c2a26ccbf316263cf"
+    },
+    {
+      "file": "database/migrations/2014_10_12_100000_create_password_reset_tokens_table.php",
+      "sha256": "dca550bb71abdc837debddc9baa9e14f85dd121cd78dc811cdae07a54656252a"
+    },
+    {
+      "file": "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+      "sha256": "1b2dc826a38de3e6cdd351fc5e0b96689440086e8027454453347036f1860ef3"
+    },
+    {
+      "file": "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+      "sha256": "5a9c64d94d29ec6c435625b8a4d0d3c898b9bad042b5a3ac64f11d39c2b3610f"
+    },
+    {
+      "file": "database/migrations/2026_04_09_000001_add_role_to_users_table.php",
+      "sha256": "98101f6ead23b8f1028fc848b75fa237b65eab1fcee99581947b4c5ef16d0e0a"
+    },
+    {
+      "file": "database/migrations/2026_04_09_000002_create_sessions_table.php",
+      "sha256": "293923a1544ca6a69c25c60c65c1e1fd75f14968820dea122977c0a2d33183ce"
+    },
+    {
+      "file": "database/migrations/2026_04_09_000003_create_assessments_table.php",
+      "sha256": "537099d9e4afbe89fddbc6dbcc00a4aa3b685c4b3db4dca1a0563da3a9ec3592"
+    },
+    {
+      "file": "database/migrations/2026_05_20_051922_add_section_and_token_to_users_table.php",
+      "sha256": "0fb61ad3b58b49b4063d5484df1b85036647281da905679597d038ef5e8bcc03"
+    },
+    {
+      "file": "database/migrations/2026_05_27_000001_add_approval_status_to_users_table.php",
+      "sha256": "a39aca70a154da9bfe0296dee66920b1c02d0d0831e9b6cbafdbb857b7614e85"
+    },
+    {
+      "file": "database/migrations/2026_07_08_000001_add_builder_fields_to_assessments_table.php",
+      "sha256": "fd212b4013d467fed004d54cd8aeb447151fb30ea449e60920d6cd49394988bf"
+    },
+    {
+      "file": "database/migrations/2026_07_25_000001_add_soft_deletes_to_users_table.php",
+      "sha256": "e792e35d474372a9c10b2c2dea04e4e598d1c5ee24059891028543cff68c5145"
+    },
+    {
+      "file": "database/migrations/2026_08_27_000001_create_assessment_submissions_table.php",
+      "sha256": "976c313d1c709cae05e73e352d2e4a1aa093ec925128a444e15f586736baa4bc"
+    },
+    {
+      "file": "database/migrations/2026_08_27_000002_add_story_fields_to_assessments_table.php",
+      "sha256": "269a2f0d5a31ea70a09b5add6d0f0fc219d438e3c07e9030b62dc1477da90117"
+    },
+    {
+      "file": "database/migrations/2026_08_27_000003_add_reading_assessment_details_to_assessments_table.php",
+      "sha256": "140d215b5f0fa0793ff88c1504c3ab48caeb620573a0be4ad7c82ca92b761cab"
+    },
+    {
+      "file": "database/migrations/2026_09_03_000001_add_gender_to_users_table.php",
+      "sha256": "8867c2b583faec04d055fa56cc686c548f30b1a45562442d43dade074493bfe8"
+    },
+    {
+      "file": "database/migrations/2026_09_11_000001_add_attempt_number_to_assessment_submissions_table.php",
+      "sha256": "0ad9904d5071f3c497c12f724f5c76009e03707563c9124dc465c1907286bc2c"
+    },
+    {
+      "file": "database/migrations/2026_09_11_000002_create_assessment_retake_requests_table.php",
+      "sha256": "f9d6354fc05a2cb8a7dba04af0ab0af042e748c9b6882d1b7b3c54568f34d040"
+    },
+    {
+      "file": "database/migrations/2026_09_13_000001_create_app_notifications_table.php",
+      "sha256": "83b6a01b01f3768affe0169ad8791bad8bdcddcf4a40cac7053142eb65eaeb23"
+    },
+    {
+      "file": "database/migrations/2026_09_16_000001_add_assessment_retries_and_progress.php",
+      "sha256": "aecffc3e4add2384f886dd0c379ced000fba005cfa7719ad5288852269eae374"
+    },
+    {
+      "file": "database/migrations/2026_09_16_000002_add_avatar_config_to_users.php",
+      "sha256": "0a13a81e97785cbaf57aa97bc6c6d4dccc5ed6fa6063e384a269418aedf0d5f4"
+    },
+    {
+      "file": "database/migrations/2026_09_16_000003_create_practice_missions.php",
+      "sha256": "fd4237139d9c688c9cde111c714ba772aea02937d128c6b18ac9ad9d90ca5a3d"
+    },
+    {
+      "file": "database/migrations/2026_09_17_000001_add_phil_iri_to_assessment_submissions.php",
+      "sha256": "6a147203a46cde15d5f45723989c9aed909c827dfb517940e173b3569efe3c47"
+    },
+    {
+      "file": "database/migrations/2026_09_18_000001_add_numeracy_worksheets.php",
+      "sha256": "d2176535a3389f129c42c40af0fffe1d70359489b256cc3e1b990bfdedc98a58"
+    },
+    {
+      "file": "database/migrations/2026_09_18_000002_add_worksheet_table_permission.php",
+      "sha256": "7578dfb20a92606f141f89f42ea437397b8b58ca72b8f6370a212562b83f7ab4"
+    },
+    {
+      "file": "database/migrations/2026_09_18_000003_add_assessment_assistance.php",
+      "sha256": "885dd3f8c2f43335fc0ca4cf71ec92cebbd3a3161e4147bfcee5c0098154bb54"
+    },
+    {
+      "file": "database/migrations/2026_09_23_000001_add_assessment_coin_rewards.php",
+      "sha256": "a97116c1980d4d8d5bf91268ef3b4e861d6679ec4e08979ee7768cc177445d8e"
+    },
+    {
+      "file": "database/migrations/2026_09_23_000002_add_teacher_profile_photo.php",
+      "sha256": "7bde3703bb94f3890eb255174a8fc098aa863c8895650aefd6cec457f3381d3b"
+    },
+    {
+      "file": "database/migrations/2026_09_25_000001_create_intervention_plans_table.php",
+      "sha256": "02ad86f5560b9d04ad78e56848e0a342dc14296ae8fcbe5ed652f0ec30ecc494"
+    },
+    {
+      "file": "database/migrations/2026_09_25_000002_add_intervention_follow_ups.php",
+      "sha256": "65095b4d75348a899b270cf70ae28ced86273d42bdae3c0749e5a57296d3ef54"
+    },
+    {
+      "file": "database/migrations/2026_09_25_000003_create_tutor_chats.php",
+      "sha256": "f3c6f55945dd0de4a6895b071f0dad3b9d77d22c4d9aabdd5a5046b125ae9c51"
+    },
+    {
+      "file": "database/migrations/2026_09_25_000004_create_ml_predictions_table.php",
+      "sha256": "5166bc07a79e8265853bd94ceafc0b5b110fb3637954fa60dd4cc49ee05a3674"
+    },
+    {
+      "file": "database/migrations/2026_09_28_120000_add_model_evaluation_to_ml_predictions.php",
+      "sha256": "2dd5c362dc87f493324bc6943fa56a4b0e5cac7b4263a8a0e8a83d5070742c13"
+    },
+    {
+      "file": "database/migrations/2026_09_29_000001_add_adaptive_question_snapshots.php",
+      "sha256": "a99eaa860d07ca4d07ac4e2131abd7baae9e2c74d36dceb3501374a43794c03e"
+    },
+    {
+      "file": "database/migrations/2026_09_29_000002_create_assessment_answer_feedback_table.php",
+      "sha256": "aa350e856052f654ea046bec683f20c4d8974eb725f3a1c8af12b4925118e9bf"
+    },
+    {
+      "file": "database/migrations/2026_10_08_000001_rescale_assessment_points.php",
+      "sha256": "8ec162aad7637c3ec6487bdd6e452dad26546b702705470e1bbcee241fc73395"
+    },
+    {
+      "file": "database/migrations/2026_10_11_000001_create_ai_algorithm_management_tables.php",
+      "sha256": "bb95a20b262ecbc7338900966fbc92c04c35b835b6833622557227b892e6199a"
+    },
+    {
+      "file": "database/migrations/2026_10_11_000002_add_question_time_limit_to_assessments_table.php",
+      "sha256": "a883d36fcb26f69be4aedb0fb86ccc1e210b47f9afb2001f9b9a09c5b1fbc570"
+    },
+    {
+      "file": "database/migrations/2026_10_12_000001_create_push_subscriptions_table.php",
+      "sha256": "1c36b1a96508aaf0323df89dfcf24c1386e3dcfc7bee0a8c500f4e05ebdb6c02"
+    },
+    {
+      "file": "database/migrations/2026_10_13_000001_rename_class_sections.php",
+      "sha256": "cfb7b38e2590e167f7e2c8fafa737cfa9d9454065d923811767f128bf1a1d938"
+    },
+    {
+      "file": "database/migrations/2026_10_14_000001_ensure_queue_jobs_table_exists.php",
+      "sha256": "f0eebef5938145b071690c15266a299f4c18a9548f4d0f66e830f9fda489c925"
+    },
+    {
+      "file": "database/migrations/2026_10_15_000001_create_profile_change_requests_table.php",
+      "sha256": "ba9d964de162fd84c9633b43e2c81e89274b77278fb6ea7978f91e797c659400"
+    },
+    {
+      "file": "database/migrations/2026_11_08_000001_add_expiration_to_assessments_table.php",
+      "sha256": "7e343e497a7332f7a3d81d9f34ad5c2784da923a74ac7982e4b2f90810abafff"
+    },
+    {
+      "file": "database/migrations/2026_12_14_000001_add_verified_enrollment_and_ranked_assessments.php",
+      "sha256": "97776f12b2e8ef8d30d564dcb839d3c6695578948100153bd24dab208c260ad2"
+    },
+    {
+      "file": "database/migrations/2026_12_19_000001_add_learning_support.php",
+      "sha256": "2885cbe1c3a9971319f61ed6dcb5b45994f96db9069c9a565d0f0086a4363c57"
+    },
+    {
+      "file": "database/migrations/2026_12_21_000001_add_classification_review_tracking.php",
+      "sha256": "303b89bceac773c5096945309024f589fcc4bf484ee1afebb83750ad339e3a23"
+    },
+    {
+      "file": "resources/css/worksheets.css",
+      "sha256": "bcc37cdd5c410b96faeeb3114b514faf301c46f6309419ea5e145abd945d7756"
+    },
+    {
+      "file": "resources/js/answer-feedback.js",
+      "sha256": "34153238a908d9063f7c035c2aadd63650276f2ac58bedf21a193ad49c07251b"
+    },
+    {
+      "file": "resources/js/app.js",
+      "sha256": "410ad1277e9b8a5e3e4e9a8d9d210ee59d9d71043ec94c3e8bda626dbc82ec97"
+    },
+    {
+      "file": "resources/js/assessment-word-help.js",
+      "sha256": "617678b3bb6de18a551fb44290f32ed4bc929f6317836781666841d6fbd60e4d"
+    },
+    {
+      "file": "resources/js/avatar-wardrobe.js",
+      "sha256": "cdfaaf94edc4645751fb6fcf2082f1ba1c2066f854f9f51c91fad962935f3fa2"
+    },
+    {
+      "file": "resources/js/background-music-state.js",
+      "sha256": "900acd1e6fa56142c7a1e8520c702ec74983bbdba9706686bd99eb2fc5608947"
+    },
+    {
+      "file": "resources/js/background-music.js",
+      "sha256": "684dc89393204de5074b567664cc3565ec132229bc93225f7cba749156aedd28"
+    },
+    {
+      "file": "resources/js/bootstrap.js",
+      "sha256": "326ba857c524b23ca3b95a34cf26e9ad2e9c9a9e7605b3bb163d96b2e2b7b2aa"
+    },
+    {
+      "file": "resources/js/fishing-sea.js",
+      "sha256": "c77235d172e50f15396b254d620ec2a133fbe9822f9751c1e6061cb9bfdbae5c"
+    },
+    {
+      "file": "resources/js/frog-jump.js",
+      "sha256": "1d3087b6122f6fd56930cea33895e10dc79af5ed4969c02329e5f88ef2fb6462"
+    },
+    {
+      "file": "resources/js/frog-pond.js",
+      "sha256": "8b39e8db80d2a1cc871600648f80d2de12aea509befcf6a1f2553f17382c0ee0"
+    },
+    {
+      "file": "resources/js/garden-scene.js",
+      "sha256": "550b88bf23cf3d42cca1d62565ae4536552b36a548483d24bef9d2a0a9ba21d4"
+    },
+    {
+      "file": "resources/js/learning-support.js",
+      "sha256": "2f8a863bbf398d7ab8d16449523ccb6c3d8e8cbcab5752090e33f40d0452a26c"
+    },
+    {
+      "file": "resources/js/login-playground.js",
+      "sha256": "44eec6dcb8888f45c273edbdb7dc776661ba3ffbb689fc86e2a98b5b7cf7dc1d"
+    },
+    {
+      "file": "resources/js/ml-prediction.js",
+      "sha256": "54154a48690357fc159a719e46b108a7933e5e899a17cd50197ca16e4b5ccdbe"
+    },
+    {
+      "file": "resources/js/numeracy-game-rules.js",
+      "sha256": "0928ae9def31b79bfdf6215771d842328f7f7971eddbffa59fce61c5dd56f20c"
+    },
+    {
+      "file": "resources/js/numeracy-games.js",
+      "sha256": "377480dd2ca4901d11fbb1d5fe515016c733210827469b47c4ba39930eb439b1"
+    },
+    {
+      "file": "resources/js/page-transitions.js",
+      "sha256": "2e29162137a8169e4f62dfff27998410d18666994399d94667988a418c5090b9"
+    },
+    {
+      "file": "resources/js/phil-iri.js",
+      "sha256": "6d8c9efdf1ac433a5b2503bf57a3caf1f73a2002af902c91a6f3db51b2d667fa"
+    },
+    {
+      "file": "resources/js/phone-notifications.js",
+      "sha256": "48f7b58afa592a397e95327fed40efb8e1f220400f8cb28e52862c3c07c768fa"
+    },
+    {
+      "file": "resources/js/reading-rally-scene.js",
+      "sha256": "4f0549557aa5505d926580a876f964721514aed260f375fdc05e95379c34f8a3"
+    },
+    {
+      "file": "resources/js/reading-rally.js",
+      "sha256": "c75ed31bed4ce204588d0c8b90171a2dbe6c00074cdba6051765bdb75ccb4308"
+    },
+    {
+      "file": "resources/js/student-companion.js",
+      "sha256": "fa347ee8ebf901dee8be3b386c176a31afe864103360a2309af728092c9abb43"
+    },
+    {
+      "file": "resources/js/student-garden.js",
+      "sha256": "28fdc08ac4ffdf0cfade323f08bcccc93b759b08aa7cb6507f3be4b666c7cf13"
+    },
+    {
+      "file": "resources/js/student-tutor.js",
+      "sha256": "9eb97d505bcc1b184419e07e539f029a9dbf9a47cc15e60ff8f95ab922d6ad08"
+    },
+    {
+      "file": "resources/js/teacher-ai-assistant.js",
+      "sha256": "473fdf369d322afcb582870ab39dc404e636cda3327e58a2c3ae15562ea5639b"
+    },
+    {
+      "file": "resources/js/teacher-ml-level.js",
+      "sha256": "6778ab28770c8a0004b89339d979bda8eca33f9dc0d36941b8393a16b339924b"
+    },
+    {
+      "file": "resources/js/teacher-photo-upload.js",
+      "sha256": "670e4282c950d92102fc172cb8176e307e1a63ee6a14fec67850edf177109f69"
+    },
+    {
+      "file": "resources/js/ui-preferences.js",
+      "sha256": "cb285790a907b5ad304a5d495c13a56c5fbadd5f03ed5e8bee99e992750a1d44"
+    },
+    {
+      "file": "resources/js/worksheet-book.js",
+      "sha256": "5931369fc943d429401cb5dfcae7697c845659ae6b3deae91ac212baba42b405"
+    },
+    {
+      "file": "resources/js/worksheet-responses.js",
+      "sha256": "b3952f321a35bc3944295589d2162f1b1bcb4f1e4c50f3b259d9c3e4dd466576"
+    },
+    {
+      "file": "resources/views/admin/ai-models.blade.php",
+      "sha256": "45fd2e56070a44f85e42549248f714ff6afbda37b82858d424f6fbe6dd92d4b3"
+    },
+    {
+      "file": "resources/views/admin/dashboard.blade.php",
+      "sha256": "a355a3a5843a60aab1e037951472f91587b694c38cb3c7a6b3b007f2fed884b4"
+    },
+    {
+      "file": "resources/views/admin/token-requests.blade.php",
+      "sha256": "7556af2935452db738f31356eea117958f976aaef7bd6b6bd7b132cbc23bc451"
+    },
+    {
+      "file": "resources/views/admin/users/edit.blade.php",
+      "sha256": "328457a0c6272b458faffefce63ae5f078b72df829545290ec9c89fd6034b2bb"
+    },
+    {
+      "file": "resources/views/admin/users/trash.blade.php",
+      "sha256": "0af2eca0fdf0c552d024af6bc429f7dc3dd87db657901408107b0166cb7eeba2"
+    },
+    {
+      "file": "resources/views/assessments/create.blade.php",
+      "sha256": "9fe672d4b84bef22466aa1b0c3b56843c12d840413b1a029b39e55b2f60e98c8"
+    },
+    {
+      "file": "resources/views/assessments/index.blade.php",
+      "sha256": "a5244bc9069da6db95db44a7e482cbbbe5b8683bdda25409c231f5f826a5fac4"
+    },
+    {
+      "file": "resources/views/assessments/results.blade.php",
+      "sha256": "f00d2d098b168c384a19f9320d6641a7350bf42aa2edd93f20a43a3b72c87efd"
+    },
+    {
+      "file": "resources/views/assessments/show.blade.php",
+      "sha256": "a6eeda6bda6f46085869a667d88a0286f37d8cf77f3b7604d1c0cd2b0b947336"
+    },
+    {
+      "file": "resources/views/auth/confirm-password.blade.php",
+      "sha256": "73ef1f56a26a2db2bf20955da8424286fda4a69cf0262b0542ddfe2f40c2316c"
+    },
+    {
+      "file": "resources/views/auth/forgot-password.blade.php",
+      "sha256": "567ea31f678c8bf7dac6122f03e3a6bc870d9263f2a083ff0becaf00ae448abf"
+    },
+    {
+      "file": "resources/views/auth/login.blade.php",
+      "sha256": "6bec8f4e8da48fdee9c6fe12a2338f9601b5dd5b40f97622e0ece24909c3dbdb"
+    },
+    {
+      "file": "resources/views/auth/register.blade.php",
+      "sha256": "a6aba8fa51e09df020cce46e6ddfcea2f88641292723a5ff537b8fa8cd891659"
+    },
+    {
+      "file": "resources/views/auth/reset-password.blade.php",
+      "sha256": "5538223153ebf6c589639ca7c089093f5b91d9edb2eff781d4d4b536d11ef753"
+    },
+    {
+      "file": "resources/views/auth/verify-email.blade.php",
+      "sha256": "ffa95c29e131a721f22f7ee5af0a417a76e3a86abf0cbcc8f0a8ddf9dcb31837"
+    },
+    {
+      "file": "resources/views/components/admin-head.blade.php",
+      "sha256": "87b5b9b424975b221b97d25a7fff4f778e286ebadec49b31a9a999fe90dbd73b"
+    },
+    {
+      "file": "resources/views/components/admin-sidebar.blade.php",
+      "sha256": "7370934d4e53537b59c6655f59895c580a440492b3ed381776755e4b9ce17cbf"
+    },
+    {
+      "file": "resources/views/components/admin-topbar.blade.php",
+      "sha256": "b583b06b4e25a36bfce0c35d9a4d35be7ed88aff45720d18f35f62fd4b207833"
+    },
+    {
+      "file": "resources/views/components/answer-feedback.blade.php",
+      "sha256": "a0ff0e05ba0c33f4a589e17bc218f77bfe6b66c47f5bac7c3afaaaed84a40ec6"
+    },
+    {
+      "file": "resources/views/components/app-footer.blade.php",
+      "sha256": "3beab0e38a70db784351409ed7ade67c4cff7f5cba2890ae4a90d8f2003f95bd"
+    },
+    {
+      "file": "resources/views/components/application-logo.blade.php",
+      "sha256": "fd42b554ec2680e07d12f40c34eb7a7ff9ddc5009578f322967e45996f2146ca"
+    },
+    {
+      "file": "resources/views/components/assessment-coin-reward.blade.php",
+      "sha256": "085831aa190c7c1633c1148e4dfbd2f81678050b8c202f8d1204c4e6c5df372b"
+    },
+    {
+      "file": "resources/views/components/assessment-student-picker.blade.php",
+      "sha256": "93ec9074953a8e84101b50ac2a52a037c8beea4848751ae92eba590ed6526408"
+    },
+    {
+      "file": "resources/views/components/assessment-text-settings.blade.php",
+      "sha256": "e72b1e6b0c7e60691538841460a76560fffad4f5c71e46a1a93902d8ee0d231a"
+    },
+    {
+      "file": "resources/views/components/assessment-type-label.blade.php",
+      "sha256": "f0669b0a8cf2b776a34d301242a0f9e346c86ad0974feea969b884dcafdfc37c"
+    },
+    {
+      "file": "resources/views/components/assisted-assessment-banner.blade.php",
+      "sha256": "752b2bb312d62ad1c12fd42895a2d15598bf8781d1297d59eb393f311cc3090e"
+    },
+    {
+      "file": "resources/views/components/auth-session-status.blade.php",
+      "sha256": "2811f755848199081f143b74fee903818079f0e43234355b0cb242bbf1f05a33"
+    },
+    {
+      "file": "resources/views/components/campus-brand.blade.php",
+      "sha256": "0510220e4658c90a1edf5c84a205dd46f3cdc89c8c931920d1305e948d8689e1"
+    },
+    {
+      "file": "resources/views/components/classification-comparison.blade.php",
+      "sha256": "23405b2fc866c0272182ae618dc0bef831092cc5f19f606b9036f90131b735d2"
+    },
+    {
+      "file": "resources/views/components/comfort-controls.blade.php",
+      "sha256": "a38beaadf3c05f46480cfc08b0b2784c7bd6d706da0161230e66e563f255fa83"
+    },
+    {
+      "file": "resources/views/components/danger-button.blade.php",
+      "sha256": "bc23914b3405181f03e693297a51e5136b31b0615b07dbfd84b9e7a362c2fb9e"
+    },
+    {
+      "file": "resources/views/components/data-table-scroll.blade.php",
+      "sha256": "fecf4463a58b5af917f66f1680db007df35acf54dcf177c7e9c479a49d7f743f"
+    },
+    {
+      "file": "resources/views/components/dropdown-link.blade.php",
+      "sha256": "20d46012fda371e862840934924ea3b995cb492ed0c5fd7e963e472b59d080be"
+    },
+    {
+      "file": "resources/views/components/dropdown.blade.php",
+      "sha256": "ed6fcd1ceda563c2bdd04f0195c95230f7d642e2436c7cb06642fb342f0f844c"
+    },
+    {
+      "file": "resources/views/components/favicon.blade.php",
+      "sha256": "e6e68e61589bf9c27b00fedf62e3d55e1e0fa88a43da9c17fc2c9d1b2462ee0d"
+    },
+    {
+      "file": "resources/views/components/frog-pond.blade.php",
+      "sha256": "358ae2fad9939f1350e67daaf99dee54b90adfdee351416331cd0c4ed4dda8fc"
+    },
+    {
+      "file": "resources/views/components/input-error.blade.php",
+      "sha256": "c1f1ef324466c47f2db492c9c9c87a0f73108381d83b4f4f5f8304e22fe9249d"
+    },
+    {
+      "file": "resources/views/components/input-label.blade.php",
+      "sha256": "b7cdf34d55a32ca60fe3e97885daf03c8c40bcebbcb12d354573762b1380e3d3"
+    },
+    {
+      "file": "resources/views/components/intervention-comparison.blade.php",
+      "sha256": "1f4daf854a300b2fabc17d415c0000c64034568ea1cd87653dfef325b4a647b4"
+    },
+    {
+      "file": "resources/views/components/intervention-follow-up-list.blade.php",
+      "sha256": "1f2e56260767f518400999eba529fe59300689945cfe3a0e7eac442fc7fef7df"
+    },
+    {
+      "file": "resources/views/components/intervention-plan.blade.php",
+      "sha256": "e404ac68121734b1f5fa3ad2f620ff7498ce647dbfacd6bf0aa1ab49f6a04e7a"
+    },
+    {
+      "file": "resources/views/components/learning-evidence.blade.php",
+      "sha256": "811b156f1aa9fb1f6204e460d5316a7d5c2c86b7bc81bd51b7a255cff23bd7a8"
+    },
+    {
+      "file": "resources/views/components/literacy-story-library.blade.php",
+      "sha256": "93a9071c994bf33df3ebf4a43fa7ba1c82e07a21241c31bf3980099dbfa6797e"
+    },
+    {
+      "file": "resources/views/components/local-fonts.blade.php",
+      "sha256": "9ecefe80a303d0bdecd543ccd9a93ae6a820929c76adebf3bd6acd43be8e49ff"
+    },
+    {
+      "file": "resources/views/components/ml-prediction-result.blade.php",
+      "sha256": "4d53d11c92f181046b8422a87182317cbf7362497c8ffd44c2b55e4cf69ac931"
+    },
+    {
+      "file": "resources/views/components/modal.blade.php",
+      "sha256": "acd56d6be1a1be6dbe5495a34c9602e24448a7cbac77667e0b3a7e30c07e6cb7"
+    },
+    {
+      "file": "resources/views/components/nav-link.blade.php",
+      "sha256": "9abffe01937dff82c9b127f33f114981036dc0682d5fd314ec935496111e2fb4"
+    },
+    {
+      "file": "resources/views/components/notification-menu-item.blade.php",
+      "sha256": "36eb7aa0e280357d85d2ae5980230ca14a43ff8bea5747090ab61540e622c27a"
+    },
+    {
+      "file": "resources/views/components/notification-menu.blade.php",
+      "sha256": "7c53dde39c2e05f2a2ff18f07ac60e488299a4e4ec4c8d3c1331cf08210bc429"
+    },
+    {
+      "file": "resources/views/components/numeracy-game.blade.php",
+      "sha256": "b2e0cf2d5280afefbb002a16bf3a95869385759f7d8ee48fef4bce9ada16493b"
+    },
+    {
+      "file": "resources/views/components/numeracy-guide.blade.php",
+      "sha256": "89a19cdb4d94d3218bab9b416cad333ee59f9af78b7a35560d58e08edab5fd64"
+    },
+    {
+      "file": "resources/views/components/numeracy-ml-proficiency.blade.php",
+      "sha256": "48096900b93116cea2c0992cb15f5c2bad8f946d33221c50c5845ef025a74097"
+    },
+    {
+      "file": "resources/views/components/phil-iri-result.blade.php",
+      "sha256": "1699e717418bfb17d5d63671da2abe6fdf6bed0d1eb892616a074f9ce1c5214e"
+    },
+    {
+      "file": "resources/views/components/phil-iri-rubric.blade.php",
+      "sha256": "eb888241a089d80369795dd4221a61c6bd07a784a44b544940f3541b30782193"
+    },
+    {
+      "file": "resources/views/components/practice-entry.blade.php",
+      "sha256": "a18afcc6d977cc44733e3466646d3e9cf7198de0adeccc95ce7cc464df671059"
+    },
+    {
+      "file": "resources/views/components/practice-layout.blade.php",
+      "sha256": "72d664686c72968296401e66a3a831b06dfd46b94c90832bacd25012b5fd575b"
+    },
+    {
+      "file": "resources/views/components/primary-button.blade.php",
+      "sha256": "d5e7b882b8ab0f971f95fd7dfc1f895707bc07e9ac3158de4681362d239398df"
+    },
+    {
+      "file": "resources/views/components/reading-art.blade.php",
+      "sha256": "a30d70a0188fdc462d5df18cc5a0c388c9b601b9e2ed80836de73347e021d59c"
+    },
+    {
+      "file": "resources/views/components/reading-narration.blade.php",
+      "sha256": "d6fa205a50d105fddbad7e400b10384528cc6dc7fa226e7f8b2f3a0c143b63c3"
+    },
+    {
+      "file": "resources/views/components/reading-progress-card.blade.php",
+      "sha256": "6e9d1db34258fe2dbc8437875996712066efcdfff717f917e117b12cd2c341e9"
+    },
+    {
+      "file": "resources/views/components/reading-rally.blade.php",
+      "sha256": "dc470f813d950066b9bece968a8cbc77b3a95cd3da02382f9db54048870abc1d"
+    },
+    {
+      "file": "resources/views/components/responsive-nav-link.blade.php",
+      "sha256": "efbd9b03d6f2c49adc12185d37b25e784ba19a93c74f1b97a51118db56e564a9"
+    },
+    {
+      "file": "resources/views/components/role-mobile-menu.blade.php",
+      "sha256": "bb7ee895eee3233064c32ba8aa6829e8c06febfbc1269060def6f0e191d64a70"
+    },
+    {
+      "file": "resources/views/components/role-navigation.blade.php",
+      "sha256": "cb1e3fc64a3209ddfede50a2286bbc0629c99d067704f3538168b35b7dc35068"
+    },
+    {
+      "file": "resources/views/components/secondary-button.blade.php",
+      "sha256": "fe7a3407ee9205023870442da5c3ed63f6c23070f6a41fab3d485f1bf1aeb4cc"
+    },
+    {
+      "file": "resources/views/components/session-reminder.blade.php",
+      "sha256": "1894aab6a730ee455382200ef832ab7815cf521e067f6047b28e1f4e796dfda8"
+    },
+    {
+      "file": "resources/views/components/status-badge.blade.php",
+      "sha256": "0e8ddda4fdeebe53b45ce91c7bc18c7db59a4574c4b847b33964b21b14881ceb"
+    },
+    {
+      "file": "resources/views/components/student-character.blade.php",
+      "sha256": "dec2a473698e79ebe28ef9d15ac70c1fb5ea34588455cb53dbd6fcc23ce957fd"
+    },
+    {
+      "file": "resources/views/components/student-companion.blade.php",
+      "sha256": "40f862bfb554b270826cd52007b1f84522aa36a4532819915c792cc10e782046"
+    },
+    {
+      "file": "resources/views/components/student-nav.blade.php",
+      "sha256": "ffc35a844db885e829e8c4716c1367006ff3ec8c5a96b7cfbd35e8dd17835cec"
+    },
+    {
+      "file": "resources/views/components/student-pixel-avatar.blade.php",
+      "sha256": "724ba53bdfe6a4c2edc0ad5acd384b88dcb53e298a1d260ada475551edc10b22"
+    },
+    {
+      "file": "resources/views/components/teacher-answer-key.blade.php",
+      "sha256": "538481f1f4530a0ef258cf00afe857b364315f26c91571f5c2c9bcabf2759fe2"
+    },
+    {
+      "file": "resources/views/components/teacher-assessment-layout.blade.php",
+      "sha256": "d1fe69645c9f93811abd3f50ed1b1ad06db80e86da9b981744dfa0d3f855219a"
+    },
+    {
+      "file": "resources/views/components/teacher-avatar.blade.php",
+      "sha256": "667b38761ece8fa1445e871752210ebf74a5855fc353a7dc10279ea5ca016509"
+    },
+    {
+      "file": "resources/views/components/teacher-badge.blade.php",
+      "sha256": "cf955b676edd81c8e396178901ba75d18b07b32ca901e75ff117758cfea40066"
+    },
+    {
+      "file": "resources/views/components/teacher-button.blade.php",
+      "sha256": "768514fc912c53fba1585679f0e5dcf08949161112dd845ec231334d37267665"
+    },
+    {
+      "file": "resources/views/components/teacher-empty-state.blade.php",
+      "sha256": "21f9eb8c2522e51e0ddc3eb592231470c6dd9a727209cb81b670b2d4565d223e"
+    },
+    {
+      "file": "resources/views/components/teacher-filter-bar.blade.php",
+      "sha256": "c8a7c5721330333491d53869c1f70ef72b0873319902ab192306ff230e0cd62b"
+    },
+    {
+      "file": "resources/views/components/teacher-identity.blade.php",
+      "sha256": "ab9d4e87d0a7d9210557686e9e4cfb4493481be881257fdc73a494926e2126a4"
+    },
+    {
+      "file": "resources/views/components/teacher-ml-level.blade.php",
+      "sha256": "6082d05ea58fd8ebab503dde3aa866631b1d26fb6ca06257ef970ea62026ca0f"
+    },
+    {
+      "file": "resources/views/components/teacher-panel.blade.php",
+      "sha256": "ccbc94173813e7b0f780590a0a1bdfd66538ec0d4f1f7e6c0e978d7272ce5087"
+    },
+    {
+      "file": "resources/views/components/teacher-sidebar.blade.php",
+      "sha256": "a7745182d122847c14fb47e62d0a627429297162acb3950c1de8fb4951f35287"
+    },
+    {
+      "file": "resources/views/components/teacher-topbar.blade.php",
+      "sha256": "604e5c816b4a4d9f40d71e1c0a71e8e7393adbed6a359b36674dc8bbd0248f00"
+    },
+    {
+      "file": "resources/views/components/text-input.blade.php",
+      "sha256": "3e812b9189190ebf0abc090548670b797bddef2edbf68ed600c91e66a7713ecc"
+    },
+    {
+      "file": "resources/views/components/wardrobe-character.blade.php",
+      "sha256": "806380f1eefd3f86576728cdd775df8f29075c114e426da78f46154ab4061414"
+    },
+    {
+      "file": "resources/views/components/worksheet-layout.blade.php",
+      "sha256": "f2e6fa77d7128a635699c27b5b65b021aa024c6c03241fd93a7953e88ab21158"
+    },
+    {
+      "file": "resources/views/components/worksheet-mission-entry.blade.php",
+      "sha256": "f7a1209abddd647e431f72584ae572416aa1debdd4deda1293e47ba1f72a4ec3"
+    },
+    {
+      "file": "resources/views/components/worksheet-pending.blade.php",
+      "sha256": "55b639f512ad113dd57a191b749791735466d5e4a5f55575626686f76bd6d30e"
+    },
+    {
+      "file": "resources/views/components/worksheet-reader.blade.php",
+      "sha256": "86f7a8669e1d13ddb571430059025c2475a911dd9a2cd1e2924d88e5234d8771"
+    },
+    {
+      "file": "resources/views/components/worksheet-response.blade.php",
+      "sha256": "f4d010e79ec5e42fb1de269e9726c852a161dba0df06a4cb126b9aa3c6715896"
+    },
+    {
+      "file": "resources/views/components/worksheet-table.blade.php",
+      "sha256": "f41038bb7e20c18d2b3b186a497be1ab67935cb6952746ac4344ccc4e145901f"
+    },
+    {
+      "file": "resources/views/components/worksheet-text.blade.php",
+      "sha256": "b06f2c6411e231ca6023596833afc8c9184ea164f283068013b059ebb97fdeea"
+    },
+    {
+      "file": "resources/views/dashboard-classic.blade.php",
+      "sha256": "9258b0ddb5c1632f9675483dd53cb8691c1db9734670e886a7b8c979b3be7f54"
+    },
+    {
+      "file": "resources/views/dashboard.blade.php",
+      "sha256": "b78dd27e298764f5489f08f424b41e0b16d719cec7a5e19623bf94fee77d6a90"
+    },
+    {
+      "file": "resources/views/errors/403.blade.php",
+      "sha256": "8ed698766f6f99fe918011fd46ebceb4390cc729bbb8477d5aee5d44d51146a5"
+    },
+    {
+      "file": "resources/views/errors/404.blade.php",
+      "sha256": "2daa486d9de4f7989a08cdc1f4b55805de6b34fc061dc8f19400ad7ce483290e"
+    },
+    {
+      "file": "resources/views/errors/419.blade.php",
+      "sha256": "107a1179f13a003d79e8dcd71b8e32d34d60a14201acf0f03f81f2c830bffbfb"
+    },
+    {
+      "file": "resources/views/errors/429.blade.php",
+      "sha256": "a65572c4711fdb8ded851f281b8a7b06d5709559fad8d8fd21fdf6146de21552"
+    },
+    {
+      "file": "resources/views/errors/500.blade.php",
+      "sha256": "e1128d8af4f6ccf4753eabdb3777e783b61a4a920dbdc6a01c95ff4be4fce1be"
+    },
+    {
+      "file": "resources/views/errors/503.blade.php",
+      "sha256": "e7e9ce123563dba5dd37a348ae40bd6fccb69c986437c3f2347dd16e9a5c6aa5"
+    },
+    {
+      "file": "resources/views/errors/layout.blade.php",
+      "sha256": "5373859a18d4a2e1db01641eec27a7f6e13786f63e2e023925b6f112aa88813a"
+    },
+    {
+      "file": "resources/views/errors/partials/action.blade.php",
+      "sha256": "602590349f448dc0682a0dd55b51dce8fbffd1f920f53aef27678f962ef8f4ef"
+    },
+    {
+      "file": "resources/views/layouts/app.blade.php",
+      "sha256": "12c55b8b3bc2a6ae3a92b7dd4a2f5ad89d6dc798024d097102a5ef38a481bae0"
+    },
+    {
+      "file": "resources/views/layouts/guest.blade.php",
+      "sha256": "40ab8533312c554c5e0a1127594dcd10a5649b1a3311dae1ae124fdfdd5335b0"
+    },
+    {
+      "file": "resources/views/layouts/navigation.blade.php",
+      "sha256": "0ee0e7f4428c617caad8b689e99e21c82e3f0e6e38ed8238728217852695c45c"
+    },
+    {
+      "file": "resources/views/learning/demo.blade.php",
+      "sha256": "2ede68cd7753257ed03b947ddb64697af198ec0640d1320d58483c24ba2b3e68"
+    },
+    {
+      "file": "resources/views/learning/student.blade.php",
+      "sha256": "19b26961631f773113c369cf4d4f1a56ce9586676292fa25b5d08d3a973d43e8"
+    },
+    {
+      "file": "resources/views/learning/teacher.blade.php",
+      "sha256": "2754ffdcaf445eff16195f2b1836161a257054f5c14f9ea4db1ad1189fd0b664"
+    },
+    {
+      "file": "resources/views/practice/create.blade.php",
+      "sha256": "811c1df2f51c66b3bca7aaa01422e0932069f96b40e93b43521337c61d9aece2"
+    },
+    {
+      "file": "resources/views/practice/student-index.blade.php",
+      "sha256": "076cbee710ee748712f35ae49973c82a2dc2fe300d10731bb50bc17a3153f464"
+    },
+    {
+      "file": "resources/views/practice/student-show.blade.php",
+      "sha256": "f053b1cb1d112bb44d083d9b238f434288ff3063e8988273586cdb6acdb62f67"
+    },
+    {
+      "file": "resources/views/practice/teacher-index.blade.php",
+      "sha256": "ce8a1a9cd8eb86b3fc76311d8e1d36e5cde248ac701d4220d1cb69e89fa3d9b1"
+    },
+    {
+      "file": "resources/views/practice/teacher-show.blade.php",
+      "sha256": "4576beb30168ba91f19135de3f9914b95513d6ac5f85e12be5e534e64e836469"
+    },
+    {
+      "file": "resources/views/profile/edit.blade.php",
+      "sha256": "bf98ff92469c5e7a784a823c534effc9dd7bb850017bcd75e1fb7e8b595d6d0d"
+    },
+    {
+      "file": "resources/views/profile/partials/delete-user-form.blade.php",
+      "sha256": "2d0dc45e5b7b5af9550d98e0fa975c64b00aac48c9ba9e3cd03cae336054af0a"
+    },
+    {
+      "file": "resources/views/profile/partials/teacher-photo-form.blade.php",
+      "sha256": "e85062376993764e96df04be17675cad45e4334456ce0e5f218d5c82f38cea71"
+    },
+    {
+      "file": "resources/views/profile/partials/update-password-form.blade.php",
+      "sha256": "6528f124200fb1254f93e269f8512331c755f84eb29e02248313bf9d514f0cfe"
+    },
+    {
+      "file": "resources/views/profile/partials/update-profile-information-form.blade.php",
+      "sha256": "7783a52126583694553b216c74024ab403d706e791007bda7a283bbe8f0d02b6"
+    },
+    {
+      "file": "resources/views/reports/index.blade.php",
+      "sha256": "36dbfeabe72aa0cf876b333ddd20b9b8cbba57d39be7eb2c8b36867c2a031443"
+    },
+    {
+      "file": "resources/views/reports/student.blade.php",
+      "sha256": "9fc95ddde0e8535eb55721347e98c01009ad0bc1e646b2141038b4fdacdc684e"
+    },
+    {
+      "file": "resources/views/student/activities.blade.php",
+      "sha256": "b2cd1f7be1c794a0b6bf51f8501bc89092a5fb93994acf7c01bc6c9e3e2703f2"
+    },
+    {
+      "file": "resources/views/student/assessment.blade.php",
+      "sha256": "2523bbfdb3472fb546f6f1325139c977d2f5f8c023f0fe0955a2373b8b844076"
+    },
+    {
+      "file": "resources/views/student/dashboard.blade.php",
+      "sha256": "9e2296aab8014ff29bb7c6bce871650d8e97ba49cb92715013e182fff6f1cb6d"
+    },
+    {
+      "file": "resources/views/student/leaderboard.blade.php",
+      "sha256": "2edca7d81ceb190624f463c6d95e03e467b28dbc5ee3e27f94b55a6e34dde45f"
+    },
+    {
+      "file": "resources/views/student/rewards.blade.php",
+      "sha256": "b6b88f731b665afea5f6501c5c0a397157df8831267a59c06b1d34c61dc1bd92"
+    },
+    {
+      "file": "resources/views/student/search.blade.php",
+      "sha256": "6c5af1305e68432f1a2e9225d6550f3b6672fce7090761a241d66557b4ba192f"
+    },
+    {
+      "file": "resources/views/student/tutor.blade.php",
+      "sha256": "9f080307b1d24ad76179bcee225e7fd787e2dac509f834433bd40323b8b5e574"
+    },
+    {
+      "file": "resources/views/student/wardrobe.blade.php",
+      "sha256": "edb169b9b1301bac720007abba01e80f9f850d449312df64f0aa54d28a480478"
+    },
+    {
+      "file": "resources/views/students/create.blade.php",
+      "sha256": "3f7aec153c1cf778ca06fe5d7e912e23983e02f0ca110947273cde62ea20a2a7"
+    },
+    {
+      "file": "resources/views/students/enrollment-roster.blade.php",
+      "sha256": "72c6b1d9e1ac797d1965fdc86bea9a8fecaa74b1f3b38b4aa0307517725f5322"
+    },
+    {
+      "file": "resources/views/students/index.blade.php",
+      "sha256": "ecebbb7eb99ea4df72409607be0fdd031c531222996cf4cd7eaae256ca81e7a2"
+    },
+    {
+      "file": "resources/views/students/show.blade.php",
+      "sha256": "e3c637b7e7fc162874abd3e94667f3a655752502c792a519d54418ada8295fea"
+    },
+    {
+      "file": "resources/views/support/developing.blade.php",
+      "sha256": "c79d084f75a4afe9f6b8b1eefc8d39bd0b6422ef75d2a0a5bf761df494450e3d"
+    },
+    {
+      "file": "resources/views/teacher/ai-assistant.blade.php",
+      "sha256": "0fe92cb68559cd62c5d0d2360ffc28dfae53189851353d12f9ab7afc1f87ae92"
+    },
+    {
+      "file": "resources/views/teacher/classification-review.blade.php",
+      "sha256": "cd94cabc86db4080d87ca3ed2d47ab491c99df1c41898a881195b2045731cb1b"
+    },
+    {
+      "file": "resources/views/teacher/phil-iri.blade.php",
+      "sha256": "b5684191b1eb7e583e4c7b4e48b3e094f0b6fee90cf8a70c7bce2b46a3b9cbcb"
+    },
+    {
+      "file": "resources/views/teacher/search.blade.php",
+      "sha256": "e35b228afb1bcad981bc5a2007cd6e99b43312259f4c2a65e736711ac893f386"
+    },
+    {
+      "file": "resources/views/welcome.blade.php",
+      "sha256": "3e12a055783b61cf75594945b0ccf35528d2734e62fbca885fbeafd4e85361aa"
+    },
+    {
+      "file": "resources/views/worksheets/answer.blade.php",
+      "sha256": "c8fac96a5bbb9a8f5c68a60ced8b007bbeae0e6f64e89181a22ef8d8f5661a9a"
+    },
+    {
+      "file": "resources/views/worksheets/assignment.blade.php",
+      "sha256": "314606e8a1043edc368d70d68fed99baf77b4d1a1d3ee42037f02a5287ec4a04"
+    },
+    {
+      "file": "resources/views/worksheets/create.blade.php",
+      "sha256": "b3af2842406e280883963514fa0f0c18e49e8ecba50e09a956040f36f1eab5dd"
+    },
+    {
+      "file": "resources/views/worksheets/index.blade.php",
+      "sha256": "67d3c2f043593fb1cb47fe85ae310495e2b9b049ad4fb0f87432ee04c5d33131"
+    },
+    {
+      "file": "resources/views/worksheets/mission.blade.php",
+      "sha256": "37e7020fb11798ab3f00c1f7b7c31acad8727a078b9f33fbdb80502ed80975a9"
+    },
+    {
+      "file": "resources/views/worksheets/review.blade.php",
+      "sha256": "951f9d4bb67ea06065ebce3589f1d95c3fd74c3acf99887b9d8b63e0bafca1aa"
+    },
+    {
+      "file": "resources/views/worksheets/reviews.blade.php",
+      "sha256": "4a5bae1cd6f7e7ae4cdbdf789884fdd6451b8522387f1eed22b3d4f46c6a241f"
+    },
+    {
+      "file": "routes/api.php",
+      "sha256": "b9633c027cca4f770a81885d70feda57d46f98a60d36401cf5d5eb4c850aefbe"
+    },
+    {
+      "file": "routes/auth.php",
+      "sha256": "6e0b16e74493ab44eb4520cc14fbc4caf6fb3e7ce64b0403465036416f4f4bfb"
+    },
+    {
+      "file": "routes/channels.php",
+      "sha256": "5c776998675a7c7d3303b3cd0517e314755cd9d582c17b18238c3686b17d76ac"
+    },
+    {
+      "file": "routes/console.php",
+      "sha256": "69ec50e361f429e7ffaf95011f9e3cab75481ad753405755580e8e89b1518b20"
+    },
+    {
+      "file": "routes/web.php",
+      "sha256": "712d3dd41990942fce5a899c01dc262ecc039bf14dba0d0492b2710e9e41427f"
+    },
+    {
+      "file": "scripts/extract-worksheet-figures.py",
+      "sha256": "98d5909458563d5619f004b52e4e7dfceaddcf7b4d9a624c760411df22ce3aa9"
+    },
+    {
+      "file": "scripts/import-aral-worksheets.py",
+      "sha256": "b1e784a9b08a7d079c0363ee15c0af22020753ae25e20eb88b0e9be1b24b2974"
+    },
+    {
+      "file": "scripts/import-literacy-stories.php",
+      "sha256": "c68622e92f0443a7189afd07a8a20b346469fb62d2bd9ec19a6c152be897dde7"
+    },
+    {
+      "file": "scripts/qa/build_remaining_recommendations_report.py",
+      "sha256": "bff676bead3597e8f33c55732a2f75deb3cf20f41ba96699db1ea0876fd7b496"
+    },
+    {
+      "file": "scripts/qa/classification-recovery-fixture.php",
+      "sha256": "87d543f1483180b18e04a0e65e350130f4699cf7a9db358d1bff322fd62c2982"
+    },
+    {
+      "file": "scripts/qa/controlled_ml_fixture.py",
+      "sha256": "e2fcdd5973ca41a8f7e10e177b2713279fc81f398cbbc936824628f7cf4b3f65"
+    },
+    {
+      "file": "scripts/qa/remaining-recommendations-fixture.php",
+      "sha256": "4ca4e680fe4d8f6f2bf540f1df739f5bc1940f72ea4c311d92b00f41ae8bb188"
+    },
+    {
+      "file": "scripts/verify-classification-recovery.ps1",
+      "sha256": "92aa0ed393a76a90535ccf4391cefa8486fecfd92b409e29dcbf176861fff99c"
+    },
+    {
+      "file": "tests/Browser/classification-recovery.cjs",
+      "sha256": "4c1281fa249c5b2f43e4044893c0b04898f16b527a0c1da2cfadda2de813e7ab"
+    },
+    {
+      "file": "tests/Browser/remaining-recommendations.cjs",
+      "sha256": "3cac9b755fd2da6eb1395e2825a47f7daa5b4135dfb2aa3c82cd94e52ba5e5af"
+    },
+    {
+      "file": "tests/CreatesApplication.php",
+      "sha256": "ff49d2d2197546e6730769fd4f11e1acf7169b83cdeac102af5d77c07f748898"
+    },
+    {
+      "file": "tests/Feature/AdaptiveQuestionsTest.php",
+      "sha256": "c8f1f09c35b5892a9d6f993efc077613eea5d29a7508844719e34fddb7bd5357"
+    },
+    {
+      "file": "tests/Feature/AdminDashboardTest.php",
+      "sha256": "15fe101b7b531232ec647676fe5a395c14aeeb488ae362ac875dc3974ca9cfac"
+    },
+    {
+      "file": "tests/Feature/AdminTokenRequestTest.php",
+      "sha256": "9eb3fb58decdf42eb37c721596c9da0e3b6584cffa63da9873c7c967604f31a0"
+    },
+    {
+      "file": "tests/Feature/AiAlgorithmManagementTest.php",
+      "sha256": "d848bda993ab6b1b8f404175e1d0f1926d793280e8e9603d23ea26e8b237b330"
+    },
+    {
+      "file": "tests/Feature/AnswerFeedbackTest.php",
+      "sha256": "0e4b82a56dba258b78359614f691d7b1f6f50a0281c774ac3cb826a90bfcc977"
+    },
+    {
+      "file": "tests/Feature/AppFooterTest.php",
+      "sha256": "9398d1b5dd8322c691792669d0fcec3fb1186eaec1b913311ca814909f48601e"
+    },
+    {
+      "file": "tests/Feature/AppNotificationTest.php",
+      "sha256": "d654b333a1348920b2693947d8bedd475e67782313e225beec44e33f7e30ada2"
+    },
+    {
+      "file": "tests/Feature/AssessmentCoinRewardsTest.php",
+      "sha256": "3a6583fc04c61eec85484d06e1d1c5a6b7b4cade7b82892dc2ecede53fae7093"
+    },
+    {
+      "file": "tests/Feature/AssessmentProgressTest.php",
+      "sha256": "e3121e77cc724b00d1f0848f9ccabb6cd83c1bd8da1f74cd98e9fbfdd38aecde"
+    },
+    {
+      "file": "tests/Feature/AssessmentScoreReportingTest.php",
+      "sha256": "f8584c309973868def055f4207823ac896757d9205be1975c6c79943a4122fb7"
+    },
+    {
+      "file": "tests/Feature/Auth/AuthenticationTest.php",
+      "sha256": "f005d16288670b4b9e019352ce7c879eda6f66e953e452e2313704d558eb05df"
+    },
+    {
+      "file": "tests/Feature/Auth/EmailVerificationTest.php",
+      "sha256": "6ff6919ddfa4fec8ef477f357d5b7d64c5990227751fba1da6fa269b3c5aab84"
+    },
+    {
+      "file": "tests/Feature/Auth/PasswordConfirmationTest.php",
+      "sha256": "255e0c8d39d61cde86a497fa845aae4e0a4f593f83d4c3591e8f149e68e696e3"
+    },
+    {
+      "file": "tests/Feature/Auth/PasswordResetTest.php",
+      "sha256": "4e5c6bc9da01c140b7cff7548548da7a74d05cd27a3b79592886b6070c5a1fcb"
+    },
+    {
+      "file": "tests/Feature/Auth/PasswordUpdateTest.php",
+      "sha256": "b27324ba50657f96d4ae98b15c413e0b0c5c475d84120b983227be70bc6189b2"
+    },
+    {
+      "file": "tests/Feature/Auth/RegistrationTest.php",
+      "sha256": "585a3482fdfe9997404bf87b69246dfc5fccc4f61b81aebd91df3967f49f8317"
+    },
+    {
+      "file": "tests/Feature/CampusThemeTest.php",
+      "sha256": "49693f0781a0f050693ac0463ef114159309b82b970dfae025d4e9b5e5dc34cc"
+    },
+    {
+      "file": "tests/Feature/ClassificationReviewTest.php",
+      "sha256": "908cb144be74778c7d83cdb682b5d2187c0a450dcc1ae913473ee81dee88a7a9"
+    },
+    {
+      "file": "tests/Feature/DeploymentReadinessTest.php",
+      "sha256": "603cf7cbbfb8398c968d3fc40042d77054810d50add0e440c4084de52542d8f1"
+    },
+    {
+      "file": "tests/Feature/ExampleTest.php",
+      "sha256": "dc8ef230fff797847bef36fd7287650e561369408228220bac86d2814b11c82d"
+    },
+    {
+      "file": "tests/Feature/InterventionFollowUpTest.php",
+      "sha256": "9af3d14ee4a683b5af25da5b440bb88e61fc70aab5359791a7e7a31e39b6dada"
+    },
+    {
+      "file": "tests/Feature/InterventionPlanTest.php",
+      "sha256": "0493b1d027c55ef9ae37832dfad6b94107c5eb8186024461e6390e3ddeaf6e65"
+    },
+    {
+      "file": "tests/Feature/LearningRewardSafeguardsTest.php",
+      "sha256": "15932923f6dbc24c396b61e5934e3cde7c6710cdc881d98298437af8afde1c46"
+    },
+    {
+      "file": "tests/Feature/LiteracyStoryLibraryTest.php",
+      "sha256": "df353ba037373bb16b2d0c5b05c4286c7d62cbe922064cb09d9a009317bd8fbf"
+    },
+    {
+      "file": "tests/Feature/MLPredictionServiceTest.php",
+      "sha256": "1e95f3cbd7b852e4242c319096ad8c98a60fe1abda86f18366995315446243f6"
+    },
+    {
+      "file": "tests/Feature/NumeracyWorksheetTest.php",
+      "sha256": "f2c3a8b55b2888ef8f2dbb4d3a3fc03f3903fdb4d52cd197b3afde37b110d116"
+    },
+    {
+      "file": "tests/Feature/PhilIriScoringTest.php",
+      "sha256": "d627308cb5bf175d624a94c69874a7b3c0319ef8ddbe545e285f534310ae83c8"
+    },
+    {
+      "file": "tests/Feature/PracticeMissionTest.php",
+      "sha256": "ed4e2e94cdf8b10e0973f88e646d0862a1d4785baff4267b44831d20855c519e"
+    },
+    {
+      "file": "tests/Feature/ProfileTest.php",
+      "sha256": "69dc4172eb77bfecef84ab95b8b89f1f596b11c88578b55d8f1a74dc98071f2e"
+    },
+    {
+      "file": "tests/Feature/PushSubscriptionTest.php",
+      "sha256": "cb2d28294295d66359dfd803f7b5ef33588d27b2a2c44ee6b50f067d9def24c2"
+    },
+    {
+      "file": "tests/Feature/ReadingRallyTest.php",
+      "sha256": "f6b5a2477deee52e7516863f0af2791f9368fb218869dd97ae0eff38181b93f9"
+    },
+    {
+      "file": "tests/Feature/RemainingRecommendationsTest.php",
+      "sha256": "7962ee1724ac0724b9c8a8576e8e383ae0613b42ae0e7e92f8cba6dd24b61a29"
+    },
+    {
+      "file": "tests/Feature/RequestThrottlingTest.php",
+      "sha256": "834016415b45669e500963768f1ad05a444a0f68eee8a17400ba67ae5b8e13a1"
+    },
+    {
+      "file": "tests/Feature/ResponsiveTablesTest.php",
+      "sha256": "f552afab732e6401b26989eb9e895d59c28e624b45cfd8ba6e5d101927f30259"
+    },
+    {
+      "file": "tests/Feature/RoleDashboardRedirectTest.php",
+      "sha256": "4916b66f31489bd959453889a96bc0f412105c092ffd3f8ec7b97bdfaf0509e4"
+    },
+    {
+      "file": "tests/Feature/RoleSearchTest.php",
+      "sha256": "95a7a66c8f76fc295dea2ca0bfb1583431c2869680ae8faa3b3d037e93e99ad9"
+    },
+    {
+      "file": "tests/Feature/SidebarNavigationTest.php",
+      "sha256": "b6be4fa953b9fa89895b1cc57beb5a151ef59e30b0277454e42cc87c9c974474"
+    },
+    {
+      "file": "tests/Feature/StudentActivitiesTest.php",
+      "sha256": "cf28f3da3deed31269917cb1df5089890058c6cb004e70f2e174e8b77e0e3fdb"
+    },
+    {
+      "file": "tests/Feature/StudentAssessmentSubmissionTest.php",
+      "sha256": "2f2363ab287f7a3c2632c752a1e3093040cc6fcc551f3c6179dc99de6a835a57"
+    },
+    {
+      "file": "tests/Feature/StudentAvatarTest.php",
+      "sha256": "c4c84e03bfe5d55c41b3cac701cdc4244e45cd3e37c5f05a09047b327d5661e7"
+    },
+    {
+      "file": "tests/Feature/StudentGardenTest.php",
+      "sha256": "050226ffc0b8cd31dd87285e977d5c1aec9cd9ae01dbcb5024d6d851c7e70772"
+    },
+    {
+      "file": "tests/Feature/StudentLeaderboardTest.php",
+      "sha256": "5645e74238d671f15a1f5ab2be0c4048c63fba96d61bd46a14e0571365e11d28"
+    },
+    {
+      "file": "tests/Feature/StudentPerformanceTest.php",
+      "sha256": "695122546a32f8dbe80465aba86861a084724a6eaab3755e95c5be8468aa7f12"
+    },
+    {
+      "file": "tests/Feature/StudentRewardsTest.php",
+      "sha256": "48384f370aa2ee7df60b9c70cad20b950648eee1ca2720219375cfdd88f81ce1"
+    },
+    {
+      "file": "tests/Feature/StudentTaskQueueTest.php",
+      "sha256": "c49f57cffaaa7209bc6e9b1cdb9a6a1260d7ac6278f7e338900023b8e8f72e73"
+    },
+    {
+      "file": "tests/Feature/StudentTutorTest.php",
+      "sha256": "153189ea9cc5a948074954004467fe70c8701f44199156c6dd3a2d02bbc5e81f"
+    },
+    {
+      "file": "tests/Feature/SupportPageTest.php",
+      "sha256": "24cad55a67f4f5b8977dbe6e38a8f496324162c3d3427c848203f85c65ab59be"
+    },
+    {
+      "file": "tests/Feature/TeacherAiAssistantTest.php",
+      "sha256": "5393c9050e2b874c1aea27bb8f09579ba1b6eb4c965d8a708ee60bd03461e760"
+    },
+    {
+      "file": "tests/Feature/TeacherAssessmentAccessTest.php",
+      "sha256": "dff3f3c7411933878db8152414238045244069bb585e52e552fc31f2301252da"
+    },
+    {
+      "file": "tests/Feature/TeacherAssessmentMakerTest.php",
+      "sha256": "270708b9903745374c805f53da67717e0040ce3fc4c1d3c1267f3b5673132c7c"
+    },
+    {
+      "file": "tests/Feature/TeacherAssistedAssessmentTest.php",
+      "sha256": "e3339743e940e88f58343713ef39ce41308e005322877a625385e13edfec6ceb"
+    },
+    {
+      "file": "tests/Feature/TeacherProfilePhotoTest.php",
+      "sha256": "c3ea9c2f2802bd985dc7a5cad8f7cac6fcaa1ad9e497050ef9a94b8cdb4a0a06"
+    },
+    {
+      "file": "tests/Feature/TeacherReportsPageTest.php",
+      "sha256": "030edc2c71f0adce04ff29620cdafa7b190ed4736fef02443262d438f5f73202"
+    },
+    {
+      "file": "tests/Feature/TeacherStudentPagesTest.php",
+      "sha256": "d081cca5e31b496a01acbb7faf04f5471780c79c9789f2ba54aaf680498174d6"
+    },
+    {
+      "file": "tests/Feature/TeacherStudentRosterTest.php",
+      "sha256": "206bdc2c5b5473fe74a5bb05153c4c88570c3ba9a6ba88a294f8e80da468d0a0"
+    },
+    {
+      "file": "tests/Feature/TeacherWorkspaceAppearanceTest.php",
+      "sha256": "e7921a708c7e83f518b40f0260596e5556b4708d9c87fc0dfb21b56667b95b83"
+    },
+    {
+      "file": "tests/Feature/ThirdChangeLearningTest.php",
+      "sha256": "a4546f82847389070ad487e9492d0e42843398fda3ae05553e5d2a8561a355e8"
+    },
+    {
+      "file": "tests/Feature/VerifiedEnrollmentTest.php",
+      "sha256": "8d1bb2828c199c33e8f5a181c9dfb23dda83102cebbf98952c0b0a13cf7a5076"
+    },
+    {
+      "file": "tests/Feature/WardrobeCollectionTest.php",
+      "sha256": "e189095f147052b60ed20c0ddff5e3ac7f669b651b6b0a7608b857cde37cb8fd"
+    },
+    {
+      "file": "tests/Feature/WorksheetGameCatalogTest.php",
+      "sha256": "9f1d91bedd351a29ce994c44f4b72c32ade653f90eb759ef76abee1977158acd"
+    },
+    {
+      "file": "tests/Feature/WorksheetGameFormatTest.php",
+      "sha256": "4bf4f464ddde90e8da465b739f9de41d8eb51547d6869ffa918a8743818646f8"
+    },
+    {
+      "file": "tests/Feature/WorksheetInterruptionTest.php",
+      "sha256": "0c71f3d31bc6eec26f43ecad0521183503572fbe42a29afa1e1ff99be15f585c"
+    },
+    {
+      "file": "tests/Feature/WorksheetMissionTest.php",
+      "sha256": "567365bbb7c52978a85a301e3ffef01442ba24b700782624965473416c407b4b"
+    },
+    {
+      "file": "tests/Feature/WorksheetReadingToolsTest.php",
+      "sha256": "31ed0d875aadff0eb4e8dae7b332075079d25c4e71852774f0fe0e49f94024a3"
+    },
+    {
+      "file": "tests/Feature/WorksheetResponseFormatTest.php",
+      "sha256": "e71fd480ab9d014e1a320318d8ccd78cd3417ef88fe756359eb13215244c3801"
+    },
+    {
+      "file": "tests/TestCase.php",
+      "sha256": "fde47044bae82a492f646384cbc1e636b93c6bf0cea7047c3631e6a26736154d"
+    },
+    {
+      "file": "tests/Unit/ExampleTest.php",
+      "sha256": "ffacae5c1a2a44c809420af5b3b404910da1b12167d58764dac6d10b8ba8cfaf"
+    },
+    {
+      "file": "tests/Unit/LearningAlgorithmsTest.php",
+      "sha256": "4f91a837ac603fab196ac1e6ef345fd640f8d324143344dd323ae5f7d8375709"
+    },
+    {
+      "file": "tests/Unit/MLPredictionFeaturesTest.php",
+      "sha256": "e27daa5d37369d6c26da146eb55f60961b4c9d798bfd7ab368db4039a33c8af5"
+    },
+    {
+      "file": "tests/Unit/NumeracyMlProficiencyViewTest.php",
+      "sha256": "0a7393bec64a755b45e75fafb170cd564c1ff71c71c336fc336dbdbc05595149"
+    },
+    {
+      "file": "tests/Unit/NumeracyProficiencyTest.php",
+      "sha256": "6c5dce4a71289b43c6d3a0c1b4c95344c4a4d1bbdc73d1062f658785c1295bbc"
+    },
+    {
+      "file": "tests/Unit/PhilIriTest.php",
+      "sha256": "7265093a323ec9ad20b34b9b69814d116b5ffe0b4a288679d600bae5c2c0be1a"
+    },
+    {
+      "file": "tests/Unit/StudentProgressTest.php",
+      "sha256": "4b8d15da55396e2910a75da92be5023aa896d7e0217e9c21dc20e34cc19c165d"
+    },
+    {
+      "file": "tests/Unit/TeacherProficiencySummaryTest.php",
+      "sha256": "a2da80d8dd55d29645610eb9ccac4d2f2acabb9d6ad64f8186452ba30219062d"
+    },
+    {
+      "file": "tests/js/worksheet-book.test.mjs",
+      "sha256": "e7f64833e165797dbe033805e6534ef40c7686ba02e1b3403550abd045ef38e8"
+    }
+  ],
+  "no_real_learner_data_used": true,
+  "deployment_performed": false
+}

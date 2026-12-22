@@ -1,0 +1,707 @@
+{
+  "created_at_utc": "2026-12-21T05:40:21.456249+00:00",
+  "historical_runs": [
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset": {
+        "rows": 88,
+        "features": [
+          "reading_score",
+          "reading_accuracy",
+          "reading_speed",
+          "comprehension_score",
+          "assessment_attempts",
+          "previous_score",
+          "completion_time",
+          "intervention_count"
+        ],
+        "learners": 23,
+        "fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+        "held_out_rows": 14,
+        "development_rows": 74,
+        "class_distribution": {
+          "Frustration": 35,
+          "Independent": 32,
+          "Instructional": 21
+        }
+      },
+      "protocol": {
+        "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+        "model_selection": "5-fold stratified learner-grouped cross-validation",
+        "selection_metric": "macro F1"
+      },
+      "seed": 42,
+      "training_date": "2026-11-09T08:29:17.995035+00:00",
+      "held_out": {
+        "rows": 14,
+        "labels": [
+          "Frustration",
+          "Instructional",
+          "Independent"
+        ],
+        "method": "learner_grouped_final_holdout",
+        "accuracy": 1,
+        "f1_macro": 1,
+        "learners": 5,
+        "algorithm": "decision_tree",
+        "per_class": {
+          "Frustration": {
+            "f1": 1,
+            "recall": 1,
+            "support": 3,
+            "precision": 1
+          },
+          "Independent": {
+            "f1": 1,
+            "recall": 1,
+            "support": 6,
+            "precision": 1
+          },
+          "Instructional": {
+            "f1": 1,
+            "recall": 1,
+            "support": 5,
+            "precision": 1
+          }
+        },
+        "recall_macro": 1,
+        "precision_macro": 1,
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "prediction_latency_ms_per_row": 0.1191
+      },
+      "original_records_available": false,
+      "original_split_assignments_available": false,
+      "original_fold_assignments_available": false
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset": {
+        "rows": 52,
+        "features": [
+          "numeracy_score",
+          "assessment_attempts",
+          "previous_score",
+          "intervention_count"
+        ],
+        "learners": 27,
+        "fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+        "held_out_rows": 14,
+        "development_rows": 38,
+        "target_definition": {
+          "bands": {
+            "Advanced": [
+              90,
+              100
+            ],
+            "Beginning": [
+              0,
+              59
+            ],
+            "Developing": [
+              60,
+              74
+            ],
+            "Proficient": [
+              75,
+              89
+            ]
+          },
+          "source": "Project-defined completed assessment score bands",
+          "limitation": "The target is derived from the official assessment percentage; model metrics measure reproduction of these operational bands, not independent learning gains."
+        },
+        "class_distribution": {
+          "Beginning": 36,
+          "Developing": 10,
+          "Proficient": 6
+        }
+      },
+      "protocol": {
+        "final_test": "20% learner-grouped holdout used once for the recommended candidate",
+        "model_selection": "5-fold stratified learner-grouped cross-validation",
+        "selection_metric": "macro F1"
+      },
+      "seed": 42,
+      "training_date": "2026-11-09T14:54:43.778107+00:00",
+      "held_out": {
+        "rows": 14,
+        "labels": [
+          "Beginning",
+          "Developing",
+          "Proficient"
+        ],
+        "method": "learner_grouped_final_holdout",
+        "accuracy": 1,
+        "f1_macro": 1,
+        "learners": 6,
+        "algorithm": "decision_tree",
+        "per_class": {
+          "Beginning": {
+            "f1": 1,
+            "recall": 1,
+            "support": 11,
+            "precision": 1
+          },
+          "Developing": {
+            "f1": 1,
+            "recall": 1,
+            "support": 3,
+            "precision": 1
+          },
+          "Proficient": {
+            "f1": 0,
+            "recall": 0,
+            "support": 0,
+            "precision": 0
+          }
+        },
+        "recall_macro": 1,
+        "precision_macro": 1,
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "prediction_latency_ms_per_row": 0.1228
+      },
+      "original_records_available": false,
+      "original_split_assignments_available": false,
+      "original_fold_assignments_available": false
+    }
+  ],
+  "class_distribution": [
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "class": "Frustration",
+      "overall_records": 35,
+      "overall_unique_learners": "Not verified",
+      "development_records": 32,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 3,
+      "heldout_unique_learners": "Not verified",
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    },
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "class": "Instructional",
+      "overall_records": 21,
+      "overall_unique_learners": "Not verified",
+      "development_records": 16,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 5,
+      "heldout_unique_learners": "Not verified",
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    },
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "class": "Independent",
+      "overall_records": 32,
+      "overall_unique_learners": "Not verified",
+      "development_records": 26,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 6,
+      "heldout_unique_learners": "Not verified",
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "class": "Beginning",
+      "overall_records": 36,
+      "overall_unique_learners": "Not verified",
+      "development_records": 25,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 11,
+      "heldout_unique_learners": "Not verified",
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "class": "Developing",
+      "overall_records": 10,
+      "overall_unique_learners": "Not verified",
+      "development_records": 7,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 3,
+      "heldout_unique_learners": "Not verified",
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "class": "Proficient",
+      "overall_records": 6,
+      "overall_unique_learners": "Not verified",
+      "development_records": 6,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 0,
+      "heldout_unique_learners": 0,
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "class": "Advanced",
+      "overall_records": 0,
+      "overall_unique_learners": 0,
+      "development_records": 0,
+      "development_unique_learners": 0,
+      "heldout_records": 0,
+      "heldout_unique_learners": 0,
+      "evidence": "Overall from saved run metadata; held-out from saved Decision Tree support/matrix; development by subtraction; no original row-level recount"
+    }
+  ],
+  "learner_totals": [
+    {
+      "subject": "literacy",
+      "overall_records": 88,
+      "overall_unique_learners": 23,
+      "development_records": 74,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 14,
+      "heldout_unique_learners": 5,
+      "historical_learner_overlap": "Not verified",
+      "verification_level": "Saved metadata; original learner assignments not available"
+    },
+    {
+      "subject": "numeracy",
+      "overall_records": 52,
+      "overall_unique_learners": 27,
+      "development_records": 38,
+      "development_unique_learners": "Not verified",
+      "heldout_records": 14,
+      "heldout_unique_learners": 6,
+      "historical_learner_overlap": "Not verified",
+      "verification_level": "Saved metadata; original learner assignments not available"
+    }
+  ],
+  "algorithms": [
+    {
+      "subject": "literacy",
+      "algorithm": "decision_tree",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset_fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+      "random_seed": 42,
+      "cv_folds_reported": 5,
+      "cv_accuracy": 0.9741666666666668,
+      "cv_macro_f1": 0.9748429348429348,
+      "cv_macro_f1_percent_one_decimal": "97.5%",
+      "historical_fold_roster_verified": false,
+      "metrics": {
+        "folds": 5,
+        "accuracy": 0.9741666666666668,
+        "f1_macro": 0.9748429348429348,
+        "recall_macro": 0.9821428571428572,
+        "best_parameters": {
+          "classifier__max_depth": 3,
+          "classifier__min_samples_leaf": 3
+        },
+        "precision_macro": 0.972222222222222,
+        "standard_deviation_f1": 0.031122823560623892
+      }
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "random_forest",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset_fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+      "random_seed": 42,
+      "cv_folds_reported": 5,
+      "cv_accuracy": 0.9741666666666668,
+      "cv_macro_f1": 0.9748429348429348,
+      "cv_macro_f1_percent_one_decimal": "97.5%",
+      "historical_fold_roster_verified": false,
+      "metrics": {
+        "folds": 5,
+        "accuracy": 0.9741666666666668,
+        "f1_macro": 0.9748429348429348,
+        "recall_macro": 0.9821428571428572,
+        "best_parameters": {
+          "classifier__max_depth": 6,
+          "classifier__min_samples_leaf": 1
+        },
+        "precision_macro": 0.972222222222222,
+        "standard_deviation_f1": 0.031122823560623892
+      }
+    },
+    {
+      "subject": "literacy",
+      "algorithm": "svm",
+      "version": "20261109T082917Z",
+      "evaluation_reference": "37",
+      "dataset_fingerprint": "53e4da7728cb6a025676e303ed47ce4b71710361f8920cc55c8eb469bb9f523d",
+      "random_seed": 42,
+      "cv_folds_reported": 5,
+      "cv_accuracy": 0.9223809523809524,
+      "cv_macro_f1": 0.9172503422503424,
+      "cv_macro_f1_percent_one_decimal": "91.7%",
+      "historical_fold_roster_verified": false,
+      "metrics": {
+        "folds": 5,
+        "accuracy": 0.9223809523809524,
+        "f1_macro": 0.9172503422503424,
+        "recall_macro": 0.9299206349206348,
+        "best_parameters": {
+          "classifier__C": 1,
+          "classifier__gamma": "scale",
+          "classifier__kernel": "rbf"
+        },
+        "precision_macro": 0.9183333333333332,
+        "standard_deviation_f1": 0.05453210433641666
+      }
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "decision_tree",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset_fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+      "random_seed": 42,
+      "cv_folds_reported": 5,
+      "cv_accuracy": 0.9714285714285716,
+      "cv_macro_f1": 0.9272727272727274,
+      "cv_macro_f1_percent_one_decimal": "92.7%",
+      "historical_fold_roster_verified": false,
+      "metrics": {
+        "folds": 5,
+        "accuracy": 0.9714285714285716,
+        "f1_macro": 0.9272727272727274,
+        "recall_macro": 0.9333333333333332,
+        "best_parameters": {
+          "classifier__max_depth": 3,
+          "classifier__min_samples_leaf": 1
+        },
+        "precision_macro": 0.9222222222222222,
+        "standard_deviation_f1": 0.14545454545454545
+      }
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "random_forest",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset_fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+      "random_seed": 42,
+      "cv_folds_reported": 5,
+      "cv_accuracy": 0.9714285714285716,
+      "cv_macro_f1": 0.9272727272727274,
+      "cv_macro_f1_percent_one_decimal": "92.7%",
+      "historical_fold_roster_verified": false,
+      "metrics": {
+        "folds": 5,
+        "accuracy": 0.9714285714285716,
+        "f1_macro": 0.9272727272727274,
+        "recall_macro": 0.9333333333333332,
+        "best_parameters": {
+          "classifier__max_depth": 6,
+          "classifier__min_samples_leaf": 1
+        },
+        "precision_macro": 0.9222222222222222,
+        "standard_deviation_f1": 0.14545454545454545
+      }
+    },
+    {
+      "subject": "numeracy",
+      "algorithm": "svm",
+      "version": "20261109T145443Z",
+      "evaluation_reference": "38",
+      "dataset_fingerprint": "b3da013b054b34db2faab104eff8e317e6e6bb332a533c69289da8eec68d161a",
+      "random_seed": 42,
+      "cv_folds_reported": 5,
+      "cv_accuracy": 0.7746031746031747,
+      "cv_macro_f1": 0.7203703703703703,
+      "cv_macro_f1_percent_one_decimal": "72.0%",
+      "historical_fold_roster_verified": false,
+      "metrics": {
+        "folds": 5,
+        "accuracy": 0.7746031746031747,
+        "f1_macro": 0.7203703703703703,
+        "recall_macro": 0.7666666666666666,
+        "best_parameters": {
+          "classifier__C": 2,
+          "classifier__gamma": "scale",
+          "classifier__kernel": "rbf"
+        },
+        "precision_macro": 0.7233333333333334,
+        "standard_deviation_f1": 0.2871839528436766
+      }
+    }
+  ],
+  "fold_availability": [
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "reported_fold_number": 1,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "reported_fold_number": 2,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "reported_fold_number": 3,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "reported_fold_number": 4,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "literacy",
+      "version": "20261109T082917Z",
+      "reported_fold_number": 5,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "reported_fold_number": 1,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "reported_fold_number": 2,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "reported_fold_number": 3,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "reported_fold_number": 4,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    },
+    {
+      "subject": "numeracy",
+      "version": "20261109T145443Z",
+      "reported_fold_number": 5,
+      "training_records_by_class": "Not verified",
+      "validation_records_by_class": "Not verified",
+      "training_unique_learners": "Not verified",
+      "validation_unique_learners": "Not verified",
+      "learner_overlap": "Not verified",
+      "reason": "Original evaluation input rows and fold assignments were not available; fold counts were not reconstructed"
+    }
+  ],
+  "checks": [
+    {
+      "check": "literacy: metadata shared by three algorithm records",
+      "result": "Verified",
+      "detail": "Identical dataset metadata, fingerprint, seed and reported five-fold protocol"
+    },
+    {
+      "check": "literacy: counts and holdout supports reconcile",
+      "result": "Verified",
+      "detail": "Overall equals class totals and development + heldout; matrix row totals equal support"
+    },
+    {
+      "check": "numeracy: metadata shared by three algorithm records",
+      "result": "Verified",
+      "detail": "Identical dataset metadata, fingerprint, seed and reported five-fold protocol"
+    },
+    {
+      "check": "numeracy: counts and holdout supports reconcile",
+      "result": "Verified",
+      "detail": "Overall equals class totals and development + heldout; matrix row totals equal support"
+    },
+    {
+      "check": "Literacy Macro F1 rounding",
+      "result": "Verified",
+      "detail": "0.9748429348429348 = 97.48429348429348%; 97.5% at one decimal and 0.975 at three decimals; 0.976 is inconsistent"
+    },
+    {
+      "check": "Literacy Decision Tree / Random Forest reported CV tie",
+      "result": "Verified",
+      "detail": "Both algorithm records store the same mean CV Macro F1, accuracy, precision, recall and F1 SD; per-fold predictions unavailable"
+    },
+    {
+      "check": "Original row-level learner overlap and class-wise learner counts",
+      "result": "Not verified",
+      "detail": "Exact learner/row partition and fold rosters missing"
+    },
+    {
+      "check": "Current splitter and candidate pipeline architecture on synthetic inputs",
+      "result": "Verified on synthetic data only",
+      "detail": "No cross-partition learner overlap; identical repeated fold lists for three algorithms; imputer/scaler inside pipeline. Does not verify historical assignments."
+    }
+  ],
+  "legacy_processed_inventory": [
+    {
+      "file": "ai_pgaals_training_dataset.csv",
+      "records": 44497,
+      "distinct_processed_codes": 44461,
+      "class_distribution": {
+        "Instructional": 14376,
+        "Independent": 2780,
+        "Frustration": 27341
+      },
+      "scope": "Legacy/source preprocessing files; not the 88-record or 52-record hosted evaluation inputs; codes are not verified unique pupil identifiers"
+    },
+    {
+      "file": "clean_dataset.csv",
+      "records": 44497,
+      "distinct_processed_codes": 44461,
+      "class_distribution": {
+        "Instructional": 14376,
+        "Independent": 2780,
+        "Frustration": 27341
+      },
+      "scope": "Legacy/source preprocessing files; not the 88-record or 52-record hosted evaluation inputs; codes are not verified unique pupil identifiers"
+    },
+    {
+      "file": "crla_processed.csv",
+      "records": 6121,
+      "distinct_processed_codes": 6121,
+      "class_distribution": {
+        "Instructional": 2473,
+        "Independent": 164,
+        "Frustration": 3484
+      },
+      "scope": "Legacy/source preprocessing files; not the 88-record or 52-record hosted evaluation inputs; codes are not verified unique pupil identifiers"
+    },
+    {
+      "file": "lana_processed.csv",
+      "records": 68282,
+      "distinct_processed_codes": 37025,
+      "class_distribution": {
+        "Unlabeled": 6890,
+        "Frustration": 41796,
+        "Instructional": 16918,
+        "Independent": 2678
+      },
+      "scope": "Legacy/source preprocessing files; not the 88-record or 52-record hosted evaluation inputs; codes are not verified unique pupil identifiers"
+    },
+    {
+      "file": "nat_processed.csv",
+      "records": 6636,
+      "distinct_processed_codes": 6636,
+      "class_distribution": {
+        "Frustration": 2425,
+        "Instructional": 3056,
+        "Independent": 1155
+      },
+      "scope": "Legacy/source preprocessing files; not the 88-record or 52-record hosted evaluation inputs; codes are not verified unique pupil identifiers"
+    },
+    {
+      "file": "student_performance_processed.csv",
+      "records": 1044,
+      "distinct_processed_codes": 1044,
+      "class_distribution": {
+        "Frustration": 534,
+        "Instructional": 388,
+        "Independent": 122
+      },
+      "scope": "Legacy/source preprocessing files; not the 88-record or 52-record hosted evaluation inputs; codes are not verified unique pupil identifiers"
+    }
+  ],
+  "synthetic_code_check_environment": {
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "models_fitted": 0
+  },
+  "limitations": [
+    "Original evaluation input snapshots, split/fold assignments and per-fold predictions/metrics were not found in the available files.",
+    "Historical overlap and class-wise unique learner counts cannot be verified from aggregate reports.",
+    "Per-class development record counts are arithmetic differences of saved totals and saved Decision Tree heldout support, not a row-level recount.",
+    "All three algorithms share saved run metadata and current deterministic split logic; original exact memberships cannot be independently checked.",
+    "Only the recommended Decision Tree has saved final-holdout metrics; Random Forest and SVM holdout performance must not be invented.",
+    "The current CV fold count is adaptive up to five; these two historical runs explicitly report five folds.",
+    "Imputation and SVM scaling occur inside training-fold pipelines. Numeric conversion, deduplication and selection of nonempty feature columns occur before splitting.",
+    "Hyperparameter selection and reported validation reuse the same development folds; the stored CV mean is not a nested-CV estimate.",
+    "Deployment artifacts are refitted on all records; final-holdout metrics are computed with a separate development-only winner clone.",
+    "No historical fold reconstruction, retraining or original-dataset modification was performed."
+  ]
+}
